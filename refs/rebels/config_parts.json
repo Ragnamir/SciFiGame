@@ -1,0 +1,221 @@
+{
+  "race": "rebels",
+  "role": "shooter",
+  "sheet": "shooter_sheet.jpg",
+  "source": "derived",
+  "anchor_rule": "standing/crouch: grip = centre between the fists at the chest; attack: fore-end at the tip of the extended palm; corpse: helmet beside the face, rifle lying on the floor",
+  "canvas": {
+    "body": [
+      48,
+      64
+    ],
+    "bottom_body": 60,
+    "dead": [
+      64,
+      48
+    ],
+    "bottom_dead": 44,
+    "variant": [
+      128,
+      64
+    ],
+    "variant_body_x": 24
+  },
+  "scales": {
+    "body": 0.155039,
+    "crouch": 0.150376,
+    "dead": 0.158192
+  },
+  "combos": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "frames": {
+    "body_run_1": {
+      "neck": [
+        21,
+        12,
+        27,
+        13
+      ],
+      "neck_h": 2,
+      "mode": "grip",
+      "grip": [
+        24.5,
+        25.0
+      ],
+      "hand_zone": [
+        22.0,
+        22.0,
+        27.0,
+        28.0
+      ]
+    },
+    "body_run_2": {
+      "neck": [
+        20,
+        12,
+        25,
+        13
+      ],
+      "neck_h": 2,
+      "mode": "grip",
+      "grip": [
+        29.5,
+        25.0
+      ],
+      "hand_zone": [
+        17.0,
+        23.0,
+        42.0,
+        28.0
+      ]
+    },
+    "body_idle": {
+      "neck": [
+        18,
+        12,
+        23,
+        13
+      ],
+      "neck_h": 2,
+      "mode": "grip",
+      "grip": [
+        28.5,
+        24.25
+      ],
+      "hand_zone": [
+        18.0,
+        22.0,
+        39.0,
+        27.0
+      ]
+    },
+    "body_attack": {
+      "neck": [
+        19,
+        17,
+        21,
+        17
+      ],
+      "neck_h": 1,
+      "palm": [
+        41.0,
+        24.5
+      ],
+      "mode": "palm",
+      "grip": [
+        37.0,
+        24.5
+      ],
+      "hand_zone": [
+        37.0,
+        23.0,
+        41.0,
+        26.0
+      ]
+    },
+    "body_crouch": {
+      "neck": [
+        24,
+        28,
+        26,
+        28
+      ],
+      "neck_h": 1,
+      "mode": "grip",
+      "grip": [
+        33.25,
+        36.0
+      ],
+      "hand_zone": [
+        27.0,
+        33.0,
+        39.0,
+        39.0
+      ]
+    },
+    "dead": {
+      "head_side": "left",
+      "head": [
+        7.0,
+        34.0,
+        8.0,
+        36.0
+      ],
+      "mode": "floor",
+      "grip": [
+        38.1,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "carbine_1": {
+      "grip": [
+        9.0,
+        7.0
+      ],
+      "fore": [
+        28.0,
+        4.0
+      ],
+      "grip_zone": [
+        7.0,
+        4.0,
+        11.0,
+        7.0
+      ]
+    },
+    "carbine_2": {
+      "grip": [
+        8.0,
+        6.0
+      ],
+      "fore": [
+        26.0,
+        4.0
+      ],
+      "grip_zone": [
+        6.0,
+        3.0,
+        10.0,
+        6.0
+      ]
+    },
+    "carbine_3": {
+      "grip": [
+        9.0,
+        16.0
+      ],
+      "fore": [
+        29.0,
+        11.0
+      ],
+      "grip_zone": [
+        7.0,
+        13.0,
+        11.0,
+        16.0
+      ]
+    }
+  }
+}

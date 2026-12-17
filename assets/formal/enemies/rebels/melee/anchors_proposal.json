@@ -1,0 +1,108 @@
+{
+  "race": "rebels",
+  "role": "melee",
+  "sheet": "melee_sheet.jpg",
+  "source": "proposal",
+  "frames": {
+    "run_2": {
+      "head": [
+        25.0,
+        25.5
+      ],
+      "item_anchor": [
+        18.5,
+        36.25
+      ]
+    },
+    "idle": {
+      "head": [
+        23.0,
+        25.5
+      ],
+      "item_anchor": [
+        27.5,
+        40.25
+      ]
+    },
+    "attack_overhead": {
+      "head": [
+        28.0,
+        19.0
+      ],
+      "item_anchor": [
+        19.0,
+        26.0
+      ]
+    },
+    "attack_thrust": {
+      "head": [
+        27.5,
+        32.0
+      ],
+      "item_anchor": [
+        43.0,
+        36.0
+      ]
+    },
+    "crouch": {
+      "head": [
+        25.5,
+        34.5
+      ],
+      "item_anchor": [
+        21.5,
+        47.75
+      ]
+    },
+    "dead": {
+      "head": [
+        10.05,
+        33.5
+      ],
+      "item_anchor": [
+        61.0,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "item_00": {
+      "grip": [
+        8.0,
+        5.0
+      ]
+    },
+    "item_01": {
+      "grip": [
+        9.0,
+        6.5
+      ]
+    },
+    "item_02": {
+      "grip": [
+        9.0,
+        10.0
+      ]
+    }
+  },
+  "helmets": {
+    "helmet_00": {
+      "head": [
+        10.0,
+        18.0
+      ]
+    },
+    "helmet_01": {
+      "head": [
+        10.0,
+        18.0
+      ]
+    },
+    "helmet_02": {
+      "head": [
+        11.5,
+        23.0
+      ]
+    }
+  }
+}

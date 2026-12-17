@@ -1,0 +1,165 @@
+{
+  "race": "xenos",
+  "role": "shooter",
+  "sheet": "shooter_sheet.jpg",
+  "status": "proposal",
+  "note": "PROJECT, not truth.  Rename a part by editing `name`; phase B writes parts/<name>.png.  `notable_features` is the evidence for accepting the name.",
+  "parts": [
+    {
+      "temp_id": "body_00",
+      "class": "body",
+      "slot": "run_1",
+      "name": "run_1",
+      "role_of_part": "body",
+      "pixel_size": [
+        35,
+        42
+      ],
+      "notable_features": "35x42 compact, thickest run 33 px, outline 47%, shadow 37%, accent 9%",
+      "file": "phase_a/parts/body_00.png"
+    },
+    {
+      "temp_id": "body_01",
+      "class": "body",
+      "slot": "run_2",
+      "name": "run_2",
+      "role_of_part": "body",
+      "pixel_size": [
+        35,
+        42
+      ],
+      "notable_features": "35x42 compact, thickest run 28 px, outline 47%, shadow 29%, accent 16%",
+      "file": "phase_a/parts/body_01.png"
+    },
+    {
+      "temp_id": "body_02",
+      "class": "body",
+      "slot": "idle",
+      "name": "idle",
+      "role_of_part": "body",
+      "pixel_size": [
+        31,
+        44
+      ],
+      "notable_features": "31x44 compact, thickest run 35 px, outline 43%, shadow 40%, accent 10%",
+      "file": "phase_a/parts/body_02.png"
+    },
+    {
+      "temp_id": "body_03",
+      "class": "body",
+      "slot": "attack",
+      "name": "attack",
+      "role_of_part": "body",
+      "pixel_size": [
+        40,
+        36
+      ],
+      "notable_features": "40x36 compact, thickest run 31 px, outline 49%, shadow 36%, base 8%",
+      "file": "phase_a/parts/body_03.png"
+    },
+    {
+      "temp_id": "body_04",
+      "class": "body",
+      "slot": "crouch",
+      "name": "crouch",
+      "role_of_part": "body",
+      "pixel_size": [
+        31,
+        34
+      ],
+      "notable_features": "31x34 compact, thickest run 33 px, outline 50%, shadow 35%, accent 8%",
+      "file": "phase_a/parts/body_04.png"
+    },
+    {
+      "temp_id": "body_05",
+      "class": "corpse",
+      "slot": "dead",
+      "name": "dead",
+      "role_of_part": "corpse",
+      "pixel_size": [
+        56,
+        28
+      ],
+      "notable_features": "56x28 wide, thickest run 27 px, outline 46%, shadow 39%, accent 8%",
+      "file": "phase_a/parts/body_05.png"
+    },
+    {
+      "temp_id": "helmet_00",
+      "class": "helmet",
+      "slot": "helmet_1",
+      "name": "helmet_1",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        11,
+        11
+      ],
+      "notable_features": "11x11 compact, thickest run 11 px, shadow 46%, outline 42%, base 4%",
+      "file": "phase_a/parts/helmet_00.png"
+    },
+    {
+      "temp_id": "helmet_01",
+      "class": "helmet",
+      "slot": "helmet_2",
+      "name": "helmet_2",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        14,
+        15
+      ],
+      "notable_features": "14x15 compact, thickest run 11 px, outline 47%, shadow 44%, base 4%",
+      "file": "phase_a/parts/helmet_01.png"
+    },
+    {
+      "temp_id": "helmet_02",
+      "class": "helmet",
+      "slot": "helmet_3",
+      "name": "helmet_3",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        15,
+        12
+      ],
+      "notable_features": "15x12 compact, thickest run 12 px, outline 47%, shadow 37%, base 7%",
+      "file": "phase_a/parts/helmet_02.png"
+    },
+    {
+      "temp_id": "item_00",
+      "class": "item",
+      "slot": "carbine_1",
+      "name": "carbine",
+      "role_of_part": "weapon_ranged",
+      "pixel_size": [
+        24,
+        10
+      ],
+      "notable_features": "24x10 wide, thickest run 10 px, outline 50%, shadow 37%, accent 6%",
+      "file": "phase_a/parts/item_00.png"
+    },
+    {
+      "temp_id": "item_01",
+      "class": "item",
+      "slot": "carbine_2",
+      "name": "carbine",
+      "role_of_part": "weapon_ranged",
+      "pixel_size": [
+        17,
+        13
+      ],
+      "notable_features": "17x13 compact, thickest run 12 px, outline 50%, shadow 31%, accent 7%",
+      "file": "phase_a/parts/item_01.png"
+    },
+    {
+      "temp_id": "item_02",
+      "class": "item",
+      "slot": "carbine_3",
+      "name": "carbine",
+      "role_of_part": "weapon_ranged",
+      "pixel_size": [
+        32,
+        11
+      ],
+      "notable_features": "32x11 wide, thickest run 10 px, outline 51%, shadow 35%, accent 10%",
+      "file": "phase_a/parts/item_02.png"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+id: heavy
+race: rebels
+size:
+  tiles_w: 2
+  tiles_h: 2
+behavior: melee
+stats:
+  hp: 80
+  speed: 35
+  damage: 18
+  detect_range: 140
+sprites:
+  parts_dir: assets/fallback/enemies/rebels/heavy/parts
+  palette: assets/fallback/enemies/rebels/heavy/palette.json
+  bodies:
+  - run_1
+  - run_2
+  - idle
+  - attack_slam
+  - crouch
+  - dead
+  combos:
+  - helmet: helmet_1
+    weapon: hammer_1
+  - helmet: helmet_2
+    weapon: hammer_2
+  - helmet: helmet_3
+    weapon: hammer_3
+  - helmet: helmet_1
+    weapon: hammer_2
+  - helmet: helmet_2
+    weapon: hammer_3
+  anchors: assets/fallback/enemies/rebels/heavy/anchors.json
+accent: red
+area_melee: true
+area_radius_px: 48

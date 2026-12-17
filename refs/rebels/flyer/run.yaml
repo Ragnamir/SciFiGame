@@ -1,0 +1,125 @@
+race: rebels
+role: flyer
+sheet: flyer_sheet.png
+hand_edited: false
+min_area: 500
+canvas:
+  body:
+  - 64
+  - 64
+  bottom_body: 60
+  dead:
+  - 64
+  - 48
+  bottom_dead: 44
+  variant:
+  - 128
+  - 96
+  variant_pad: 8
+  variant_body_x: 24
+  margin: 4
+rows:
+- y:
+  - 0.03
+  - 0.42
+  slots:
+  - id: fly_1
+    class: body
+  - id: fly_2
+    class: body
+- y:
+  - 0.42
+  - 0.71
+  slots:
+  - id: attack_dive
+    class: body
+  - id: dead
+    class: corpse
+- y:
+  - 0.71
+  - 0.84
+  slots:
+  - id: helmet_1
+    class: helmet
+  - id: helmet_2
+    class: helmet
+  - id: helmet_3
+    class: helmet
+- y:
+  - 0.84
+  - 0.93
+  slots:
+  - id: chain
+    class: item
+  - id: flame_sword
+    class: item
+  - id: energy_sword
+    class: item
+frames:
+- fly_1
+- fly_2
+- attack_dive
+- dead
+combos:
+- - 1
+  - 1
+- - 1
+  - 2
+- - 1
+  - 3
+- - 2
+  - 1
+- - 2
+  - 2
+- - 2
+  - 3
+- - 3
+  - 1
+- - 3
+  - 2
+- - 3
+  - 3
+equipment: helmet+item
+item_kind:
+  chain: melee
+  flame_sword: melee
+  energy_sword: melee
+item_labels:
+  chain: chain
+  flame_sword: flame_sword
+  energy_sword: energy_sword
+item_role:
+  chain: weapon_melee
+  flame_sword: weapon_melee
+  energy_sword: weapon_melee
+item_h_frac: 0.3
+item_max_w: 36
+helmet_h_frac: 0.3
+helmet_max_w: 26
+accent_hues:
+- 330
+- 15
+frame_ms: 80
+gif_scale: 4
+orientation:
+  chain:
+    fly_1: 90
+    fly_2: 90
+    attack_dive: 90
+    dead: 0
+  flame_sword:
+    fly_1: 90
+    fly_2: 90
+    attack_dive: 90
+    dead: 0
+  energy_sword:
+    fly_1: 90
+    fly_2: 90
+    attack_dive: 90
+    dead: 0
+corpse_item: false
+anchor_rule: 'flyer flies: no idle; fly_1<->fly_2 loop; attack_dive strikes DOWN
+  hand extended down; corpse lies on the ground, no helmet and no weapon'
+absent_by_design:
+  idle: the role lives in flight; the loop is fly_1 -> fly_2, no idle frame
+  crouch: a flying role has no crouch frame; no frame is invented

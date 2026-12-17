@@ -1,0 +1,39 @@
+{
+  "race": "mech",
+  "role": "runner",
+  "source": "generate_enemy_fallbacks.py (mech procedural scheme)",
+  "roles": {
+    "outline": [
+      14,
+      18,
+      22
+    ],
+    "shadow": [
+      42,
+      52,
+      62
+    ],
+    "base": [
+      102,
+      114,
+      126
+    ],
+    "accent": [
+      96,
+      224,
+      255
+    ],
+    "highlight": [
+      184,
+      196,
+      208
+    ]
+  },
+  "hex": {
+    "outline": "#0e1216",
+    "shadow": "#2a343e",
+    "base": "#66727e",
+    "accent": "#60e0ff",
+    "highlight": "#b8c4d0"
+  }
+}

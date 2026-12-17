@@ -1,0 +1,44 @@
+# Player archetype (§13): medik (combat medic).
+# Stage 9 profile: a single one-handed ranged weapon for now.
+id: medik
+display_name: Medik (Combat Medic)
+status: pending
+todo:
+  - "§12.3 player sheets A-D are not generated yet (TBD-10)"
+  - "revive/heal support kit is a later-stage expansion (TBD)"
+mechanics:
+  one_handed_ranged: true   # v1 ships a single one-handed ranged weapon
+size: {tiles_w: 2, tiles_h: 2}
+stats: {hp: 100, speed: 100, jump: 260}
+sprites:
+  sheets_dir: assets/fallback/player/frames
+  sheets: [A_movement, B_grip1, C_attacks, D_dual]
+  fallback_dir: assets/fallback/player
+  fallback_manifest: assets/fallback/player/manifest_fallback.json
+  bodies:
+    - idle
+    - run_1
+    - run_2
+    - jump
+    - fall
+    - land
+    - vault
+    - climb
+    - hurt
+    - shoot_1H
+    - melee_1H
+    - shoot_dual
+    - melee_dual
+  parts: [pistol]
+  anchors: assets/fallback/player/manifest_fallback.json
+grips:
+  G_ONE:      [idle, run_1, run_2]
+  G_DUAL_SAME: [idle, run_1, run_2]
+attacks:
+  shoot_1H:  {frame: shoot_1H,  attack_hand: near, off_hand: hip}
+  melee_1H:  {frame: melee_1H,  attack_hand: near, off_hand: hip}
+  shoot_dual: {frame: shoot_dual, attack_hand: both, per_hand: true}
+  melee_dual: {frame: melee_dual, attack_hand: both, per_hand: true}
+loadouts:
+  pistol:        {grip: G_ONE,      items: [pistol],          atk: shoot_1H}
+  twin_pistols:  {grip: G_DUAL_SAME, items: [pistol, pistol], atk: shoot_dual}

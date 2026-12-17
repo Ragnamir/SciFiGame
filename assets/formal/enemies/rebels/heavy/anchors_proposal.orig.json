@@ -1,0 +1,98 @@
+{
+  "race": "rebels",
+  "role": "heavy",
+  "sheet": "heavy_sheet.jpg",
+  "source": "proposal",
+  "frames": {
+    "run_1": {
+      "head": [
+        30.0,
+        18.5
+      ],
+      "item_anchor": [
+        30.75,
+        41.75
+      ]
+    },
+    "run_2": {
+      "head": [
+        28.5,
+        18.5
+      ],
+      "item_anchor": [
+        30.75,
+        40.5
+      ]
+    },
+    "idle": {
+      "head": [
+        31.5,
+        18.5
+      ],
+      "item_anchor": [
+        38.25,
+        31.5
+      ]
+    },
+    "attack": {
+      "head": [
+        28.5,
+        29.0
+      ],
+      "item_anchor": [
+        57.0,
+        43.0
+      ]
+    },
+    "dead": {
+      "head": [
+        13.57,
+        27.5
+      ],
+      "item_anchor": [
+        93.0,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "item_00": {
+      "grip": [
+        8.0,
+        6.29
+      ]
+    },
+    "item_01": {
+      "grip": [
+        7.0,
+        10.5
+      ]
+    },
+    "item_02": {
+      "grip": [
+        7.0,
+        8.5
+      ]
+    }
+  },
+  "helmets": {
+    "helmet_00": {
+      "head": [
+        9.5,
+        28.0
+      ]
+    },
+    "helmet_01": {
+      "head": [
+        12.5,
+        21.0
+      ]
+    },
+    "helmet_02": {
+      "head": [
+        9.0,
+        16.0
+      ]
+    }
+  }
+}

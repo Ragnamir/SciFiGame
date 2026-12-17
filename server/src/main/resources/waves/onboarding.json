@@ -1,0 +1,31 @@
+{
+  "waves": [
+    {
+      "race": "rebels",
+      "at": 180,
+      "spawns": [
+        { "role": "melee",  "delay": 0 },
+        { "role": "melee",  "delay": 20 },
+        { "role": "shooter", "delay": 40 }
+      ]
+    },
+    {
+      "race": "hive",
+      "at": 360,
+      "spawns": [
+        { "role": "runner",  "delay": 0 },
+        { "role": "runner",  "delay": 20 },
+        { "role": "shooter", "delay": 40 }
+      ]
+    },
+    {
+      "race": "mech",
+      "at": 540,
+      "spawns": [
+        { "role": "heavy",  "delay": 0 },
+        { "role": "shield", "delay": 20 },
+        { "role": "shooter", "delay": 40 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "assets": {
+    "enemies/rebels/flyer": {
+      "path": {
+        "anchors": "assets/fallback/enemies/rebels/flyer/anchors.json",
+        "palette": "assets/fallback/enemies/rebels/flyer/palette.json",
+        "parts_dir": "assets/fallback/enemies/rebels/flyer/parts",
+        "role_dir": "assets/fallback/enemies/rebels/flyer"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "enemies/rebels/heavy": {
+      "path": {
+        "anchors": "assets/fallback/enemies/rebels/heavy/anchors.json",
+        "palette": "assets/fallback/enemies/rebels/heavy/palette.json",
+        "parts_dir": "assets/fallback/enemies/rebels/heavy/parts",
+        "role_dir": "assets/fallback/enemies/rebels/heavy"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "enemies/rebels/melee": {
+      "path": {
+        "anchors": "assets/fallback/enemies/rebels/melee/anchors.json",
+        "palette": "assets/fallback/enemies/rebels/melee/palette.json",
+        "parts_dir": "assets/fallback/enemies/rebels/melee/parts",
+        "role_dir": "assets/fallback/enemies/rebels/melee"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "enemies/rebels/runner": {
+      "path": {
+        "anchors": "assets/fallback/enemies/rebels/runner/anchors.json",
+        "palette": "assets/fallback/enemies/rebels/runner/palette.json",
+        "parts_dir": "assets/fallback/enemies/rebels/runner/parts",
+        "role_dir": "assets/fallback/enemies/rebels/runner"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "enemies/rebels/shield": {
+      "path": {
+        "anchors": "assets/fallback/enemies/rebels/shield/anchors.json",
+        "palette": "assets/fallback/enemies/rebels/shield/palette.json",
+        "parts_dir": "assets/fallback/enemies/rebels/shield/parts",
+        "role_dir": "assets/fallback/enemies/rebels/shield"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "enemies/rebels/shooter": {
+      "path": {
+        "anchors": "assets/formal/enemies/rebels/shooter/anchors.json",
+        "palette": "assets/formal/enemies/rebels/shooter/palette.json",
+        "parts_dir": "assets/formal/enemies/rebels/shooter/parts",
+        "role_dir": "assets/formal/enemies/rebels/shooter"
+      },
+      "present": true,
+      "source": "formal"
+    },
+    "fx/armor-hit": {
+      "path": {
+        "manifest": "assets/formal/fx/armor-hit/manifest.json",
+        "palette": "assets/formal/fx/armor-hit/palette.json",
+        "parts_dir": "assets/formal/fx/armor-hit/parts"
+      },
+      "present": true,
+      "source": "formal"
+    },
+    "fx/blood-hit": {
+      "path": {
+        "manifest": "assets/formal/fx/blood-hit/manifest.json",
+        "palette": "assets/formal/fx/blood-hit/palette.json",
+        "parts_dir": "assets/formal/fx/blood-hit/parts"
+      },
+      "present": true,
+      "source": "formal"
+    },
+    "fx/explosion": {
+      "path": {
+        "manifest": "assets/formal/fx/explosion/manifest.json",
+        "palette": "assets/formal/fx/explosion/palette.json",
+        "parts_dir": "assets/formal/fx/explosion/parts"
+      },
+      "present": true,
+      "source": "formal"
+    },
+    "player/manifest": {
+      "path": {
+        "path": "assets/fallback/player/manifest_fallback.json"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "player/palettes": {
+      "path": {
+        "path": "assets/fallback/player/palette.json"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "projectiles/atlas": {
+      "path": {
+        "path": "assets/fallback/projectiles/atlas_projectiles.png"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "projectiles/manifest": {
+      "path": {
+        "path": "assets/fallback/projectiles/manifest_projectiles.json"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "projectiles/palettes": {
+      "path": {
+        "path": "assets/fallback/projectiles/palettes_projectiles.json"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "sounds/enemy_died": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/explosion": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/melee_hit": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/player_died": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/player_joined": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/player_left": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/projectile_impact": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/prop_broken": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/shot_fired": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/world_started": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "sounds/world_stopped": {
+      "path": {
+        "fallback": "procedural"
+      },
+      "present": true,
+      "source": "procedural"
+    },
+    "tiles/background": {
+      "path": {
+        "path": "assets/fallback/tiles/background.png"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "tiles/manifest": {
+      "path": {
+        "path": "assets/fallback/tiles/manifest.json"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "tiles/palette": {
+      "path": {
+        "path": "assets/fallback/tiles/palette.json"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "tiles/tileset": {
+      "path": {
+        "path": "assets/fallback/tiles/tileset.png"
+      },
+      "present": true,
+      "source": "fallback"
+    },
+    "tiles/viewer": {
+      "path": {
+        "path": "assets/fallback/tiles/viewer.html"
+      },
+      "present": true,
+      "source": "fallback"
+    }
+  },
+  "generator": "game/asset_board.py",
+  "missing": [],
+  "note": "formal wins over fallback; an id with none is a build error.",
+  "ok": true,
+  "sounds": {
+    "events": {
+      "1": "player_joined",
+      "10": "melee_hit",
+      "11": "enemy_died",
+      "2": "player_left",
+      "3": "world_started",
+      "4": "world_stopped",
+      "5": "player_died",
+      "6": "prop_broken",
+      "7": "shot_fired",
+      "8": "projectile_impact",
+      "9": "explosion"
+    },
+    "ids": {
+      "enemy_died": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "explosion": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "melee_hit": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "player_died": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "player_joined": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "player_left": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "projectile_impact": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "prop_broken": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "shot_fired": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "world_started": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      },
+      "world_stopped": {
+        "fallback": "procedural",
+        "formal": null,
+        "present": true,
+        "source": "procedural"
+      }
+    }
+  },
+  "version": 1
+}

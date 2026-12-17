@@ -1,0 +1,3 @@
+stage,object,check,value,verdict,note
+scale,armor-hit,common scale,0.1818,PASS,
+audit,armor-hit,palette on disk,8 colours (max 8),PASS,

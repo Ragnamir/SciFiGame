@@ -1,0 +1,74 @@
+{
+  "race": "rebels",
+  "role": "runner",
+  "sheet": "runner_sheet.jpg",
+  "status": "proposal",
+  "note": "PROJECT, not truth.  Rename a part by editing `name`; phase B writes parts/<name>.png.  `notable_features` is the evidence for accepting the name.",
+  "parts": [
+    {
+      "temp_id": "body_00",
+      "class": "body",
+      "slot": "run_1",
+      "name": "run_1",
+      "role_of_part": "body",
+      "pixel_size": [
+        39,
+        23
+      ],
+      "notable_features": "39x23 wide, thickest run 20 px, outline 45%, base 35%, shadow 12%",
+      "file": "phase_a/parts/body_00.png"
+    },
+    {
+      "temp_id": "body_01",
+      "class": "body",
+      "slot": "run_2",
+      "name": "run_2",
+      "role_of_part": "body",
+      "pixel_size": [
+        33,
+        25
+      ],
+      "notable_features": "33x25 compact, thickest run 21 px, outline 45%, base 35%, shadow 15%",
+      "file": "phase_a/parts/body_01.png"
+    },
+    {
+      "temp_id": "body_02",
+      "class": "body",
+      "slot": "idle",
+      "name": "idle",
+      "role_of_part": "body",
+      "pixel_size": [
+        32,
+        25
+      ],
+      "notable_features": "32x25 compact, thickest run 22 px, outline 44%, base 32%, shadow 17%",
+      "file": "phase_a/parts/body_02.png"
+    },
+    {
+      "temp_id": "body_03",
+      "class": "body",
+      "slot": "attack_lunge",
+      "name": "attack_lunge",
+      "role_of_part": "body",
+      "pixel_size": [
+        48,
+        28
+      ],
+      "notable_features": "48x28 wide, thickest run 23 px, outline 41%, base 36%, shadow 16%",
+      "file": "phase_a/parts/body_03.png"
+    },
+    {
+      "temp_id": "body_04",
+      "class": "corpse",
+      "slot": "dead",
+      "name": "dead",
+      "role_of_part": "corpse",
+      "pixel_size": [
+        56,
+        15
+      ],
+      "notable_features": "56x15 wide, thickest run 14 px, outline 43%, base 34%, shadow 14%",
+      "file": "phase_a/parts/body_04.png"
+    }
+  ]
+}

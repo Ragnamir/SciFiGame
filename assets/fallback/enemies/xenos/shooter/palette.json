@@ -1,0 +1,39 @@
+{
+  "race": "xenos",
+  "role": "shooter",
+  "source": "generate_enemy_fallbacks.py (xenos procedural scheme)",
+  "roles": {
+    "outline": [
+      24,
+      6,
+      26
+    ],
+    "shadow": [
+      66,
+      16,
+      62
+    ],
+    "base": [
+      160,
+      42,
+      138
+    ],
+    "accent": [
+      96,
+      224,
+      255
+    ],
+    "highlight": [
+      255,
+      122,
+      208
+    ]
+  },
+  "hex": {
+    "outline": "#18061a",
+    "shadow": "#42103e",
+    "base": "#a02a8a",
+    "accent": "#60e0ff",
+    "highlight": "#ff7ad0"
+  }
+}

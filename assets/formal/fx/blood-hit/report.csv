@@ -1,0 +1,3 @@
+stage,object,check,value,verdict,note
+scale,blood-hit,common scale,0.1881,PASS,
+audit,blood-hit,palette on disk,8 colours (max 8),PASS,

@@ -1,0 +1,36 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,5,PASS,
+shadow,"(404,205)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(712,205)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(24,218)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(123,491)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(588,593)",shadow fully removed,"rows 696-696 cut (grey fill, 1 rows, 87 px wide); new bottom row 695",PASS,
+scale,sheet,body scale,0.1101,PASS,"canvas 56x40, floor row 36"
+scale,sheet,corpse scale,0.1474,PASS,
+scale,run_1,enclosed transparency,1 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_1,downscale,358x207 -> 39x23 (0.1101),PASS,
+scale,run_2,enclosed transparency,17 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_2,downscale,298x225 -> 33x25 (0.1101),PASS,
+scale,idle,downscale,291x225 -> 32x25 (0.1101),PASS,
+scale,attack_lunge,downscale,436x257 -> 48x28 (0.1101),PASS,
+scale,dead,corpse orientation,"head was on the right, mirrored",PASS,"the head ends on the left, as the role contract asks"
+scale,dead,enclosed transparency,2 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,dead,downscale,380x103 -> 56x15 (0.1474),PASS,
+palette,role,5 distinct colours,5,PASS,
+palette,role,darkening control,98.8%,PASS,
+palette,role,light zone kept,96.0%,PASS,
+parts,body_00,saved,39x23,PASS,
+parts,body_01,saved,33x25,PASS,
+parts,body_02,saved,32x25,PASS,
+parts,body_03,saved,48x28,PASS,
+parts,body_04,saved,56x15,PASS,
+assembly,run_1,contour is outline,100% of 138 px,PASS,
+assembly,run_1,no colour outside the palette,5 colours,PASS,
+assembly,run_2,contour is outline,100% of 102 px,PASS,
+assembly,run_2,no colour outside the palette,5 colours,PASS,
+assembly,idle,contour is outline,100% of 135 px,PASS,
+assembly,idle,no colour outside the palette,5 colours,PASS,
+assembly,attack_lunge,contour is outline,100% of 177 px,PASS,
+assembly,attack_lunge,no colour outside the palette,5 colours,PASS,
+assembly,dead,contour is outline,100% of 119 px,PASS,
+assembly,dead,no colour outside the palette,5 colours,PASS,

@@ -1,0 +1,35 @@
+id: melee
+race: rebels
+size:
+  tiles_w: 2
+  tiles_h: 2
+behavior: melee
+stats:
+  hp: 45
+  speed: 65
+  damage: 14
+  detect_range: 160
+sprites:
+  parts_dir: assets/fallback/enemies/rebels/melee/parts
+  palette: assets/fallback/enemies/rebels/melee/palette.json
+  bodies:
+  - run_1
+  - run_2
+  - idle
+  - attack_overhead
+  - attack_thrust
+  - crouch
+  - dead
+  combos:
+  - helmet: helmet_1
+    weapon: cleaver
+  - helmet: helmet_2
+    weapon: mace
+  - helmet: helmet_3
+    weapon: pipe
+  - helmet: helmet_1
+    weapon: mace
+  - helmet: helmet_2
+    weapon: pipe
+  anchors: assets/fallback/enemies/rebels/melee/anchors.json
+accent: red

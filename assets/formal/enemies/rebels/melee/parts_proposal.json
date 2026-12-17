@@ -1,0 +1,165 @@
+{
+  "race": "rebels",
+  "role": "melee",
+  "sheet": "melee_sheet.jpg",
+  "status": "proposal",
+  "note": "PROJECT, not truth.  Rename a part by editing `name`; phase B writes parts/<name>.png.  `notable_features` is the evidence for accepting the name.",
+  "parts": [
+    {
+      "temp_id": "body_00",
+      "class": "body",
+      "slot": "run_2",
+      "name": "run_2",
+      "role_of_part": "body",
+      "pixel_size": [
+        32,
+        38
+      ],
+      "notable_features": "32x38 compact, thickest run 38 px, outline 51%, base 23%, shadow 21%",
+      "file": "phase_a/parts/body_00.png"
+    },
+    {
+      "temp_id": "body_01",
+      "class": "body",
+      "slot": "idle",
+      "name": "idle",
+      "role_of_part": "body",
+      "pixel_size": [
+        24,
+        38
+      ],
+      "notable_features": "24x38 tall, thickest run 37 px, outline 53%, base 28%, shadow 12%",
+      "file": "phase_a/parts/body_01.png"
+    },
+    {
+      "temp_id": "body_02",
+      "class": "body",
+      "slot": "attack_overhead",
+      "name": "attack_overhead",
+      "role_of_part": "body",
+      "pixel_size": [
+        32,
+        45
+      ],
+      "notable_features": "32x45 compact, thickest run 30 px, outline 52%, base 27%, shadow 17%",
+      "file": "phase_a/parts/body_02.png"
+    },
+    {
+      "temp_id": "body_03",
+      "class": "body",
+      "slot": "attack_thrust",
+      "name": "attack_thrust",
+      "role_of_part": "body",
+      "pixel_size": [
+        40,
+        34
+      ],
+      "notable_features": "40x34 compact, thickest run 34 px, outline 45%, shadow 28%, base 23%",
+      "file": "phase_a/parts/body_03.png"
+    },
+    {
+      "temp_id": "body_04",
+      "class": "body",
+      "slot": "crouch",
+      "name": "crouch",
+      "role_of_part": "body",
+      "pixel_size": [
+        37,
+        28
+      ],
+      "notable_features": "37x28 compact, thickest run 28 px, outline 51%, shadow 23%, base 23%",
+      "file": "phase_a/parts/body_04.png"
+    },
+    {
+      "temp_id": "body_05",
+      "class": "corpse",
+      "slot": "dead",
+      "name": "dead",
+      "role_of_part": "corpse",
+      "pixel_size": [
+        56,
+        20
+      ],
+      "notable_features": "56x20 wide, thickest run 20 px, outline 50%, base 31%, shadow 14%",
+      "file": "phase_a/parts/body_05.png"
+    },
+    {
+      "temp_id": "helmet_00",
+      "class": "helmet",
+      "slot": "helmet_1",
+      "name": "helmet_1",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        17,
+        17
+      ],
+      "notable_features": "17x17 compact, thickest run 17 px, outline 34%, base 31%, shadow 16%",
+      "file": "phase_a/parts/helmet_00.png"
+    },
+    {
+      "temp_id": "helmet_01",
+      "class": "helmet",
+      "slot": "helmet_2",
+      "name": "helmet_2",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        17,
+        17
+      ],
+      "notable_features": "17x17 compact, thickest run 17 px, base 42%, outline 34%, shadow 13%",
+      "file": "phase_a/parts/helmet_01.png"
+    },
+    {
+      "temp_id": "helmet_02",
+      "class": "helmet",
+      "slot": "helmet_3",
+      "name": "helmet_3",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        20,
+        22
+      ],
+      "notable_features": "20x22 compact, thickest run 21 px, outline 38%, base 24%, accent 22%",
+      "file": "phase_a/parts/helmet_02.png"
+    },
+    {
+      "temp_id": "item_00",
+      "class": "item",
+      "slot": "cleaver",
+      "name": "cleaver",
+      "role_of_part": "weapon_melee",
+      "pixel_size": [
+        32,
+        10
+      ],
+      "notable_features": "32x10 wide, thickest run 10 px, base 42%, outline 31%, shadow 13%",
+      "file": "phase_a/parts/item_00.png"
+    },
+    {
+      "temp_id": "item_01",
+      "class": "item",
+      "slot": "mace",
+      "name": "mace",
+      "role_of_part": "weapon_melee",
+      "pixel_size": [
+        40,
+        10
+      ],
+      "notable_features": "40x10 wide, thickest run 7 px, outline 49%, shadow 21%, base 18%",
+      "file": "phase_a/parts/item_01.png"
+    },
+    {
+      "temp_id": "item_02",
+      "class": "item",
+      "slot": "pipe",
+      "name": "pipe_wrench",
+      "role_of_part": "weapon_melee",
+      "pixel_size": [
+        38,
+        13
+      ],
+      "notable_features": "38x13 wide, thickest run 12 px, outline 47%, base 41%, shadow 10%",
+      "file": "phase_a/parts/item_02.png"
+    }
+  ]
+}

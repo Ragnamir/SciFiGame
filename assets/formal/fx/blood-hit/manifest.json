@@ -1,0 +1,64 @@
+{
+  "fx": "blood-hit",
+  "source": "blood-hit.png",
+  "canvas": [
+    64,
+    64
+  ],
+  "frame_ms": 60,
+  "gif_scale": 4,
+  "palette_max": 8,
+  "scale": 0.188088,
+  "anchor": {
+    "x": 176.98,
+    "y": 504.87
+  },
+  "anchor_mode": "centre",
+  "anchor_floats_check": false,
+  "frame_count": 3,
+  "frames": [
+    {
+      "id": "f1",
+      "file": "parts/frame_f1.png",
+      "w": 64,
+      "h": 64,
+      "offset_x": 6,
+      "offset_y": 4,
+      "source": [
+        40,
+        358,
+        307,
+        655
+      ]
+    },
+    {
+      "id": "f2",
+      "file": "parts/frame_f2.png",
+      "w": 64,
+      "h": 64,
+      "offset_x": 1,
+      "offset_y": 4,
+      "source": [
+        358,
+        357,
+        666,
+        665
+      ]
+    },
+    {
+      "id": "f3",
+      "file": "parts/frame_f3.png",
+      "w": 64,
+      "h": 64,
+      "offset_x": 16,
+      "offset_y": 0,
+      "source": [
+        767,
+        347,
+        932,
+        665
+      ]
+    }
+  ],
+  "palette": "palette.json"
+}

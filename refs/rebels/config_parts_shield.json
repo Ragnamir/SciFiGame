@@ -1,0 +1,266 @@
+{
+  "race": "rebels",
+  "role": "shield",
+  "sheet": "shield_sheet.jpg",
+  "source": "derived",
+  "anchor_rule": "run/idle: the shield is centred on the near forearm so it covers the forearm and the elbow and never the fist; corpse: helmet on the ground beside the head, no shield",
+  "canvas": {
+    "body": [
+      48,
+      64
+    ],
+    "bottom_body": 60,
+    "dead": [
+      64,
+      48
+    ],
+    "bottom_dead": 44,
+    "variant": [
+      112,
+      96
+    ],
+    "variant_body_x": 32
+  },
+  "scales": {
+    "body": 0.108401,
+    "dead": 0.157746
+  },
+  "equipment": "helmet+item",
+  "attacks": [
+    "bash"
+  ],
+  "combos": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "frames": {
+    "body_run_1": {
+      "head": [
+        13,
+        28,
+        36,
+        38
+      ],
+      "head_cx": 24.5,
+      "mode": "grip",
+      "fist": [
+        26.0,
+        42.0
+      ],
+      "hand_zone": [
+        25.0,
+        40.0,
+        28.0,
+        44.0
+      ],
+      "forearm": [
+        30.0,
+        31.0,
+        35.0,
+        35.0
+      ],
+      "forearm_centre": [
+        32.5,
+        33.0
+      ],
+      "near_hand": [
+        36.0,
+        31.0,
+        36.0,
+        35.0
+      ],
+      "forearm_front": 35.0
+    },
+    "body_run_2": {
+      "head": [
+        14,
+        28,
+        34,
+        34
+      ],
+      "head_cx": 24.0,
+      "mode": "grip",
+      "fist": [
+        27.0,
+        42.0
+      ],
+      "hand_zone": [
+        26.0,
+        40.0,
+        29.0,
+        44.0
+      ],
+      "forearm": [
+        30.0,
+        35.0,
+        35.0,
+        39.0
+      ],
+      "forearm_centre": [
+        32.5,
+        37.0
+      ],
+      "near_hand": [
+        36.0,
+        35.0,
+        36.0,
+        39.0
+      ],
+      "forearm_front": 35.0
+    },
+    "body_idle": {
+      "head": [
+        15,
+        28,
+        31,
+        34
+      ],
+      "head_cx": 23.0,
+      "mode": "grip",
+      "fist": [
+        31.0,
+        42.0
+      ],
+      "hand_zone": [
+        30.0,
+        40.0,
+        33.0,
+        44.0
+      ],
+      "forearm": [
+        26.0,
+        37.0,
+        31.0,
+        41.0
+      ],
+      "forearm_centre": [
+        28.5,
+        39.0
+      ],
+      "near_hand": [
+        32.0,
+        37.0,
+        32.0,
+        41.0
+      ],
+      "forearm_front": 31.0
+    },
+    "body_attack_lunge": {
+      "head": [
+        20,
+        38,
+        43,
+        45
+      ],
+      "head_cx": 31.5,
+      "mode": "grip",
+      "fist": [
+        28.0,
+        47.0
+      ],
+      "hand_zone": [
+        27.0,
+        45.0,
+        30.0,
+        49.0
+      ],
+      "forearm": [
+        38.0,
+        41.0,
+        42.0,
+        43.0
+      ],
+      "forearm_centre": [
+        40.0,
+        42.0
+      ],
+      "near_hand": [
+        43.0,
+        41.0,
+        43.0,
+        43.0
+      ],
+      "forearm_front": 42.0
+    },
+    "dead": {
+      "mode": "floor",
+      "head_side": "left",
+      "head_source_side": "right",
+      "head": [
+        4.0,
+        24.0,
+        15.0,
+        43.0
+      ],
+      "grip": [
+        38.1,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "shield_1": {
+      "kind": "shield",
+      "label": "oval",
+      "grip": [
+        16.0,
+        11.0
+      ],
+      "size": [
+        29,
+        19
+      ],
+      "fill": 0.67,
+      "source_px": 35450,
+      "downscale_px": 369
+    },
+    "shield_2": {
+      "kind": "shield",
+      "label": "spiked_round",
+      "grip": [
+        13.0,
+        13.0
+      ],
+      "size": [
+        23,
+        23
+      ],
+      "fill": 0.631,
+      "source_px": 32630,
+      "downscale_px": 334
+    },
+    "shield_3": {
+      "kind": "shield",
+      "label": "rectangular",
+      "grip": [
+        16.0,
+        13.0
+      ],
+      "size": [
+        29,
+        23
+      ],
+      "fill": 0.621,
+      "source_px": 39769,
+      "downscale_px": 414
+    }
+  }
+}

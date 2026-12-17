@@ -1,0 +1,117 @@
+{
+  "source": "geometric fallback",
+  "frames": {
+    "body_run_1": {
+      "mode": "grip",
+      "palm": [
+        30.0,
+        19.0
+      ],
+      "head": [
+        24.0,
+        12.0
+      ],
+      "grip": [
+        30.0,
+        19.0
+      ],
+      "item_anchor": [
+        30.0,
+        19.0
+      ]
+    },
+    "body_run_2": {
+      "mode": "grip",
+      "palm": [
+        30.0,
+        19.0
+      ],
+      "head": [
+        22.0,
+        12.0
+      ],
+      "grip": [
+        30.0,
+        19.0
+      ],
+      "item_anchor": [
+        30.0,
+        19.0
+      ]
+    },
+    "body_idle": {
+      "mode": "grip",
+      "palm": [
+        30.0,
+        19.0
+      ],
+      "head": [
+        23.0,
+        12.0
+      ],
+      "grip": [
+        30.0,
+        19.0
+      ],
+      "item_anchor": [
+        30.0,
+        19.0
+      ]
+    },
+    "body_attack_lunge": {
+      "mode": "grip",
+      "palm": [
+        34.0,
+        20.0
+      ],
+      "head": [
+        18.0,
+        14.0
+      ],
+      "grip": [
+        34.0,
+        20.0
+      ],
+      "item_anchor": [
+        34.0,
+        20.0
+      ]
+    },
+    "dead": {
+      "mode": "floor",
+      "head_side": "right"
+    }
+  },
+  "weapons": {
+    "shield_1": {
+      "grip": [
+        13.0,
+        19.0
+      ],
+      "fore": [
+        14.0,
+        10.0
+      ]
+    },
+    "shield_2": {
+      "grip": [
+        13.0,
+        19.0
+      ],
+      "fore": [
+        14.0,
+        10.0
+      ]
+    },
+    "shield_3": {
+      "grip": [
+        13.0,
+        19.0
+      ],
+      "fore": [
+        14.0,
+        10.0
+      ]
+    }
+  }
+}

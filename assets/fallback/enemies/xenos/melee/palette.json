@@ -1,0 +1,39 @@
+{
+  "race": "xenos",
+  "role": "melee",
+  "source": "generate_enemy_fallbacks.py (xenos procedural scheme)",
+  "roles": {
+    "outline": [
+      20,
+      6,
+      26
+    ],
+    "shadow": [
+      52,
+      16,
+      74
+    ],
+    "base": [
+      122,
+      42,
+      176
+    ],
+    "accent": [
+      255,
+      122,
+      208
+    ],
+    "highlight": [
+      208,
+      122,
+      255
+    ]
+  },
+  "hex": {
+    "outline": "#14061a",
+    "shadow": "#34104a",
+    "base": "#7a2ab0",
+    "accent": "#ff7ad0",
+    "highlight": "#d07aff"
+  }
+}

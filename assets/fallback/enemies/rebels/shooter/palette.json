@@ -1,0 +1,39 @@
+{
+  "race": "rebels",
+  "role": "shooter",
+  "source": "generate_enemy_fallbacks.py (rebels procedural scheme)",
+  "roles": {
+    "outline": [
+      14,
+      24,
+      14
+    ],
+    "shadow": [
+      30,
+      58,
+      30
+    ],
+    "base": [
+      74,
+      122,
+      60
+    ],
+    "accent": [
+      255,
+      176,
+      96
+    ],
+    "highlight": [
+      143,
+      196,
+      122
+    ]
+  },
+  "hex": {
+    "outline": "#0e180e",
+    "shadow": "#1e3a1e",
+    "base": "#4a7a3c",
+    "accent": "#ffb060",
+    "highlight": "#8fc47a"
+  }
+}

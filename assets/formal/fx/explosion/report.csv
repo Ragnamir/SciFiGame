@@ -1,0 +1,3 @@
+stage,object,check,value,verdict,note
+scale,explosion,common scale,0.6667,PASS,
+audit,explosion,palette on disk,8 colours (max 8),PASS,

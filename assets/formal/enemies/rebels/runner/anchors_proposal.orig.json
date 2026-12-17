@@ -1,0 +1,43 @@
+{
+  "race": "rebels",
+  "role": "runner",
+  "sheet": "runner_sheet.jpg",
+  "source": "proposal",
+  "frames": {
+    "run_1": {
+      "head": [
+        31.0,
+        15.0
+      ]
+    },
+    "run_2": {
+      "head": [
+        27.5,
+        13.0
+      ]
+    },
+    "idle": {
+      "head": [
+        29.5,
+        13.0
+      ]
+    },
+    "attack_lunge": {
+      "head": [
+        33.0,
+        10.5
+      ]
+    },
+    "dead": {
+      "head": [
+        10.05,
+        36.0
+      ],
+      "item_anchor": [
+        61.0,
+        43.0
+      ]
+    }
+  },
+  "weapons": {}
+}

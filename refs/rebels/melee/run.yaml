@@ -1,0 +1,134 @@
+# Run configuration for the two-phase sprite pipeline.
+# Filled in before `sprite_pipeline.py analyze`; only read afterwards.
+# rows = expected sheet composition (band y in sheet fractions, slots in x order).
+race: rebels
+role: melee
+sheet: melee_sheet.jpg
+hand_edited: false
+canvas:
+  body:
+  - 48
+  - 64
+  bottom_body: 60
+  dead:
+  - 64
+  - 48
+  bottom_dead: 44
+  variant:
+  - 148
+  - 116
+  variant_pad: 8
+  variant_body_x: 50
+  margin: 4
+rows:
+- y:
+  - 0.05
+  - 0.34
+  slots:
+  - id: attack_overhead
+    class: body
+  - id: run_2
+    class: body
+  - id: idle
+    class: body
+- y:
+  - 0.4
+  - 0.548
+  slots:
+  - id: crouch
+    class: body
+  - id: attack_thrust
+    class: body
+- y:
+  - 0.548
+  - 0.63
+  slots:
+  - id: dead
+    class: corpse
+- y:
+  - 0.63
+  - 0.855
+  slots:
+  - id: helmet_1
+    class: helmet
+  - id: helmet_2
+    class: helmet
+  - id: helmet_3
+    class: helmet
+- y:
+  - 0.855
+  - 1.01
+  slots:
+  - id: cleaver
+    class: item
+  - id: mace
+    class: item
+  - id: pipe
+    class: item
+frames:
+- run_2
+- idle
+- attack_overhead
+- attack_thrust
+- crouch
+- dead
+combos:
+- - 1
+  - 1
+- - 2
+  - 2
+- - 3
+  - 3
+- - 1
+  - 2
+- - 2
+  - 3
+equipment: helmet+item
+item_kind:
+  cleaver: melee
+  mace: melee
+  pipe: melee
+item_labels:
+  cleaver: cleaver
+  mace: mace
+  pipe: pipe_wrench
+item_role:
+  cleaver: weapon_melee
+  mace: weapon_melee
+  pipe: weapon_melee
+item_h_frac: 0.3
+item_max_w: 36
+helmet_h_frac: 0.3
+helmet_max_w: 26
+accent_hues:
+- 330
+- 15
+frame_ms: 120
+gif_scale: 4
+orientation:
+  cleaver:
+    idle: 0
+    run_2: 90
+    crouch: 0
+    attack_overhead: 90
+    attack_thrust: 0
+    dead: 0
+  mace:
+    idle: 0
+    run_2: 90
+    crouch: 0
+    attack_overhead: 90
+    attack_thrust: 0
+    dead: 0
+  pipe:
+    idle: 0
+    run_2: 90
+    crouch: 0
+    attack_overhead: 90
+    attack_thrust: 0
+    dead: 0
+corpse_item: true
+anchor_rule: 'overhead: the fist above the crown, the item points up; thrust: the
+  fist of the extended arm, the item points forward; idle/run/crouch: the item at
+  the chest fist; corpse: the item on the ground beside the body'
+absent_by_design: {}

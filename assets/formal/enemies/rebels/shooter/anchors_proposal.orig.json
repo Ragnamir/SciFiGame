@@ -1,0 +1,120 @@
+{
+  "race": "rebels",
+  "role": "shooter",
+  "sheet": "shooter_sheet.jpg",
+  "source": "proposal",
+  "frames": {
+    "run_1": {
+      "head": [
+        27.0,
+        21.0
+      ],
+      "item_anchor": [
+        28.0,
+        33.0
+      ]
+    },
+    "run_2": {
+      "head": [
+        24.0,
+        21.0
+      ],
+      "item_anchor": [
+        26.0,
+        33.0
+      ]
+    },
+    "idle": {
+      "head": [
+        23.0,
+        21.0
+      ],
+      "item_anchor": [
+        25.0,
+        33.0
+      ]
+    },
+    "attack": {
+      "head": [
+        24.5,
+        22.0
+      ],
+      "item_anchor": [
+        41.0,
+        24.0
+      ]
+    },
+    "crouch": {
+      "head": [
+        26.5,
+        29.0
+      ],
+      "item_anchor": [
+        29.5,
+        36.0
+      ]
+    },
+    "dead": {
+      "head": [
+        10.05,
+        33.5
+      ],
+      "item_anchor": [
+        61.0,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "item_00": {
+      "grip": [
+        7.0,
+        8.0
+      ],
+      "fore": [
+        26.0,
+        5.0
+      ]
+    },
+    "item_01": {
+      "grip": [
+        6.0,
+        8.0
+      ],
+      "fore": [
+        23.0,
+        8.0
+      ]
+    },
+    "item_02": {
+      "grip": [
+        19.0,
+        13.5
+      ],
+      "fore": [
+        23.0,
+        12.0
+      ]
+    }
+  },
+  "helmets": {
+    "helmet_00": {
+      "head": [
+        7.5,
+        12.0
+      ]
+    },
+    "helmet_01": {
+      "head": [
+        8.0,
+        16.0
+      ]
+    },
+    "helmet_02": {
+      "head": [
+        8.5,
+        13.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "race": "undying",
+  "role": "melee",
+  "source": "generate_enemy_fallbacks.py (undying procedural scheme)",
+  "roles": {
+    "outline": [
+      26,
+      6,
+      6
+    ],
+    "shadow": [
+      74,
+      16,
+      16
+    ],
+    "base": [
+      168,
+      42,
+      42
+    ],
+    "accent": [
+      239,
+      228,
+      192
+    ],
+    "highlight": [
+      255,
+      106,
+      90
+    ]
+  },
+  "hex": {
+    "outline": "#1a0606",
+    "shadow": "#4a1010",
+    "base": "#a82a2a",
+    "accent": "#efe4c0",
+    "highlight": "#ff6a5a"
+  }
+}

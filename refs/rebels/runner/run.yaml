@@ -1,0 +1,72 @@
+# Run configuration for the two-phase sprite pipeline.
+# Filled in before `sprite_pipeline.py analyze`; only read afterwards.
+# rows = expected sheet composition (band y in sheet fractions, slots in x order).
+race: rebels
+role: runner
+sheet: runner_sheet.jpg
+hand_edited: false
+canvas:
+  body:
+  - 56
+  - 40
+  bottom_body: 36
+  dead:
+  - 64
+  - 48
+  bottom_dead: 44
+  variant:
+  - 72
+  - 52
+  variant_pad: 4
+  variant_body_x: 8
+  margin: 4
+rows:
+- y:
+  - 0.15
+  - 0.4
+  slots:
+  - id: run_1
+    class: body
+  - id: run_2
+    class: body
+  - id: idle
+    class: body
+- y:
+  - 0.44
+  - 0.56
+  slots:
+  - id: attack_lunge
+    class: body
+- y:
+  - 0.56
+  - 0.73
+  slots:
+  - id: dead
+    class: corpse
+frames:
+- run_1
+- run_2
+- idle
+- attack_lunge
+- dead
+combos: []
+equipment: none
+item_kind: {}
+item_labels: {}
+item_role: {}
+item_h_frac: 0.3
+item_max_w: 36
+helmet_h_frac: 0.3
+helmet_max_w: 26
+accent_hues:
+- 330
+- 15
+frame_ms: 120
+runner_frame_ms: 90
+gif_scale: 4
+orientation: {}
+corpse_item: false
+anchor_rule: 'quadruped: no helmet and no weapon; the open mouth marks the head end,
+  the paws mark the ground contact'
+absent_by_design:
+  crouch: a quadruped has no crouch frame by construction; no frame is invented

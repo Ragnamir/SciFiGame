@@ -1,0 +1,18 @@
+# FX sheet config: refs/fx/blood-hit.png (fully opaque, 1024x1024).
+# Only the declared cells are read; captions/grids/borders elsewhere are
+# ignored forever. Frame-1 flash centre becomes the canvas centre of all frames.
+class: fx
+fx: blood-hit
+sheet: blood-hit.png
+canvas: [64, 64]
+frame_ms: 60
+gif_scale: 4
+palette_max: 8
+frames:
+  - f1
+  - f2
+  - f3
+cells:
+  - {id: f1, x: [0, 340], y: [357, 655]}
+  - {id: f2, x: [341, 681], y: [357, 666]}
+  - {id: f3, x: [682, 1023], y: [347, 666]}

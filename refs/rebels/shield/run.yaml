@@ -1,0 +1,107 @@
+# Run configuration for the two-phase sprite pipeline.
+# Filled in before `sprite_pipeline.py analyze`; only read afterwards.
+# rows = expected sheet composition (band y in sheet fractions, slots in x order).
+race: rebels
+role: shield
+sheet: shield_sheet.jpg
+hand_edited: true
+canvas:
+  body:
+  - 48
+  - 64
+  bottom_body: 60
+  dead:
+  - 64
+  - 48
+  bottom_dead: 44
+  variant:
+  - 112
+  - 96
+  variant_pad: 10
+  variant_body_x: 32
+  margin: 4
+rows:
+- y:
+  - 0.0
+  - 0.3
+  slots:
+  - id: run_1
+    class: body
+  - id: run_2
+    class: body
+  - id: idle
+    class: body
+- y:
+  - 0.3
+  - 0.55
+  slots:
+  - id: attack_lunge
+    class: body
+  - id: dead
+    class: corpse
+- y:
+  - 0.548
+  - 0.72
+  slots:
+  - id: helmet_1
+    class: helmet
+  - id: helmet_2
+    class: helmet
+  - id: helmet_3
+    class: helmet
+- y:
+  - 0.72
+  - 1.01
+  slots:
+  - id: shield_1
+    class: item
+  - id: shield_2
+    class: item
+  - id: shield_3
+    class: item
+frames:
+- run_1
+- run_2
+- idle
+- attack_lunge
+- dead
+combos:
+- - 1
+  - 1
+- - 2
+  - 2
+- - 3
+  - 3
+- - 1
+  - 2
+- - 2
+  - 3
+equipment: helmet+item
+item_kind:
+  shield_1: shield
+  shield_2: shield
+  shield_3: shield
+item_labels:
+  shield_1: oval
+  shield_2: spiked_round
+  shield_3: rectangular
+item_role:
+  shield_1: shield
+  shield_2: shield
+  shield_3: shield
+item_h_frac: 0.34
+item_max_w: 36
+helmet_h_frac: 0.3
+helmet_max_w: 26
+accent_hues:
+- 330
+- 15
+frame_ms: 120
+gif_scale: 4
+orientation: {}
+corpse_item: false
+anchor_rule: 'run/idle: the shield is centred on the near forearm so it covers the
+  forearm and the elbow and never the fist; corpse: helmet on the ground beside the
+  head, no shield'
+absent_by_design:
+  crouch: the brief says the crouch is absent for this role; no frame is invented

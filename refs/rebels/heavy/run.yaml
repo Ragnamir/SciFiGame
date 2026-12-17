@@ -1,0 +1,122 @@
+race: rebels
+role: heavy
+sheet: heavy_sheet.jpg
+hand_edited: false
+canvas:
+  body:
+  - 64
+  - 80
+  bottom_body: 76
+  dead:
+  - 96
+  - 48
+  bottom_dead: 44
+  variant:
+  - 192
+  - 128
+  variant_pad: 10
+  variant_body_x: 32
+  margin: 4
+rows:
+- y:
+  - 0.05
+  - 0.42
+  slots:
+  - id: run_1
+    class: body
+  - id: run_2
+    class: body
+  - id: idle
+    class: body
+- y:
+  - 0.42
+  - 0.7
+  slots:
+  - id: attack
+    class: body
+  - id: dead
+    class: corpse
+- y:
+  - 0.7
+  - 0.85
+  slots:
+  - id: helmet_1
+    class: helmet
+  - id: helmet_2
+    class: helmet
+  - id: helmet_3
+    class: helmet
+- y:
+  - 0.85
+  - 0.96
+  slots:
+  - id: chainsaw
+    class: item
+  - id: pickaxe
+    class: item
+  - id: sledge
+    class: item
+frames:
+- run_1
+- run_2
+- idle
+- attack
+- dead
+combos:
+- - 1
+  - 1
+- - 2
+  - 2
+- - 3
+  - 3
+- - 1
+  - 2
+- - 2
+  - 3
+equipment: helmet+item
+item_kind:
+  chainsaw: melee
+  pickaxe: melee
+  sledge: melee
+item_labels:
+  chainsaw: chainsaw
+  pickaxe: pickaxe_axe
+  sledge: sledgehammer
+item_role:
+  chainsaw: weapon_melee
+  pickaxe: weapon_melee
+  sledge: weapon_melee
+item_h_frac: 0.3
+item_max_w: 36
+helmet_h_frac: 0.3
+helmet_max_w: 26
+accent_hues:
+- 330
+- 15
+frame_ms: 120
+gif_scale: 4
+orientation:
+  chainsaw:
+    run_1: 90
+    run_2: 90
+    idle: 90
+    attack: 0
+    dead: 0
+  pickaxe:
+    run_1: 90
+    run_2: 90
+    idle: 90
+    attack: 0
+    dead: 0
+  sledge:
+    run_1: 90
+    run_2: 90
+    idle: 90
+    attack: 0
+    dead: 0
+corpse_item: true
+anchor_rule: 'two-handed: the item is anchored on BOTH fists; run/idle: the weapon
+  lies along the thigh (down-back); attack: a forward swing (horizontal); corpse:
+  the weapon on the ground beside the body'
+absent_by_design:
+  crouch: the brief says the crouch is absent for this role; no frame is invented

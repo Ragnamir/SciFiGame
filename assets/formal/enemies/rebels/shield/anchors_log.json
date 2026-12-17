@@ -1,0 +1,173 @@
+{
+  "race": "rebels",
+  "role": "shield",
+  "changes": [
+    {
+      "key": "frames.attack_lunge.head",
+      "proposal": [
+        31.0,
+        42.0
+      ],
+      "approved": [
+        30.0,
+        40.0
+      ]
+    },
+    {
+      "key": "frames.attack_lunge.item_anchor",
+      "proposal": [
+        43.0,
+        42.0
+      ],
+      "approved": [
+        36.0,
+        43.0
+      ]
+    },
+    {
+      "key": "frames.dead.head",
+      "proposal": [
+        10.05,
+        33.5
+      ],
+      "approved": [
+        8.05,
+        33.5
+      ]
+    },
+    {
+      "key": "frames.dead.item_anchor",
+      "proposal": [
+        61.0,
+        43.0
+      ],
+      "approved": [
+        30.0,
+        40.0
+      ]
+    },
+    {
+      "key": "frames.idle.head",
+      "proposal": [
+        23.0,
+        31.0
+      ],
+      "approved": [
+        25.0,
+        30.0
+      ]
+    },
+    {
+      "key": "frames.idle.item_anchor",
+      "proposal": [
+        31.0,
+        42.0
+      ],
+      "approved": [
+        25.0,
+        42.0
+      ]
+    },
+    {
+      "key": "frames.run_1.head",
+      "proposal": [
+        24.5,
+        31.0
+      ],
+      "approved": [
+        26.5,
+        31.0
+      ]
+    },
+    {
+      "key": "frames.run_1.item_anchor",
+      "proposal": [
+        26.0,
+        42.0
+      ],
+      "approved": [
+        25.0,
+        38.0
+      ]
+    },
+    {
+      "key": "frames.run_2.head",
+      "proposal": [
+        24.0,
+        31.0
+      ],
+      "approved": [
+        25.0,
+        31.0
+      ]
+    },
+    {
+      "key": "frames.run_2.item_anchor",
+      "proposal": [
+        27.0,
+        42.0
+      ],
+      "approved": [
+        27.0,
+        37.0
+      ]
+    },
+    {
+      "key": "helmets.helmet_00.head",
+      "proposal": [
+        10.0,
+        14.0
+      ],
+      "approved": [
+        7.0,
+        12.0
+      ]
+    },
+    {
+      "key": "helmets.helmet_01.head",
+      "proposal": [
+        9.0,
+        18.0
+      ],
+      "approved": [
+        9.0,
+        17.0
+      ]
+    },
+    {
+      "key": "helmets.helmet_02.head",
+      "proposal": [
+        9.5,
+        14.0
+      ],
+      "approved": [
+        9.5,
+        12.0
+      ]
+    },
+    {
+      "key": "weapons.item_00.grip",
+      "proposal": [
+        16.5,
+        11.0
+      ],
+      "approved": [
+        18.5,
+        11.0
+      ]
+    },
+    {
+      "key": "weapons.item_02.grip",
+      "proposal": [
+        16.5,
+        13.5
+      ],
+      "approved": [
+        17.5,
+        13.5
+      ]
+    }
+  ],
+  "count": 15,
+  "note": "proposal -> approved; the approved file is the only truth"
+}

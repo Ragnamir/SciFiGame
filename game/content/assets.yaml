@@ -1,0 +1,104 @@
+# Required-asset manifest.  Every asset the game can render, from the smallest
+# part to a whole atlas, is declared here once, in one place.  Each entry names
+# the *formal* (parade) path first and the *fallback* path second; the asset
+# board (`game/asset_board.py`) resolves each required asset by preferring
+# formal over fallback and FAILs the build if neither exists.
+#
+# Path templates are repo-relative and may carry placeholders:
+#   {race}   - spec race id              (rebels, hive, mech, xenos, undying)
+#   {role}   - role id                   (runner, melee, shooter, ...)
+#   {rcdir}  - asset dir for the race    (rebels, swarm, mech, xenos, undying)
+#              derived from contracts/asset_alias.json: race_dirs
+#   {dir}    - the resolved formal/fallback directory choice below it
+
+# ---------------------------------------------------------------------------
+# One-shot / whole-dir assets: tiles, parallax background, player, projectiles.
+# The formal tree holds only `fx` and `enemies`; tiles, the background, the
+# player and the projectile placeholders are fallback-only (each declared with
+# a bare `fallback:` path, no formal shorthand), so the board resolves them
+# straight to the shipped stand-in.
+# ---------------------------------------------------------------------------
+assets:
+  tiles:
+    tileset: {fallback: assets/fallback/tiles/tileset.png}
+    background: {fallback: assets/fallback/tiles/background.png}
+    manifest: {fallback: assets/fallback/tiles/manifest.json}
+    palette: {fallback: assets/fallback/tiles/palette.json}
+    viewer:  {fallback: assets/fallback/tiles/viewer.html}
+
+  # The player archetype is one id in build.yaml (player.archetype).  Formal
+  # A-D sheets are still TBD-10, so the player art is the fallback set under
+  # assets/fallback/player/ (frames + parts + manifest_fallback.json).
+  player:
+    manifest: {fallback: assets/fallback/player/manifest_fallback.json}
+    palettes: {fallback: assets/fallback/player/palette.json}
+
+  projectiles:
+    atlas:     {fallback: assets/fallback/projectiles/atlas_projectiles.png}
+    manifest:  {fallback: assets/fallback/projectiles/manifest_projectiles.json}
+    palettes:  {fallback: assets/fallback/projectiles/palettes_projectiles.json}
+
+# ---------------------------------------------------------------------------
+# Per-effect FX art, one sheet per enabled id (build.yaml `fx.enabled`).
+# Formal sheets live under assets/formal/fx/{id}/; there is no geometric FX
+# fallback, so absence is a hard FAIL until art lands.  {id} is filled from
+# build.yaml fx.enabled at bake time.
+# ---------------------------------------------------------------------------
+fx:
+  layout:
+    manifest:   {formal: "assets/formal/fx/{id}/manifest.json", fallback: ""}
+    palette:    {formal: "assets/formal/fx/{id}/palette.json", fallback: ""}
+    parts_dir:  {formal: "assets/formal/fx/{id}/parts", fallback: ""}
+
+# ---------------------------------------------------------------------------
+# Per-role enemy art.  Roles and races mirror build.yaml: a fully geometric
+# fallback then stands in for any role whose formal sheet has not landed.
+# ---------------------------------------------------------------------------
+enemies:
+  # Five role ids the game ships (build.yaml `roles_enabled` per race).
+  roles: [runner, melee, shooter, flyer, shield, heavy]
+  # Per-role layout of a parts sheet (parts dir + palette + anchors).  `dir` is
+  # resolved through the formal/fallback templates below.
+  layout:
+    parts_dir:  <dir>/parts
+    palette:    <dir>/palette.json
+    anchors:    <dir>/anchors.json
+  # Formal/falback root for a (race -> role) pair.
+  roots:
+    formal:   assets/formal/enemies/{rcdir}/{role}
+    fallback: assets/fallback/enemies/{rcdir}/{role}
+
+# ---------------------------------------------------------------------------
+# Event-driven sound ids (Stage 10.5, CONTRACTS §417/§430).  Every
+# GameEvent.kind maps to one of these ids (or is silent).  The *fallback* is the
+# sentinel `procedural`: the sound is synthesized at runtime by
+# client/src/audio.js (oscillator/noise, TBD-20), so it is always available and
+# a missing formal `.wav` never fails the bake.  A formal file, once it lands,
+# wins over the procedural fallback.
+# ---------------------------------------------------------------------------
+sounds:
+  # GameEvent.kind -> sound id (or `silent`).  Every kind 1..11 appears once.
+  events:
+    1: player_joined      # PLAYER_JOINED
+    2: player_left        # PLAYER_LEFT
+    3: world_started      # WORLD_STARTED
+    4: world_stopped      # WORLD_STOPPED
+    5: player_died        # PLAYER_DIED
+    6: prop_broken        # PROP_BROKEN
+    7: shot_fired         # SHOT_FIRED
+    8: projectile_impact  # PROJECTILE_IMPACT
+    9: explosion          # EXPLOSION
+    10: melee_hit         # MELEE_HIT
+    11: enemy_died        # ENEMY_DIED
+  ids:
+    player_joined:     {formal: assets/formal/audio/player_joined.wav,     fallback: "procedural"}
+    player_left:       {formal: assets/formal/audio/player_left.wav,       fallback: "procedural"}
+    world_started:     {formal: assets/formal/audio/world_started.wav,     fallback: "procedural"}
+    world_stopped:     {formal: assets/formal/audio/world_stopped.wav,     fallback: "procedural"}
+    player_died:       {formal: assets/formal/audio/player_died.wav,       fallback: "procedural"}
+    prop_broken:       {formal: assets/formal/audio/prop_broken.wav,       fallback: "procedural"}
+    shot_fired:        {formal: assets/formal/audio/shot_fired.wav,        fallback: "procedural"}
+    projectile_impact: {formal: assets/formal/audio/projectile_impact.wav, fallback: "procedural"}
+    explosion:         {formal: assets/formal/audio/explosion.wav,         fallback: "procedural"}
+    melee_hit:         {formal: assets/formal/audio/melee_hit.wav,         fallback: "procedural"}
+    enemy_died:        {formal: assets/formal/audio/enemy_died.wav,        fallback: "procedural"}

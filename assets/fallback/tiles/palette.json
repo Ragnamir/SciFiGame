@@ -1,0 +1,48 @@
+{
+  "day": {
+    "cave": {
+      "outline": "#101018",
+      "shadow": "#282a3a",
+      "mid": "#5a5e78",
+      "light": "#a8aec8",
+      "accent": "#b8c46a"
+    },
+    "industrial": {
+      "outline": "#0e1216",
+      "shadow": "#2a343e",
+      "mid": "#66727e",
+      "light": "#b8c4d0",
+      "accent": "#60e0ff"
+    },
+    "alien": {
+      "outline": "#0c1018",
+      "shadow": "#243044",
+      "mid": "#566a86",
+      "light": "#a8bcd8",
+      "accent": "#c08aff"
+    }
+  },
+  "night": {
+    "cave": {
+      "outline": "#07070a",
+      "shadow": "#101018",
+      "mid": "#282a3a",
+      "light": "#5a5e78",
+      "accent": "#b8c46a"
+    },
+    "industrial": {
+      "outline": "#060809",
+      "shadow": "#0e1216",
+      "mid": "#2a343e",
+      "light": "#66727e",
+      "accent": "#60e0ff"
+    },
+    "alien": {
+      "outline": "#05070a",
+      "shadow": "#0c1018",
+      "mid": "#243044",
+      "light": "#566a86",
+      "accent": "#c08aff"
+    }
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "atlas": "atlas_projectiles.png",
+  "padding": 2,
+  "part_count": 22,
+  "parts": [
+    {
+      "name": "plasma_ball_0",
+      "path": "parts/plasma_ball/plasma_ball_0.png",
+      "type": "plasma_ball",
+      "projectile": "plasma",
+      "canvas": "16x16",
+      "x": 232,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "frame": 0,
+      "frames": 4,
+      "loop": true,
+      "scheme": "plasma"
+    },
+    {
+      "name": "impact_flash_0",
+      "path": "parts/impact_flash/impact_flash_0.png",
+      "type": "impact_flash",
+      "projectile": "laser",
+      "canvas": "16x16",
+      "x": 160,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "frame": 0,
+      "frames": 4,
+      "loop": false,
+      "scheme": "laser"
+    },
+    {
+      "name": "rocket_0",
+      "path": "parts/rocket/rocket_0.png",
+      "type": "rocket",
+      "projectile": "rocket",
+      "canvas": "12x24",
+      "x": 104,
+      "y": 0,
+      "w": 12,
+      "h": 24,
+      "anchor": {
+        "x": 6,
+        "y": 12
+      },
+      "frame": 0,
+      "frames": 4,
+      "loop": true,
+      "scheme": "rocket"
+    },
+    {
+      "name": "explosion_flash_0",
+      "path": "parts/explosion_flash/explosion_flash_0.png",
+      "type": "explosion_flash",
+      "projectile": "grenade",
+      "canvas": "24x24",
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 24,
+      "anchor": {
+        "x": 12,
+        "y": 12
+      },
+      "frame": 0,
+      "frames": 4,
+      "loop": false,
+      "scheme": "fire"
+    },
+    {
+      "name": "droplet_ember_0",
+      "path": "parts/droplet_ember/droplet_ember_0.png",
+      "type": "droplet_ember",
+      "projectile": "droplet",
+      "canvas": "8x8",
+      "x": 76,
+      "y": 26,
+      "w": 8,
+      "h": 8,
+      "anchor": {
+        "x": 4,
+        "y": 4
+      },
+      "frame": 0,
+      "frames": 4,
+      "loop": false,
+      "scheme": "fire"
+    },
+    {
+      "name": "plasma_ball_1",
+      "path": "parts/plasma_ball/plasma_ball_1.png",
+      "type": "plasma_ball",
+      "projectile": "plasma",
+      "canvas": "16x16",
+      "x": 0,
+      "y": 26,
+      "w": 16,
+      "h": 16,
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "frame": 1,
+      "frames": 4,
+      "loop": true,
+      "scheme": "plasma"
+    },
+    {
+      "name": "impact_flash_1",
+      "path": "parts/impact_flash/impact_flash_1.png",
+      "type": "impact_flash",
+      "projectile": "laser",
+      "canvas": "16x16",
+      "x": 178,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "frame": 1,
+      "frames": 4,
+      "loop": false,
+      "scheme": "laser"
+    },
+    {
+      "name": "rocket_1",
+      "path": "parts/rocket/rocket_1.png",
+      "type": "rocket",
+      "projectile": "rocket",
+      "canvas": "12x24",
+      "x": 118,
+      "y": 0,
+      "w": 12,
+      "h": 24,
+      "anchor": {
+        "x": 6,
+        "y": 12
+      },
+      "frame": 1,
+      "frames": 4,
+      "loop": true,
+      "scheme": "rocket"
+    },
+    {
+      "name": "explosion_flash_1",
+      "path": "parts/explosion_flash/explosion_flash_1.png",
+      "type": "explosion_flash",
+      "projectile": "grenade",
+      "canvas": "24x24",
+      "x": 26,
+      "y": 0,
+      "w": 24,
+      "h": 24,
+      "anchor": {
+        "x": 12,
+        "y": 12
+      },
+      "frame": 1,
+      "frames": 4,
+      "loop": false,
+      "scheme": "fire"
+    },
+    {
+      "name": "droplet_ember_1",
+      "path": "parts/droplet_ember/droplet_ember_1.png",
+      "type": "droplet_ember",
+      "projectile": "droplet",
+      "canvas": "8x8",
+      "x": 86,
+      "y": 26,
+      "w": 8,
+      "h": 8,
+      "anchor": {
+        "x": 4,
+        "y": 4
+      },
+      "frame": 1,
+      "frames": 4,
+      "loop": false,
+      "scheme": "fire"
+    },
+    {
+      "name": "plasma_ball_2",
+      "path": "parts/plasma_ball/plasma_ball_2.png",
+      "type": "plasma_ball",
+      "projectile": "plasma",
+      "canvas": "16x16",
+      "x": 18,
+      "y": 26,
+      "w": 16,
+      "h": 16,
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "frame": 2,
+      "frames": 4,
+      "loop": true,
+      "scheme": "plasma"
+    },
+    {
+      "name": "impact_flash_2",
+      "path": "parts/impact_flash/impact_flash_2.png",
+      "type": "impact_flash",
+      "projectile": "laser",
+      "canvas": "16x16",
+      "x": 196,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "frame": 2,
+      "frames": 4,
+      "loop": false,
+      "scheme": "laser"
+    },
+    {
+      "name": "rocket_2",
+      "path": "parts/rocket/rocket_2.png",
+      "type": "rocket",
+      "projectile": "rocket",
+      "canvas": "12x24",
+      "x": 132,
+      "y": 0,
+      "w": 12,
+      "h": 24,
+      "anchor": {
+        "x": 6,
+        "y": 12
+      },
+      "frame": 2,
+      "frames": 4,
+      "loop": true,
+      "scheme": "rocket"
+    },
+    {
+      "name": "explosion_flash_2",
+      "path": "parts/explosion_flash/explosion_flash_2.png",
+      "type": "explosion_flash",
+      "projectile": "grenade",
+      "canvas": "24x24",
+      "x": 52,
+      "y": 0,
+      "w": 24,
+      "h": 24,
+      "anchor": {
+        "x": 12,
+        "y": 12
+      },
+      "frame": 2,
+      "frames": 4,
+      "loop": false,
+      "scheme": "fire"
+    },
+    {
+      "name": "droplet_ember_2",
+      "path": "parts/droplet_ember/droplet_ember_2.png",
+      "type": "droplet_ember",
+      "projectile": "droplet",
+      "canvas": "8x8",
+      "x": 96,
+      "y": 26,
+      "w": 8,
+      "h": 8,
+      "anchor": {
+        "x": 4,
+        "y": 4
+      },
+      "frame": 2,
+      "frames": 4,
+      "loop": false,
+      "scheme": "fire"
+    },
+    {
+      "name": "plasma_ball_3",
+      "path": "parts/plasma_ball/plasma_ball_3.png",
+      "type": "plasma_ball",
+      "projectile": "plasma",
+      "canvas": "16x16",
+      "x": 36,
+      "y": 26,
+      "w": 16,
+      "h": 16,
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "frame": 3,
+      "frames": 4,
+      "loop": true,
+      "scheme": "plasma"
+    },
+    {
+      "name": "impact_flash_3",
+      "path": "parts/impact_flash/impact_flash_3.png",
+      "type": "impact_flash",
+      "projectile": "laser",
+      "canvas": "16x16",
+      "x": 214,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "frame": 3,
+      "frames": 4,
+      "loop": false,
+      "scheme": "laser"
+    },
+    {
+      "name": "rocket_3",
+      "path": "parts/rocket/rocket_3.png",
+      "type": "rocket",
+      "projectile": "rocket",
+      "canvas": "12x24",
+      "x": 146,
+      "y": 0,
+      "w": 12,
+      "h": 24,
+      "anchor": {
+        "x": 6,
+        "y": 12
+      },
+      "frame": 3,
+      "frames": 4,
+      "loop": true,
+      "scheme": "rocket"
+    },
+    {
+      "name": "explosion_flash_3",
+      "path": "parts/explosion_flash/explosion_flash_3.png",
+      "type": "explosion_flash",
+      "projectile": "grenade",
+      "canvas": "24x24",
+      "x": 78,
+      "y": 0,
+      "w": 24,
+      "h": 24,
+      "anchor": {
+        "x": 12,
+        "y": 12
+      },
+      "frame": 3,
+      "frames": 4,
+      "loop": false,
+      "scheme": "fire"
+    },
+    {
+      "name": "droplet_ember_3",
+      "path": "parts/droplet_ember/droplet_ember_3.png",
+      "type": "droplet_ember",
+      "projectile": "droplet",
+      "canvas": "8x8",
+      "x": 106,
+      "y": 26,
+      "w": 8,
+      "h": 8,
+      "anchor": {
+        "x": 4,
+        "y": 4
+      },
+      "frame": 3,
+      "frames": 4,
+      "loop": false,
+      "scheme": "fire"
+    },
+    {
+      "name": "grenade",
+      "path": "parts/grenade/grenade.png",
+      "type": "grenade",
+      "projectile": "grenade",
+      "canvas": "10x12",
+      "x": 54,
+      "y": 26,
+      "w": 10,
+      "h": 12,
+      "anchor": {
+        "x": 5,
+        "y": 6
+      },
+      "frame": 0,
+      "frames": 1,
+      "loop": true,
+      "scheme": "grenade"
+    },
+    {
+      "name": "droplet",
+      "path": "parts/droplet/droplet.png",
+      "type": "droplet",
+      "projectile": "droplet",
+      "canvas": "8x8",
+      "x": 66,
+      "y": 26,
+      "w": 8,
+      "h": 8,
+      "anchor": {
+        "x": 4,
+        "y": 4
+      },
+      "frame": 0,
+      "frames": 1,
+      "loop": true,
+      "scheme": "fire"
+    }
+  ]
+}

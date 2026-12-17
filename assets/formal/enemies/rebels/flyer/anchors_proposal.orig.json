@@ -1,0 +1,88 @@
+{
+  "race": "rebels",
+  "role": "flyer",
+  "sheet": "flyer_sheet.png",
+  "source": "proposal",
+  "frames": {
+    "fly_1": {
+      "head": [
+        36.5,
+        8.5
+      ],
+      "item_anchor": [
+        17.25,
+        38.75
+      ]
+    },
+    "fly_2": {
+      "head": [
+        34.5,
+        11.0
+      ],
+      "item_anchor": [
+        17.5,
+        37.0
+      ]
+    },
+    "attack_dive": {
+      "head": [
+        33.0,
+        17.5
+      ],
+      "item_anchor": [
+        48.0,
+        24.5
+      ]
+    },
+    "dead": {
+      "head": [
+        10.05,
+        33.5
+      ],
+      "item_anchor": [
+        61.0,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "item_00": {
+      "grip": [
+        8.0,
+        6.5
+      ]
+    },
+    "item_01": {
+      "grip": [
+        7.0,
+        5.0
+      ]
+    },
+    "item_02": {
+      "grip": [
+        8.0,
+        6.5
+      ]
+    }
+  },
+  "helmets": {
+    "helmet_00": {
+      "head": [
+        10.0,
+        18.0
+      ]
+    },
+    "helmet_01": {
+      "head": [
+        9.0,
+        18.0
+      ]
+    },
+    "helmet_02": {
+      "head": [
+        12.5,
+        25.0
+      ]
+    }
+  }
+}

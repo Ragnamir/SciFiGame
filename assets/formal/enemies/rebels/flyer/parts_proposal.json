@@ -1,0 +1,139 @@
+{
+  "race": "rebels",
+  "role": "flyer",
+  "sheet": "flyer_sheet.png",
+  "status": "proposal",
+  "note": "PROJECT, not truth.  Rename a part by editing `name`; phase B writes parts/<name>.png.  `notable_features` is the evidence for accepting the name.",
+  "parts": [
+    {
+      "temp_id": "body_00",
+      "class": "body",
+      "slot": "fly_1",
+      "name": "fly_1",
+      "role_of_part": "body",
+      "pixel_size": [
+        51,
+        57
+      ],
+      "notable_features": "51x57 compact, thickest run 52 px, outline 45%, shadow 39%, base 10%",
+      "file": "phase_a/parts/body_00.png"
+    },
+    {
+      "temp_id": "body_01",
+      "class": "body",
+      "slot": "fly_2",
+      "name": "fly_2",
+      "role_of_part": "body",
+      "pixel_size": [
+        49,
+        54
+      ],
+      "notable_features": "49x54 compact, thickest run 51 px, outline 46%, shadow 38%, base 10%",
+      "file": "phase_a/parts/body_01.png"
+    },
+    {
+      "temp_id": "body_02",
+      "class": "body",
+      "slot": "attack_dive",
+      "name": "attack_dive",
+      "role_of_part": "body",
+      "pixel_size": [
+        54,
+        47
+      ],
+      "notable_features": "54x47 compact, thickest run 43 px, outline 44%, shadow 39%, base 9%",
+      "file": "phase_a/parts/body_02.png"
+    },
+    {
+      "temp_id": "body_03",
+      "class": "corpse",
+      "slot": "dead",
+      "name": "dead",
+      "role_of_part": "corpse",
+      "pixel_size": [
+        56,
+        20
+      ],
+      "notable_features": "56x20 wide, thickest run 20 px, outline 54%, shadow 42%, base 4%",
+      "file": "phase_a/parts/body_03.png"
+    },
+    {
+      "temp_id": "helmet_00",
+      "class": "helmet",
+      "slot": "helmet_1",
+      "name": "helmet_1",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        17,
+        17
+      ],
+      "notable_features": "17x17 compact, thickest run 17 px, shadow 55%, outline 28%, base 11%",
+      "file": "phase_a/parts/helmet_00.png"
+    },
+    {
+      "temp_id": "helmet_01",
+      "class": "helmet",
+      "slot": "helmet_2",
+      "name": "helmet_2",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        15,
+        17
+      ],
+      "notable_features": "15x17 compact, thickest run 17 px, shadow 46%, outline 36%, base 12%",
+      "file": "phase_a/parts/helmet_01.png"
+    },
+    {
+      "temp_id": "helmet_02",
+      "class": "helmet",
+      "slot": "helmet_3",
+      "name": "helmet_3",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        22,
+        24
+      ],
+      "notable_features": "22x24 compact, thickest run 21 px, shadow 48%, outline 38%, base 11%",
+      "file": "phase_a/parts/helmet_02.png"
+    },
+    {
+      "temp_id": "item_00",
+      "class": "item",
+      "slot": "chain",
+      "name": "chain",
+      "role_of_part": "weapon_melee",
+      "pixel_size": [
+        32,
+        9
+      ],
+      "notable_features": "32x9 wide, thickest run 8 px, shadow 53%, outline 32%, base 11%",
+      "file": "phase_a/parts/item_00.png"
+    },
+    {
+      "temp_id": "item_01",
+      "class": "item",
+      "slot": "energy_sword",
+      "name": "energy_sword",
+      "role_of_part": "weapon_melee",
+      "pixel_size": [
+        30,
+        8
+      ],
+      "notable_features": "30x8 wide, thickest run 8 px, base 28%, shadow 28%, highlight 25%",
+      "file": "phase_a/parts/item_01.png"
+    },
+    {
+      "temp_id": "item_02",
+      "class": "item",
+      "slot": "flame_sword",
+      "name": "flame_sword",
+      "role_of_part": "weapon_melee",
+      "pixel_size": [
+        35,
+        9
+      ],
+      "notable_features": "35x9 wide, thickest run 8 px, accent 31%, base 26%, shadow 24%",
+      "file": "phase_a/parts/item_02.png"
+    }
+  ]
+}

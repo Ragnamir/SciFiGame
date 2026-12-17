@@ -1,0 +1,4 @@
+# Race record (§13). One file per race; roles live in the matching directory.
+id: rebels
+display_name: Rebels
+accent: red

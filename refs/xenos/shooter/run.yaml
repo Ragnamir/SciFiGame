@@ -1,0 +1,103 @@
+race: xenos
+role: shooter
+sheet: shooter_sheet.jpg
+hand_edited: false
+canvas:
+  body:
+  - 48
+  - 64
+  bottom_body: 60
+  dead:
+  - 64
+  - 48
+  bottom_dead: 44
+  variant:
+  - 136
+  - 80
+  variant_pad: 10
+  variant_body_x: 24
+  margin: 4
+rows:
+- y:
+  - 0.0
+  - 0.36
+  slots:
+  - id: run_1
+    class: body
+  - id: run_2
+    class: body
+  - id: idle
+    class: body
+- y:
+  - 0.36
+  - 0.62
+  slots:
+  - id: crouch
+    class: body
+  - id: attack
+    class: body
+  - id: dead
+    class: corpse
+- y:
+  - 0.62
+  - 1.01
+  group_by: aspect
+  slots:
+  - id: helmet_1
+    class: helmet
+  - id: helmet_2
+    class: helmet
+  - id: helmet_3
+    class: helmet
+  - id: carbine_1
+    class: item
+  - id: carbine_2
+    class: item
+  - id: carbine_3
+    class: item
+frames:
+- run_1
+- run_2
+- idle
+- attack
+- crouch
+- dead
+combos:
+- - 1
+  - 1
+- - 2
+  - 2
+- - 3
+  - 3
+- - 1
+  - 2
+- - 2
+  - 3
+equipment: helmet+item
+item_kind:
+  carbine_1: ranged
+  carbine_2: ranged
+  carbine_3: ranged
+item_labels:
+  carbine_1: carbine
+  carbine_2: carbine
+  carbine_3: carbine
+item_role:
+  carbine_1: weapon_ranged
+  carbine_2: weapon_ranged
+  carbine_3: weapon_ranged
+item_h_frac: 0.26
+item_max_w: 36
+helmet_h_frac: 0.26
+helmet_max_w: 24
+accent_hues:
+- 330
+- 15
+frame_ms: 120
+gif_scale: 4
+orientation: {}
+corpse_item: true
+anchor_rule: 'standing/crouch: grip = centre between the fists at the chest; attack:
+  fore-end at the tip of the extended palm; corpse: helmet beside the face, rifle
+  lying on the floor'
+absent_by_design: {}

@@ -1,0 +1,39 @@
+{
+  "race": "hive",
+  "role": "shooter",
+  "source": "generate_enemy_fallbacks.py (swarm procedural scheme)",
+  "roles": {
+    "outline": [
+      26,
+      14,
+      4
+    ],
+    "shadow": [
+      82,
+      36,
+      16
+    ],
+    "base": [
+      196,
+      106,
+      30
+    ],
+    "accent": [
+      184,
+      255,
+      80
+    ],
+    "highlight": [
+      255,
+      176,
+      96
+    ]
+  },
+  "hex": {
+    "outline": "#1a0e04",
+    "shadow": "#522410",
+    "base": "#c46a1e",
+    "accent": "#b8ff50",
+    "highlight": "#ffb060"
+  }
+}

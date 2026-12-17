@@ -1,0 +1,151 @@
+{
+  "race": "rebels",
+  "role": "runner",
+  "sheet": "runner_sheet.jpg",
+  "source": "derived",
+  "anchor_rule": "quadruped: no helmet and no weapon; the open mouth marks the head end, the paws mark the ground contact",
+  "canvas": {
+    "body": [
+      56,
+      40
+    ],
+    "bottom_body": 36,
+    "dead": [
+      64,
+      48
+    ],
+    "bottom_dead": 44,
+    "variant": [
+      72,
+      52
+    ],
+    "variant_body_x": 8
+  },
+  "scales": {
+    "body": 0.110092,
+    "dead": 0.147368
+  },
+  "equipment": "none",
+  "attacks": [
+    "melee"
+  ],
+  "combos": [],
+  "frames": {
+    "body_run_1": {
+      "head": [
+        17,
+        13,
+        45,
+        17
+      ],
+      "head_cx": 31.0,
+      "mode": "quadruped",
+      "paws": [
+        [
+          24,
+          35
+        ],
+        [
+          27,
+          35
+        ]
+      ],
+      "head_side": "right",
+      "mouth": [
+        29.7,
+        16.7
+      ]
+    },
+    "body_run_2": {
+      "head": [
+        15,
+        11,
+        40,
+        15
+      ],
+      "head_cx": 27.5,
+      "mode": "quadruped",
+      "paws": [
+        [
+          22,
+          35
+        ],
+        [
+          25,
+          35
+        ]
+      ],
+      "head_side": "left",
+      "mouth": [
+        25.4,
+        17.2
+      ]
+    },
+    "body_idle": {
+      "head": [
+        18,
+        11,
+        41,
+        15
+      ],
+      "head_cx": 29.5,
+      "mode": "quadruped",
+      "paws": [
+        [
+          12,
+          35
+        ],
+        [
+          30,
+          35
+        ]
+      ],
+      "head_side": "right",
+      "mouth": [
+        29.4,
+        19.4
+      ]
+    },
+    "body_attack_lunge": {
+      "head": [
+        16,
+        8,
+        50,
+        13
+      ],
+      "head_cx": 33.0,
+      "mode": "quadruped",
+      "paws": [
+        [
+          23,
+          35
+        ],
+        [
+          27,
+          35
+        ]
+      ],
+      "head_side": "right",
+      "mouth": [
+        31.4,
+        13.4
+      ]
+    },
+    "dead": {
+      "mode": "floor",
+      "head_side": "left",
+      "head_source_side": "right",
+      "head": [
+        4.0,
+        29.0,
+        15.0,
+        43.0
+      ],
+      "grip": [
+        38.1,
+        43.0
+      ]
+    }
+  },
+  "weapons": {}
+}

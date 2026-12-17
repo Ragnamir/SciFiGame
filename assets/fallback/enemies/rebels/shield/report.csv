@@ -1,0 +1,9 @@
+stage,object,check,value,verdict,note
+fallback,shield,art,geometric,PASS,procedural stand-in; sheet-derived art can replace it
+fallback,shield,palette,5 colours,PASS,
+fallback,shield,mandatory dead frame,dead,PASS,
+parts,run_1,exists,PASS,PASS,
+parts,run_2,exists,PASS,PASS,
+parts,idle,exists,PASS,PASS,
+parts,attack_lunge,exists,PASS,PASS,
+parts,dead,exists,PASS,PASS,

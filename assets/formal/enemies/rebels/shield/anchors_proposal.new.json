@@ -1,0 +1,98 @@
+{
+  "race": "rebels",
+  "role": "shield",
+  "sheet": "shield_sheet.jpg",
+  "source": "proposal",
+  "frames": {
+    "run_1": {
+      "head": [
+        24.5,
+        31.0
+      ],
+      "item_anchor": [
+        26.0,
+        42.0
+      ]
+    },
+    "run_2": {
+      "head": [
+        24.0,
+        31.0
+      ],
+      "item_anchor": [
+        27.0,
+        42.0
+      ]
+    },
+    "idle": {
+      "head": [
+        23.0,
+        31.0
+      ],
+      "item_anchor": [
+        31.0,
+        42.0
+      ]
+    },
+    "attack_lunge": {
+      "head": [
+        31.0,
+        42.0
+      ],
+      "item_anchor": [
+        43.0,
+        42.0
+      ]
+    },
+    "dead": {
+      "head": [
+        10.05,
+        33.5
+      ],
+      "item_anchor": [
+        61.0,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "item_00": {
+      "grip": [
+        16.5,
+        11.0
+      ]
+    },
+    "item_01": {
+      "grip": [
+        13.5,
+        13.5
+      ]
+    },
+    "item_02": {
+      "grip": [
+        16.5,
+        13.5
+      ]
+    }
+  },
+  "helmets": {
+    "helmet_00": {
+      "head": [
+        10.0,
+        14.0
+      ]
+    },
+    "helmet_01": {
+      "head": [
+        9.0,
+        18.0
+      ]
+    },
+    "helmet_02": {
+      "head": [
+        9.5,
+        14.0
+      ]
+    }
+  }
+}

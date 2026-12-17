@@ -1,0 +1,152 @@
+{
+  "race": "rebels",
+  "role": "shield",
+  "sheet": "shield_sheet.jpg",
+  "status": "proposal",
+  "note": "PROJECT, not truth.  Rename a part by editing `name`; phase B writes parts/<name>.png.  `notable_features` is the evidence for accepting the name.",
+  "parts": [
+    {
+      "temp_id": "body_00",
+      "class": "body",
+      "slot": "run_1",
+      "name": "run_1",
+      "role_of_part": "body",
+      "pixel_size": [
+        27,
+        32
+      ],
+      "notable_features": "27x32 compact, thickest run 26 px, outline 53%, base 25%, shadow 18%",
+      "file": "phase_a/parts/body_00.png"
+    },
+    {
+      "temp_id": "body_01",
+      "class": "body",
+      "slot": "run_2",
+      "name": "run_2",
+      "role_of_part": "body",
+      "pixel_size": [
+        26,
+        32
+      ],
+      "notable_features": "26x32 compact, thickest run 32 px, outline 55%, base 22%, shadow 19%",
+      "file": "phase_a/parts/body_01.png"
+    },
+    {
+      "temp_id": "body_02",
+      "class": "body",
+      "slot": "idle",
+      "name": "idle",
+      "role_of_part": "body",
+      "pixel_size": [
+        20,
+        32
+      ],
+      "notable_features": "20x32 tall, thickest run 31 px, outline 52%, base 28%, shadow 16%",
+      "file": "phase_a/parts/body_02.png"
+    },
+    {
+      "temp_id": "body_03",
+      "class": "body",
+      "slot": "attack_lunge",
+      "name": "attack_lunge",
+      "role_of_part": "body",
+      "pixel_size": [
+        40,
+        22
+      ],
+      "notable_features": "40x22 wide, thickest run 22 px, outline 54%, shadow 23%, base 21%",
+      "file": "phase_a/parts/body_03.png"
+    },
+    {
+      "temp_id": "body_04",
+      "class": "corpse",
+      "slot": "dead",
+      "name": "dead",
+      "role_of_part": "corpse",
+      "pixel_size": [
+        56,
+        20
+      ],
+      "notable_features": "56x20 wide, thickest run 20 px, outline 51%, base 30%, shadow 16%",
+      "file": "phase_a/parts/body_04.png"
+    },
+    {
+      "temp_id": "helmet_00",
+      "class": "helmet",
+      "slot": "helmet_1",
+      "name": "helmet_1",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        17,
+        13
+      ],
+      "notable_features": "17x13 compact, thickest run 13 px, outline 36%, base 27%, shadow 23%",
+      "file": "phase_a/parts/helmet_00.png"
+    },
+    {
+      "temp_id": "helmet_01",
+      "class": "helmet",
+      "slot": "helmet_2",
+      "name": "helmet_2",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        15,
+        17
+      ],
+      "notable_features": "15x17 compact, thickest run 17 px, outline 38%, accent 23%, base 23%",
+      "file": "phase_a/parts/helmet_01.png"
+    },
+    {
+      "temp_id": "helmet_02",
+      "class": "helmet",
+      "slot": "helmet_3",
+      "name": "helmet_3",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        16,
+        13
+      ],
+      "notable_features": "16x13 compact, thickest run 12 px, base 34%, outline 33%, shadow 22%",
+      "file": "phase_a/parts/helmet_02.png"
+    },
+    {
+      "temp_id": "item_00",
+      "class": "item",
+      "slot": "shield_1",
+      "name": "oval",
+      "role_of_part": "shield",
+      "pixel_size": [
+        30,
+        19
+      ],
+      "notable_features": "30x19 compact, thickest run 18 px, base 37%, shadow 29%, accent 16%",
+      "file": "phase_a/parts/item_00.png"
+    },
+    {
+      "temp_id": "item_01",
+      "class": "item",
+      "slot": "shield_2",
+      "name": "spiked_round",
+      "role_of_part": "shield",
+      "pixel_size": [
+        24,
+        24
+      ],
+      "notable_features": "24x24 compact, thickest run 23 px, base 55%, outline 29%, accent 13%",
+      "file": "phase_a/parts/item_01.png"
+    },
+    {
+      "temp_id": "item_02",
+      "class": "item",
+      "slot": "shield_3",
+      "name": "rectangular",
+      "role_of_part": "shield",
+      "pixel_size": [
+        30,
+        24
+      ],
+      "notable_features": "30x24 compact, thickest run 19 px, base 45%, outline 24%, shadow 18%",
+      "file": "phase_a/parts/item_02.png"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "roles": [
+    "outline",
+    "shadow",
+    "mid",
+    "light",
+    "accent"
+  ],
+  "schemes": [
+    {
+      "name": "urban",
+      "outline": "#1c2228",
+      "shadow": "#303c48",
+      "mid": "#667a86",
+      "light": "#b8c4d2",
+      "accent": "#60e0ff"
+    }
+  ]
+}

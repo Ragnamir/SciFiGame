@@ -1,0 +1,281 @@
+syntax = "proto3";
+
+package coopgame;
+
+option java_package = "com.coop.platformer.proto";
+option java_outer_classname = "GameProto";
+
+// Stage 1 wire contract.  Fixed point positions are in 1/SUBPIXELS_PER_PIXEL px.
+// The same file is compiled by Maven for the server and by the headless client.
+
+enum ErrorCode {
+  ERROR_NONE = 0;
+  SESSION_FULL = 1;
+  SESSION_CLOSED = 2;
+  NAME_TAKEN = 3;
+  SESSION_NOT_FOUND = 4;
+  INVALID_TOKEN = 5;
+  PROTOCOL_MISMATCH = 6;
+  RATE_LIMITED = 7;
+  BAD_REQUEST = 8;
+  INTERNAL = 9;
+}
+
+message Error {
+  ErrorCode code = 1;
+  string message = 2;
+}
+
+message CreateSessionRequest {
+  string session_id = 1;
+  uint32 seed = 2;
+}
+
+message CreateSessionResponse {
+  string session_id = 1;
+  uint32 seed = 2;
+  string ws_url = 3;
+  uint32 protocol_version = 4;
+  uint32 tick_hz = 5;
+}
+
+message JoinSessionRequest {
+  string name = 1;
+}
+
+message JoinSessionResponse {
+  string session_id = 1;
+  uint32 player_id = 2;
+  string token = 3;
+  string ws_url = 4;
+  uint32 seed = 5;
+  uint32 protocol_version = 6;
+  CharacterConfig config = 7;
+  uint64 join_tick = 8;
+}
+
+message SessionStatus {
+  string session_id = 1;
+  string state = 2;
+  uint64 tick = 3;
+  uint32 players = 4;
+  uint32 reserved = 5;
+  uint32 seed = 6;
+  uint32 protocol_version = 7;
+  uint32 max_players = 8;
+  uint32 tick_hz = 9;
+  uint64 p99_tick_nanos = 10;
+  uint64 max_tick_nanos = 11;
+}
+
+message SessionList {
+  uint32 count = 1;
+  uint32 protocol_version = 2;
+}
+
+message Vec2 {
+  sint32 x = 1;
+  sint32 y = 2;
+}
+
+message WeaponSlot {
+  string weapon_id = 1;
+  string display_name = 2;
+  bool two_handed = 3;
+  sint32 damage_permille = 4;
+  sint32 rate_permille = 5;
+  // True when the firing pattern is hold-to-fire (auto).  The pattern is a
+  // weapon property, never a client flag.
+  bool auto_fire = 6;
+}
+
+message StatBlock {
+  sint32 health = 1;
+  sint32 mass_grams = 2;
+  sint32 move_permille = 3;
+  sint32 jump_permille = 4;
+}
+
+message SpriteConfig {
+  string race = 1;
+  string role = 2;
+  string palette = 3;
+  uint32 sprite_seed = 4;
+  repeated string parts = 5;
+}
+
+message CharacterConfig {
+  uint32 config_seed = 1;
+  string archetype = 2;
+  string race = 3;
+  WeaponSlot primary = 4;
+  WeaponSlot secondary = 5;
+  StatBlock stats = 6;
+  SpriteConfig sprite = 7;
+}
+
+enum EntityKind {
+  KIND_UNKNOWN = 0;
+  KIND_PLAYER = 1;
+  KIND_PROP = 2;
+  // A short-lived travelling delivery (bullet, plasma, rocket, grenade,
+  // droplet).  Stage 5 spawns these from a player fire channel; hostile
+  // bodies arrive as entities in Stage 6.
+  KIND_PROJECTILE = 3;
+  // A Stage 6 hostile body: a race + role pair with an AI behaviour.  The
+  // client replaces its enemy layer wholesale from each frame, so like
+  // projectiles these carry no per-link delta baseline.
+  KIND_ENEMY = 4;
+  // A Stage 7 pooled particle (blood, sparks, debris) driven by the unified
+  // particle pool.  Like projectiles it is a wholesale-replaced layer with no
+  // per-link baseline.
+  KIND_PARTICLE = 5;
+}
+
+enum EntityStateCode {
+  STATE_ALIVE = 0;
+  STATE_VAULT = 1;
+  STATE_DOWNED = 2;
+  STATE_CORPSE = 3;
+}
+
+message EntityState {
+  uint32 entity_id = 1;
+  EntityKind kind = 2;
+  Vec2 pos = 3;
+  Vec2 vel = 4;
+  EntityStateCode state = 5;
+  sint32 facing = 6;
+  sint32 health = 7;
+  uint32 player_id = 8;
+  uint32 last_input_seq = 9;
+  // Separate crouch pose: the hitbox is shorter and the client must draw the
+  // crouch torso, not a squashed standing sprite.
+  bool crouch = 10;
+  // Present only for KIND_PROJECTILE: the delivery type, one of the
+  // projectile_types list (bullet, plasma, rocket, grenade, droplet).  The
+  // client uses it to pick the rendering primitive and physics feel.
+  uint32 projectile_type = 11;
+  // Present only for KIND_ENEMY: the race and role ids (values from the
+  // game_constants arrays) so the client can pick the sprite pipeline output.
+  string race_id = 12;
+  string role_id = 13;
+  // Stage 7 corpse presentation (STATE_CORPSE only).  corpse_fading tells the
+  // client to render the darkened corpse frame and fade its local sprite over
+  // the server's fade window; corpse_falling means the body was killed while
+  // airborne and is still tumbling down — the client renders the airborne dead
+  // frame until the flag clears and only then snaps to the lying pose.
+  bool corpse_fading = 14;
+  bool corpse_falling = 15;
+  // Present only for KIND_PARTICLE: the particle kind (0 blood, 1 spark,
+  // 2 debris) so the client can pick a small primitive per family.
+  uint32 particle_type = 16;
+}
+
+message Snapshot {
+  uint64 tick = 1;
+  uint32 seed = 2;
+  repeated EntityState entities = 3;
+}
+
+message SnapshotUpdate {
+  uint64 tick = 1;
+  repeated EntityState entities = 2;
+  repeated uint32 removed = 3;
+}
+
+message Platform {
+  sint32 x = 1;
+  sint32 y = 2;
+  sint32 width = 3;
+  sint32 height = 4;
+  // A one-way platform stops a falling body only; it never blocks a rise.
+  bool one_way = 5;
+}
+
+message WorldInfo {
+  uint32 seed = 1;
+  sint32 min_x = 2;
+  sint32 max_x = 3;
+  sint32 ground_y = 4;
+  repeated Platform platforms = 5;
+  uint32 layout_hash = 6;
+  // Tile grid of the loaded window, so a client can snap and cull exactly.
+  sint32 tile_px = 7;
+  sint32 section_tiles = 8;
+  sint32 world_height_tiles = 9;
+  sint32 first_section = 10;
+  sint32 last_section = 11;
+}
+
+message TimeSync {
+  uint64 client_time_ms = 1;
+  uint64 server_time_ms = 2;
+  uint64 tick = 3;
+  uint32 tick_hz = 4;
+}
+
+message PlayerInput {
+  uint32 seq = 1;
+  sint32 move_x = 2;
+  sint32 move_y = 3;
+  uint32 buttons = 4;
+  sint32 aim_x = 5;
+  sint32 aim_y = 6;
+}
+
+message InputBatch {
+  uint32 player_id = 1;
+  repeated PlayerInput inputs = 2;
+}
+
+message GameEvent {
+  uint32 kind = 1;
+  uint64 tick = 2;
+  uint32 entity_id = 3;
+  uint32 other_id = 4;
+  sint32 x = 5;
+  sint32 y = 6;
+  uint32 a = 7;
+  uint32 b = 8;
+}
+
+message EventBatch {
+  repeated GameEvent events = 1;
+}
+
+message LeaveRequest {
+}
+
+message Welcome {
+  uint64 tick = 1;
+  uint32 player_id = 2;
+  CharacterConfig config = 3;
+  WorldInfo world = 4;
+  TimeSync time_sync = 5;
+}
+
+message SessionClosed {
+  string reason = 1;
+  uint64 tick = 2;
+}
+
+message ClientMessage {
+  oneof body {
+    InputBatch inputs = 1;
+    TimeSync time_sync = 2;
+    LeaveRequest leave = 3;
+  }
+}
+
+message ServerMessage {
+  oneof body {
+    Welcome welcome = 1;
+    SnapshotUpdate update = 2;
+    Snapshot snapshot = 3;
+    EventBatch events = 4;
+    TimeSync time_sync = 5;
+    Error error = 6;
+    SessionClosed closed = 7;
+  }
+}

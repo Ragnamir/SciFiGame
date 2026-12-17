@@ -1,0 +1,155 @@
+{
+  "generated": "generate_enemy_fallbacks.py",
+  "roles": [
+    {
+      "race": "rebels",
+      "role": "runner",
+      "parts": 5
+    },
+    {
+      "race": "rebels",
+      "role": "melee",
+      "parts": 13
+    },
+    {
+      "race": "rebels",
+      "role": "shooter",
+      "parts": 12
+    },
+    {
+      "race": "rebels",
+      "role": "flyer",
+      "parts": 5
+    },
+    {
+      "race": "rebels",
+      "role": "shield",
+      "parts": 11
+    },
+    {
+      "race": "rebels",
+      "role": "heavy",
+      "parts": 12
+    },
+    {
+      "race": "hive",
+      "role": "runner",
+      "parts": 5
+    },
+    {
+      "race": "hive",
+      "role": "melee",
+      "parts": 13
+    },
+    {
+      "race": "hive",
+      "role": "shooter",
+      "parts": 12
+    },
+    {
+      "race": "hive",
+      "role": "flyer",
+      "parts": 5
+    },
+    {
+      "race": "hive",
+      "role": "shield",
+      "parts": 11
+    },
+    {
+      "race": "hive",
+      "role": "heavy",
+      "parts": 12
+    },
+    {
+      "race": "mech",
+      "role": "runner",
+      "parts": 5
+    },
+    {
+      "race": "mech",
+      "role": "melee",
+      "parts": 13
+    },
+    {
+      "race": "mech",
+      "role": "shooter",
+      "parts": 12
+    },
+    {
+      "race": "mech",
+      "role": "flyer",
+      "parts": 5
+    },
+    {
+      "race": "mech",
+      "role": "shield",
+      "parts": 11
+    },
+    {
+      "race": "mech",
+      "role": "heavy",
+      "parts": 12
+    },
+    {
+      "race": "xenos",
+      "role": "runner",
+      "parts": 5
+    },
+    {
+      "race": "xenos",
+      "role": "melee",
+      "parts": 13
+    },
+    {
+      "race": "xenos",
+      "role": "shooter",
+      "parts": 12
+    },
+    {
+      "race": "xenos",
+      "role": "flyer",
+      "parts": 5
+    },
+    {
+      "race": "xenos",
+      "role": "shield",
+      "parts": 11
+    },
+    {
+      "race": "xenos",
+      "role": "heavy",
+      "parts": 12
+    },
+    {
+      "race": "undying",
+      "role": "runner",
+      "parts": 5
+    },
+    {
+      "race": "undying",
+      "role": "melee",
+      "parts": 13
+    },
+    {
+      "race": "undying",
+      "role": "shooter",
+      "parts": 12
+    },
+    {
+      "race": "undying",
+      "role": "flyer",
+      "parts": 5
+    },
+    {
+      "race": "undying",
+      "role": "shield",
+      "parts": 11
+    },
+    {
+      "race": "undying",
+      "role": "heavy",
+      "parts": 12
+    }
+  ]
+}

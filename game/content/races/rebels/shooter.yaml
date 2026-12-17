@@ -1,0 +1,19 @@
+id: shooter
+race: rebels
+size: {tiles_w: 2, tiles_h: 2}
+behavior: ranged
+stats: {hp: 30, speed: 60, damage: 8, fire_rate: 1.2, detect_range: 220}
+projectiles: [plasma, laser, bullet]   # the weapon draws a random type per shot
+projectile_damage: 6                   # low vs player base health (100): chips, not one-shots
+sprites:
+  parts_dir: assets/formal/enemies/rebels/shooter/parts
+  palette: assets/formal/enemies/rebels/shooter/palette.json
+  bodies: [run_1, run_2, idle, attack, crouch, dead]
+  combos:
+    - {helmet: helmet_1, weapon: carbine_1}
+    - {helmet: helmet_2, weapon: carbine_2}
+    - {helmet: helmet_3, weapon: carbine_3}
+    - {helmet: helmet_1, weapon: carbine_2}
+    - {helmet: helmet_2, weapon: carbine_3}
+  anchors: refs/rebels/config_parts.json
+accent: red

@@ -1,0 +1,292 @@
+{
+  "race": "rebels",
+  "role": "melee",
+  "sheet": "melee_sheet.jpg",
+  "source": "derived",
+  "anchor_rule": "overhead: the fist above the crown, the item points up; thrust: the fist of the extended arm, the item points forward; idle/run/crouch: the item at the chest fist; corpse: the item on the ground beside the body",
+  "canvas": {
+    "body": [
+      48,
+      64
+    ],
+    "bottom_body": 60,
+    "dead": [
+      64,
+      48
+    ],
+    "bottom_dead": 44,
+    "variant": [
+      148,
+      116
+    ],
+    "variant_body_x": 50
+  },
+  "scales": {
+    "body": 0.128205,
+    "dead": 0.158192
+  },
+  "equipment": "helmet+item",
+  "attacks": [
+    "melee_overhead",
+    "melee_thrust"
+  ],
+  "combos": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "frames": {
+    "body_attack_overhead": {
+      "head": [
+        17,
+        15,
+        39,
+        23
+      ],
+      "head_cx": 28.0,
+      "mode": "grip",
+      "fist": [
+        27.0,
+        35.0
+      ],
+      "hand_zone": [
+        26.0,
+        33.0,
+        29.0,
+        37.0
+      ],
+      "forearm": [
+        31.0,
+        21.0,
+        38.0,
+        25.0
+      ],
+      "forearm_centre": [
+        34.5,
+        23.0
+      ],
+      "near_hand": [
+        39.0,
+        21.0,
+        39.0,
+        25.0
+      ],
+      "forearm_front": 38.0
+    },
+    "body_run_2": {
+      "head": [
+        11,
+        22,
+        39,
+        35
+      ],
+      "head_cx": 25.0,
+      "mode": "grip",
+      "fist": [
+        27.0,
+        39.0
+      ],
+      "hand_zone": [
+        26.0,
+        37.0,
+        29.0,
+        41.0
+      ],
+      "forearm": [
+        32.0,
+        26.0,
+        38.0,
+        30.0
+      ],
+      "forearm_centre": [
+        35.0,
+        28.0
+      ],
+      "near_hand": [
+        39.0,
+        26.0,
+        39.0,
+        30.0
+      ],
+      "forearm_front": 38.0
+    },
+    "body_idle": {
+      "head": [
+        13,
+        22,
+        33,
+        29
+      ],
+      "head_cx": 23.0,
+      "mode": "grip",
+      "fist": [
+        33.0,
+        39.0
+      ],
+      "hand_zone": [
+        32.0,
+        37.0,
+        35.0,
+        41.0
+      ],
+      "forearm": [
+        27.0,
+        34.0,
+        33.0,
+        38.0
+      ],
+      "forearm_centre": [
+        30.0,
+        36.0
+      ],
+      "near_hand": [
+        34.0,
+        34.0,
+        34.0,
+        38.0
+      ],
+      "forearm_front": 33.0
+    },
+    "body_crouch": {
+      "head": [
+        15,
+        32,
+        36,
+        37
+      ],
+      "head_cx": 25.5,
+      "mode": "grip",
+      "fist": [
+        30.0,
+        44.0
+      ],
+      "hand_zone": [
+        29.0,
+        42.0,
+        32.0,
+        46.0
+      ],
+      "forearm": [
+        32.0,
+        37.0,
+        36.0,
+        39.0
+      ],
+      "forearm_centre": [
+        34.0,
+        38.0
+      ],
+      "near_hand": [
+        37.0,
+        37.0,
+        37.0,
+        39.0
+      ],
+      "forearm_front": 36.0
+    },
+    "body_attack_thrust": {
+      "head": [
+        12,
+        26,
+        43,
+        37
+      ],
+      "head_cx": 27.5,
+      "mode": "grip",
+      "fist": [
+        23.0,
+        41.0
+      ],
+      "hand_zone": [
+        22.0,
+        39.0,
+        25.0,
+        43.0
+      ],
+      "forearm": [
+        37.0,
+        34.0,
+        42.0,
+        38.0
+      ],
+      "forearm_centre": [
+        39.5,
+        36.0
+      ],
+      "near_hand": [
+        43.0,
+        34.0,
+        43.0,
+        38.0
+      ],
+      "forearm_front": 42.0
+    },
+    "dead": {
+      "mode": "floor",
+      "head_side": "left",
+      "head_source_side": "right",
+      "head": [
+        4.0,
+        24.0,
+        15.0,
+        43.0
+      ],
+      "grip": [
+        38.1,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "cleaver": {
+      "kind": "melee",
+      "label": "cleaver",
+      "grip": [
+        8.0,
+        5.0
+      ],
+      "handle_left": true,
+      "source_px": 11018,
+      "downscale_px": 232
+    },
+    "mace": {
+      "kind": "melee",
+      "label": "mace",
+      "grip": [
+        9.0,
+        6.0
+      ],
+      "handle_left": true,
+      "source_px": 8241,
+      "downscale_px": 182
+    },
+    "pipe": {
+      "kind": "melee",
+      "label": "pipe_wrench",
+      "grip": [
+        8.0,
+        9.0
+      ],
+      "handle_left": true,
+      "source_px": 9688,
+      "downscale_px": 199
+    }
+  }
+}

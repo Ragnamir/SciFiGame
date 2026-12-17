@@ -1,0 +1,148 @@
+{
+  "source": "geometric fallback",
+  "frames": {
+    "body_run_1": {
+      "mode": "grip",
+      "palm": [
+        20.0,
+        15.0
+      ],
+      "head": [
+        16.0,
+        9.0
+      ],
+      "grip": [
+        20.0,
+        15.0
+      ],
+      "item_anchor": [
+        20.0,
+        15.0
+      ]
+    },
+    "body_run_2": {
+      "mode": "grip",
+      "palm": [
+        20.0,
+        15.0
+      ],
+      "head": [
+        14.0,
+        9.0
+      ],
+      "grip": [
+        20.0,
+        15.0
+      ],
+      "item_anchor": [
+        20.0,
+        15.0
+      ]
+    },
+    "body_idle": {
+      "mode": "grip",
+      "palm": [
+        20.0,
+        15.0
+      ],
+      "head": [
+        15.0,
+        9.0
+      ],
+      "grip": [
+        20.0,
+        15.0
+      ],
+      "item_anchor": [
+        20.0,
+        15.0
+      ]
+    },
+    "body_attack": {
+      "mode": "grip",
+      "palm": [
+        23.0,
+        14.0
+      ],
+      "head": [
+        11.0,
+        9.0
+      ],
+      "grip": [
+        23.0,
+        14.0
+      ],
+      "item_anchor": [
+        23.0,
+        14.0
+      ]
+    },
+    "body_crouch": {
+      "mode": "grip",
+      "palm": [
+        20.0,
+        20.0
+      ],
+      "head": [
+        15.0,
+        14.0
+      ],
+      "grip": [
+        20.0,
+        20.0
+      ],
+      "item_anchor": [
+        20.0,
+        20.0
+      ]
+    },
+    "dead": {
+      "mode": "floor",
+      "head_side": "right"
+    }
+  },
+  "weapons": {
+    "carbine_1": {
+      "grip": [
+        9.0,
+        10.0
+      ],
+      "fore": [
+        22.0,
+        7.5
+      ],
+      "muzzle": [
+        28.0,
+        7.5
+      ]
+    },
+    "carbine_2": {
+      "grip": [
+        9.0,
+        10.0
+      ],
+      "fore": [
+        22.0,
+        7.5
+      ],
+      "muzzle": [
+        28.0,
+        7.5
+      ]
+    },
+    "carbine_3": {
+      "grip": [
+        9.0,
+        10.0
+      ],
+      "fore": [
+        22.0,
+        7.5
+      ],
+      "muzzle": [
+        28.0,
+        7.5
+      ]
+    }
+  }
+}

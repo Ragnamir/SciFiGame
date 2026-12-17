@@ -1,0 +1,39 @@
+{
+  "race": "undying",
+  "role": "runner",
+  "source": "generate_enemy_fallbacks.py (undying procedural scheme)",
+  "roles": {
+    "outline": [
+      24,
+      20,
+      14
+    ],
+    "shadow": [
+      62,
+      52,
+      40
+    ],
+    "base": [
+      154,
+      138,
+      106
+    ],
+    "accent": [
+      255,
+      106,
+      90
+    ],
+    "highlight": [
+      239,
+      228,
+      192
+    ]
+  },
+  "hex": {
+    "outline": "#18140e",
+    "shadow": "#3e3428",
+    "base": "#9a8a6a",
+    "accent": "#ff6a5a",
+    "highlight": "#efe4c0"
+  }
+}

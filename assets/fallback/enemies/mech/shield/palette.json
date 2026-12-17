@@ -1,0 +1,39 @@
+{
+  "race": "mech",
+  "role": "shield",
+  "source": "generate_enemy_fallbacks.py (mech procedural scheme)",
+  "roles": {
+    "outline": [
+      12,
+      16,
+      24
+    ],
+    "shadow": [
+      36,
+      48,
+      68
+    ],
+    "base": [
+      86,
+      106,
+      134
+    ],
+    "accent": [
+      96,
+      224,
+      255
+    ],
+    "highlight": [
+      168,
+      188,
+      216
+    ]
+  },
+  "hex": {
+    "outline": "#0c1018",
+    "shadow": "#243044",
+    "base": "#566a86",
+    "accent": "#60e0ff",
+    "highlight": "#a8bcd8"
+  }
+}

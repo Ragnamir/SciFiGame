@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "races": {
+    "spec_ids": [
+      "rebels",
+      "hive",
+      "mech",
+      "xenos",
+      "undying"
+    ],
+    "asset_directories": {
+      "rebels": "rebels",
+      "hive": "swarm",
+      "mech": "mech",
+      "xenos": "xenos",
+      "undying": "undying"
+    },
+    "notes": "hive is the spec race; swarm is a unit category. The generator directory keeps the historical name so existing frames stay byte-identical."
+  },
+  "roles": [
+    "runner",
+    "melee",
+    "shooter",
+    "flyer",
+    "shield",
+    "heavy"
+  ],
+  "player_archetypes": [
+    "desantnik",
+    "rancevik",
+    "terminator",
+    "bibliarius",
+    "tehdesantnik",
+    "medik"
+  ],
+  "atlases": {
+    "formal_enemies": {
+      "note": "Parade enemy sheets are per (race, role) dirs under assets/formal/enemies/{race-dir}/{role}/ (parts/, palette.json, anchors.json), produced by the sheet pipelines (generate_rebel_shooter_sheet.py, generate_rebel_sheets.py).  No whole-tree atlas."
+    },
+    "formal_fx": {
+      "note": "Effect sheets live under assets/formal/fx/{effect}/ (parts/, palette.json, manifest.json), produced by generate_fx.py."
+    },
+    "player_fallback": {
+      "note": "The shipped player art is the fallback set under assets/fallback/player/ (manifest_fallback.json + palette.json + parts/ + frames/), produced by generate_player_fallbacks.py.  Formal A-D player sheets are TBD-10."
+    },
+    "projectiles_fallback": {
+      "note": "Projectile placeholders ship from assets/fallback/projectiles/ (atlas_projectiles.png + manifest + palettes), produced by generate_projectiles.py."
+    },
+    "tiles_fallback": {
+      "note": "The world tiles + background ship from assets/fallback/tiles/ (tileset.png + manifest + palette + background.png), produced by generate_tileset.py."
+    }
+  }
+}

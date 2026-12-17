@@ -1,0 +1,160 @@
+{
+  "master_map_size": 64,
+  "master_map": {
+    "olive": [
+      "#14180a",
+      "#2e3614",
+      "#6b7a2e",
+      "#b8c46a"
+    ],
+    "khaki": [
+      "#16140a",
+      "#3a3418",
+      "#857a3c",
+      "#d6c884"
+    ],
+    "moss": [
+      "#0e180e",
+      "#1e3a1e",
+      "#4a7a3c",
+      "#8fc47a"
+    ],
+    "red": [
+      "#1a0606",
+      "#4a1010",
+      "#a82a2a",
+      "#ff6a5a"
+    ],
+    "rust": [
+      "#180c06",
+      "#4a2410",
+      "#a85a28",
+      "#e89a58"
+    ],
+    "brown": [
+      "#140e08",
+      "#3a2818",
+      "#7a5a34",
+      "#c49a64"
+    ],
+    "orange": [
+      "#1a0e04",
+      "#522410",
+      "#c46a1e",
+      "#ffb060"
+    ],
+    "lime": [
+      "#0c1804",
+      "#244a08",
+      "#5aa814",
+      "#b8ff50"
+    ],
+    "steel": [
+      "#0e1216",
+      "#2a343e",
+      "#66727e",
+      "#b8c4d0"
+    ],
+    "bluegray": [
+      "#0c1018",
+      "#243044",
+      "#566a86",
+      "#a8bcd8"
+    ],
+    "slate": [
+      "#101018",
+      "#282a3a",
+      "#5a5e78",
+      "#a8aec8"
+    ],
+    "cyan": [
+      "#04161a",
+      "#0c3a44",
+      "#1e8aa0",
+      "#60e0ff"
+    ],
+    "violet": [
+      "#120818",
+      "#2e1640",
+      "#6a3a9a",
+      "#c08aff"
+    ],
+    "purple": [
+      "#14061a",
+      "#34104a",
+      "#7a2ab0",
+      "#d07aff"
+    ],
+    "magenta": [
+      "#18061a",
+      "#42103e",
+      "#a02a8a",
+      "#ff7ad0"
+    ],
+    "bone": [
+      "#18140e",
+      "#3e3428",
+      "#9a8a6a",
+      "#efe4c0"
+    ]
+  },
+  "roles": [
+    "outline",
+    "shadow",
+    "mid",
+    "light",
+    "accent"
+  ],
+  "schemes": [
+    {
+      "name": "plasma",
+      "base_family": "cyan",
+      "accent_family": "lime",
+      "outline": "#04161a",
+      "shadow": "#0c3a44",
+      "mid": "#1e8aa0",
+      "light": "#60e0ff",
+      "accent": "#b8ff50"
+    },
+    {
+      "name": "laser",
+      "base_family": "red",
+      "accent_family": "bone",
+      "outline": "#1a0606",
+      "shadow": "#4a1010",
+      "mid": "#a82a2a",
+      "light": "#ff6a5a",
+      "accent": "#efe4c0"
+    },
+    {
+      "name": "rocket",
+      "base_family": "rust",
+      "accent_family": "orange",
+      "outline": "#180c06",
+      "shadow": "#4a2410",
+      "mid": "#a85a28",
+      "light": "#e89a58",
+      "accent": "#ffb060"
+    },
+    {
+      "name": "grenade",
+      "base_family": "olive",
+      "accent_family": "orange",
+      "outline": "#14180a",
+      "shadow": "#2e3614",
+      "mid": "#6b7a2e",
+      "light": "#b8c46a",
+      "accent": "#ffb060"
+    },
+    {
+      "name": "fire",
+      "base_family": "orange",
+      "accent_family": "red",
+      "outline": "#1a0e04",
+      "shadow": "#522410",
+      "mid": "#c46a1e",
+      "light": "#ffb060",
+      "accent": "#ff6a5a"
+    }
+  ]
+}

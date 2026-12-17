@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tileset preview — assets/tiles</title>
+<style>
+  :root {
+    --bg: #12141c;
+    --panel: #1b1e2a;
+    --line: #2c3040;
+    --text: #d8dce8;
+    --dim: #8a90a8;
+    --accent: #6fd3a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    padding: 24px;
+  }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+       color: var(--dim); margin: 28px 0 10px; }
+  .sub { color: var(--dim); margin-bottom: 20px; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .panel { background: var(--panel); border: 1px solid var(--line);
+           border-radius: 10px; padding: 16px; }
+  img { image-rendering: pixelated; image-rendering: crisp-edges; }
+  .swatches { display: flex; gap: 8px; margin-top: 8px; }
+  .swatch { display: flex; align-items: center; gap: 6px; font-size: 12px;
+            color: var(--dim); }
+  .chip { width: 22px; height: 22px; border-radius: 5px;
+          border: 1px solid rgba(255,255,255,.18); }
+  .scale4 { width: 1376px; max-width: 100%; height: auto; border-radius: 6px; }
+  .scale8 { image-rendering: pixelated; width: auto; }
+  table { border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 600; }
+  .ok { color: var(--accent); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+  <h1>Тайлсет и паралакс-фон · <code>assets/tiles/</code></h1>
+  <div class="sub">Прототип для проверки чтения тайлов. 32×32, 4-neighbour автотайлинг,
+  ролевые цвета без AA, дневная/ночная палитры, бесшовный фон-полоса.</div>
+
+  <h2>Схема («cave»)</h2>
+  <div class="swatches" id="swatches"></div>
+
+  <h2>Собранный фрагмент мира (tiles + one-way)</h2>
+  <div class="panel">
+    <img class="scale4" src="preview.png" alt="preview world">
+  </div>
+
+  <h2>Атлас тайлов (16 SOLID состояний + 3 доп.)</h2>
+  <div class="panel">
+    <img src="tileset.png" alt="tileset atlas" style="max-width:100%;">
+    <table style="margin-top:10px;" id="manifest"></table>
+  </div>
+
+  <h2>Паралакс-фон (бесшовная полоса 1024×360)</h2>
+  <div class="panel">
+    <img style="width:100%; max-width:1100px; border-radius:6px;" src="background.png" alt="background">
+  </div>
+
+<script>
+const PAL = {
+  "day": {"cave": {"outline":"#101018","shadow":"#282a3a","mid":"#5a5e78","light":"#a8aec8","accent":"#b8c46a"},
+         "industrial": {"outline":"#0e1216","shadow":"#2a343e","mid":"#66727e","light":"#b8c4d0","accent":"#60e0ff"},
+         "alien": {"outline":"#0c1018","shadow":"#243044","mid":"#566a86","light":"#a8bcd8","accent":"#c08aff"}},
+  "night": {"cave": {"outline":"#07070a","shadow":"#101018","mid":"#282a3a","light":"#5a5e78","accent":"#b8c46a"},
+           "industrial": {"outline":"#060809","shadow":"#0e1216","mid":"#2a343e","light":"#66727e","accent":"#60e0ff"},
+           "alien": {"outline":"#05070a","shadow":"#0c1018","mid":"#243044","light":"#566a86","accent":"#c08aff"}}
+};
+const sw = document.getElementById('swatches');
+for (const [mode, themes] of Object.entries(PAL)) {
+  for (const [name, roles] of Object.entries(themes)) {
+    const d = document.createElement('div');
+    d.className = 'swatch'; d.style.flexDirection = 'column'; d.style.alignItems = 'flex-start';
+    const label = document.createElement('div'); label.textContent = mode + ' · ' + name;
+    const row = document.createElement('div'); row.className = 'swatches'; row.style.marginTop = '4px';
+    for (const role of ['outline','shadow','mid','light','accent']) {
+      const c = document.createElement('div');
+      c.className = 'chip'; c.style.background = roles[role];
+      c.title = role + ' ' + roles[role];
+      row.appendChild(c);
+    }
+    d.appendChild(label); d.appendChild(row); sw.appendChild(d);
+  }
+}
+fetch('manifest.json').then(r => r.json()).then(m => {
+  const t = document.querySelector('#manifest');
+  const thead = document.createElement('thead');
+  thead.innerHTML = '<tr><th>flag</th><th>facet</th><th>rect</th></tr>';
+  t.appendChild(thead);
+  const tb = document.createElement('tbody');
+  for (const {flag, facet, x, y, w, h} of m.tiles) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${flag}</td><td>${facet}</td><td>${x},${y} ${w}×${h}</td>`;
+    tb.appendChild(tr);
+  }
+  t.appendChild(tb);
+});
+</script>
+</body>
+</html>

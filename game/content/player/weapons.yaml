@@ -1,0 +1,113 @@
+# Player weapon pool (§13). `part` is a fallback manifest part id
+# (manifest_fallback.json in assets/fallback/player/), so the
+# same record can be instantiated in either hand. `grip_class` and
+# `anchor_mode` are the abstract mechanics the code knows; the rest is data.
+# Dual wield is two instances of one record: `dual.near` and `dual.far` carry
+# the per-hand anchor, recoil and muzzle flash (§12.3 additions).
+#
+# Magazine (ranged weapons): `magazine.capacity` is how many shots the weapon
+# fires before it must reload. Total ammunition is unlimited (the pool never
+# runs dry), but a reload takes `magazine.reload_ticks` during which the weapon
+# cannot fire. Defaults come from protocol/game_constants.json (`magazine`).
+weapons:
+  pistol:
+    part: bolt_pistol
+    grip_class: one_h
+    anchor_mode: hip
+    muzzle: {x: 41, y: 22}
+    damage: 10
+    rate: 2.0
+    range: 320
+    magazine: {capacity: 12, reload_ticks: 60}
+    dual:
+      near: {anchor_mode: dual_near, muzzle: {x: 41, y: 22}}
+      far:  {anchor_mode: dual_far,  muzzle: {x: 41, y: 23}}
+  sword:
+    part: sword
+    grip_class: one_h
+    anchor_mode: hip
+    muzzle: {x: 45, y: 24}          # blade tip, not a flash point
+    damage: 22
+    rate: 1.2
+    range: 48
+    dual:
+      near: {anchor_mode: dual_near, muzzle: {x: 45, y: 24}}
+      far:  {anchor_mode: dual_far,  muzzle: {x: 45, y: 23}}
+  sword_2h_mode:
+    part: sword                     # same part, two-handed overhead grip
+    grip_class: two_h
+    anchor_mode: overhead
+    muzzle: {x: 45, y: 24}
+    damage: 30
+    rate: 0.9
+    range: 56
+  shield:
+    part: shield
+    grip_class: one_h
+    anchor_mode: hip                # forearm overlay: never occupies a hand
+    damage: 0
+    rate: 0.0
+    range: 0
+    shield: true
+  carbine:
+    part: lasgun
+    grip_class: two_h
+    anchor_mode: chest
+    muzzle: {x: 54, y: 24}
+    damage: 12
+    rate: 3.0
+    range: 420
+    magazine: {capacity: 30, reload_ticks: 90}
+  shotgun:
+    part: bolter
+    grip_class: two_h
+    anchor_mode: chest
+    muzzle: {x: 60, y: 24}
+    damage: 18
+    rate: 1.1
+    range: 180
+    magazine: {capacity: 6, reload_ticks: 90}
+  emitter:
+    part: plasma_gun
+    grip_class: two_h
+    anchor_mode: chest
+    muzzle: {x: 56, y: 24}
+    damage: 14
+    rate: 1.6
+    range: 360
+    magazine: {capacity: 20, reload_ticks: 75}
+  # Terminator-only category: the heavy weapon.  Two-handed, slow to bring up.
+  # `part` is the current fallback part until dedicated heavy art lands (TBD-10);
+  # the abstract category is `heavy: true`, which code checks, not the part id.
+  heavy_weapon:
+    part: lasgun                     # placeholder part (TBD-10 heavy art)
+    grip_class: two_h
+    anchor_mode: chest
+    muzzle: {x: 60, y: 24}
+    damage: 24
+    rate: 1.2
+    range: 480
+    heavy: true
+    magazine: {capacity: 40, reload_ticks: 120}
+  # Terminator option: the rocket pod.  A ranged weapon whose delivery is a
+  # `rocket` projectile (area splash) rather than a trace.
+  rocket_pod:
+    part: bolter                     # placeholder part (TBD-10 pod art)
+    grip_class: two_h
+    anchor_mode: chest
+    muzzle: {x: 58, y: 24}
+    damage: 30
+    rate: 0.8
+    range: 520
+    projectile: rocket
+    magazine: {capacity: 4, reload_ticks: 150}
+  # Terminator option: the power field.  Not a weapon: it eats fixed damage
+  # then drops for a while (concept-side; simulated by the archetype mechanics).
+  power_field:
+    part: shield                     # placeholder part (TBD-10 field art)
+    grip_class: one_h
+    anchor_mode: hip
+    damage: 0
+    rate: 0.0
+    range: 0
+    field: true

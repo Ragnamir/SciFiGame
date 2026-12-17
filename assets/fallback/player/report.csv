@@ -1,0 +1,22 @@
+stage,object,check,value,verdict,note
+player,fallback,art,geometric,PASS,stand-in for the missing A-D sheets (TBD-10)
+player,fallback,palette,5 colours,PASS,
+player,fallback,frames,18,PASS,
+player,idle,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,run_1,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,run_2,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,jump,feet on ground,exempt,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,fall,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,land,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,crouch,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,crouch_move,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,vault,feet on ground,exempt,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,climb,feet on ground,exempt,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,hurt,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,shoot_2H,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,shoot_1H,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,melee_1H,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,melee_2H,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,shoot_dual,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,melee_dual,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin
+player,bash,feet on ground,120,PASS,grounded frames rest on row 120; airborne frames keep enough margin

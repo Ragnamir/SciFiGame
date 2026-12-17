@@ -1,0 +1,13 @@
+{
+  "race": "xenos",
+  "role": "shooter",
+  "changes": [
+    {
+      "key": "source",
+      "proposal": "proposal",
+      "approved": "approved"
+    }
+  ],
+  "count": 1,
+  "note": "proposal -> approved; the approved file is the only truth"
+}

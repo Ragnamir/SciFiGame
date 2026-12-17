@@ -1,0 +1,605 @@
+{
+  "source": "generate_player_fallbacks.py (geometric stand-in, TBD-10)",
+  "atlas": "frames",
+  "part_count": 10,
+  "parts": [
+    {
+      "name": "bolt_pistol",
+      "path": "parts/weapon1h/bolt_pistol.png",
+      "type": "weapon1h",
+      "canvas": "48x24",
+      "anchor": {
+        "x": 24,
+        "y": 24
+      },
+      "muzzle": {
+        "dx": 2,
+        "dy": -14
+      },
+      "knots": {
+        "grip": {
+          "x": 6,
+          "y": 10
+        }
+      }
+    },
+    {
+      "name": "sword",
+      "path": "parts/weapon1h/sword.png",
+      "type": "weapon1h",
+      "canvas": "48x24",
+      "anchor": {
+        "x": 24,
+        "y": 24
+      },
+      "muzzle": {
+        "dx": -16,
+        "dy": -20
+      },
+      "knots": {
+        "grip": {
+          "x": 6,
+          "y": 12
+        }
+      }
+    },
+    {
+      "name": "shield",
+      "path": "parts/weapon1h/shield.png",
+      "type": "weapon1h",
+      "canvas": "40x60",
+      "anchor": {
+        "x": 20,
+        "y": 44
+      },
+      "knots": {
+        "grip": {
+          "x": 20,
+          "y": 48
+        }
+      }
+    },
+    {
+      "name": "lasgun",
+      "path": "parts/weapon2h/lasgun.png",
+      "type": "weapon2h",
+      "canvas": "48x24",
+      "anchor": {
+        "x": 24,
+        "y": 24
+      },
+      "muzzle": {
+        "dx": 18,
+        "dy": -15
+      },
+      "knots": {
+        "grip": {
+          "x": 8,
+          "y": 10
+        },
+        "fore": {
+          "x": 30,
+          "y": 9
+        }
+      }
+    },
+    {
+      "name": "bolter",
+      "path": "parts/weapon2h/bolter.png",
+      "type": "weapon2h",
+      "canvas": "48x24",
+      "anchor": {
+        "x": 24,
+        "y": 24
+      },
+      "muzzle": {
+        "dx": 20,
+        "dy": -15
+      },
+      "knots": {
+        "grip": {
+          "x": 8,
+          "y": 11
+        },
+        "fore": {
+          "x": 32,
+          "y": 10
+        }
+      }
+    },
+    {
+      "name": "plasma_gun",
+      "path": "parts/weapon2h/plasma_gun.png",
+      "type": "weapon2h",
+      "canvas": "48x24",
+      "anchor": {
+        "x": 24,
+        "y": 24
+      },
+      "muzzle": {
+        "dx": 14,
+        "dy": -16
+      },
+      "knots": {
+        "grip": {
+          "x": 7,
+          "y": 10
+        }
+      }
+    },
+    {
+      "name": "helmet_closed",
+      "path": "parts/helmet/helmet_closed.png",
+      "type": "helmet",
+      "canvas": "28x28",
+      "anchor": {
+        "x": 14,
+        "y": 20
+      }
+    },
+    {
+      "name": "backpack_pack",
+      "path": "parts/backpack/backpack_pack.png",
+      "type": "backpack",
+      "canvas": "32x40",
+      "anchor": {
+        "x": 22,
+        "y": 16
+      }
+    },
+    {
+      "name": "torso_stand",
+      "path": "parts/torso/torso_stand.png",
+      "type": "torso",
+      "canvas": "48x96",
+      "anchor": {
+        "x": 24,
+        "y": 10
+      },
+      "knots": {
+        "neck": {
+          "x": 24,
+          "y": 10
+        },
+        "back": {
+          "x": 12,
+          "y": 30
+        },
+        "hand_r": {
+          "x": 38,
+          "y": 40
+        },
+        "hand_l": {
+          "x": 12,
+          "y": 50
+        }
+      }
+    },
+    {
+      "name": "torso_crouch",
+      "path": "parts/torso/torso_crouch.png",
+      "type": "torso",
+      "canvas": "48x62",
+      "anchor": {
+        "x": 24,
+        "y": 10
+      },
+      "knots": {
+        "neck": {
+          "x": 24,
+          "y": 10
+        },
+        "back": {
+          "x": 12,
+          "y": 26
+        },
+        "hand_r": {
+          "x": 38,
+          "y": 40
+        },
+        "hand_l": {
+          "x": 12,
+          "y": 44
+        }
+      }
+    }
+  ],
+  "frames": {
+    "idle": {
+      "neck": {
+        "x": 60,
+        "y": 44
+      },
+      "back": {
+        "x": 51,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 70,
+        "y": 60
+      },
+      "hand_l": {
+        "x": 50,
+        "y": 60
+      },
+      "hip": {
+        "x": 60,
+        "y": 63
+      }
+    },
+    "run_1": {
+      "neck": {
+        "x": 61,
+        "y": 44
+      },
+      "back": {
+        "x": 52,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 70,
+        "y": 67
+      },
+      "hand_l": {
+        "x": 50,
+        "y": 55
+      },
+      "hip": {
+        "x": 61,
+        "y": 63
+      }
+    },
+    "run_2": {
+      "neck": {
+        "x": 58,
+        "y": 44
+      },
+      "back": {
+        "x": 49,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 70,
+        "y": 61
+      },
+      "hand_l": {
+        "x": 50,
+        "y": 61
+      },
+      "hip": {
+        "x": 58,
+        "y": 63
+      }
+    },
+    "jump": {
+      "neck": {
+        "x": 60,
+        "y": 28
+      },
+      "back": {
+        "x": 51,
+        "y": 38
+      },
+      "hand_r": {
+        "x": 70,
+        "y": 36
+      },
+      "hand_l": {
+        "x": 50,
+        "y": 36
+      },
+      "hip": {
+        "x": 60,
+        "y": 47
+      }
+    },
+    "fall": {
+      "neck": {
+        "x": 60,
+        "y": 44
+      },
+      "back": {
+        "x": 51,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 70,
+        "y": 110
+      },
+      "hand_l": {
+        "x": 50,
+        "y": 110
+      },
+      "hip": {
+        "x": 60,
+        "y": 63
+      }
+    },
+    "land": {
+      "neck": {
+        "x": 60,
+        "y": 48
+      },
+      "back": {
+        "x": 51,
+        "y": 58
+      },
+      "hand_r": {
+        "x": 70,
+        "y": 110
+      },
+      "hand_l": {
+        "x": 50,
+        "y": 110
+      },
+      "hip": {
+        "x": 60,
+        "y": 67
+      }
+    },
+    "crouch": {
+      "neck": {
+        "x": 60,
+        "y": 57
+      },
+      "back": {
+        "x": 51,
+        "y": 65
+      },
+      "hand_r": {
+        "x": 69,
+        "y": 75
+      },
+      "hand_l": {
+        "x": 51,
+        "y": 75
+      },
+      "hip": {
+        "x": 60,
+        "y": 73
+      }
+    },
+    "crouch_move": {
+      "neck": {
+        "x": 62,
+        "y": 57
+      },
+      "back": {
+        "x": 53,
+        "y": 65
+      },
+      "hand_r": {
+        "x": 71,
+        "y": 75
+      },
+      "hand_l": {
+        "x": 53,
+        "y": 75
+      },
+      "hip": {
+        "x": 62,
+        "y": 73
+      }
+    },
+    "vault": {
+      "neck": {
+        "x": 60,
+        "y": 40
+      },
+      "back": {
+        "x": 51,
+        "y": 50
+      },
+      "hand_r": {
+        "x": 71,
+        "y": 54
+      },
+      "hand_l": {
+        "x": 49,
+        "y": 54
+      },
+      "hip": {
+        "x": 60,
+        "y": 59
+      }
+    },
+    "climb": {
+      "neck": {
+        "x": 68,
+        "y": 38
+      },
+      "back": {
+        "x": 59,
+        "y": 48
+      },
+      "hand_r": {
+        "x": 78,
+        "y": 38
+      },
+      "hand_l": {
+        "x": 69,
+        "y": 38
+      },
+      "hip": {
+        "x": 68,
+        "y": 57
+      }
+    },
+    "hurt": {
+      "neck": {
+        "x": 58,
+        "y": 44
+      },
+      "back": {
+        "x": 49,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 66,
+        "y": 62
+      },
+      "hand_l": {
+        "x": 47,
+        "y": 56
+      },
+      "hip": {
+        "x": 58,
+        "y": 63
+      }
+    },
+    "shoot_2H": {
+      "neck": {
+        "x": 61,
+        "y": 44
+      },
+      "back": {
+        "x": 52,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 71,
+        "y": 58
+      },
+      "hand_l": {
+        "x": 69,
+        "y": 55
+      },
+      "hip": {
+        "x": 61,
+        "y": 63
+      }
+    },
+    "shoot_1H": {
+      "neck": {
+        "x": 60,
+        "y": 44
+      },
+      "back": {
+        "x": 51,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 73,
+        "y": 56
+      },
+      "hand_l": {
+        "x": 51,
+        "y": 64
+      },
+      "hip": {
+        "x": 60,
+        "y": 63
+      }
+    },
+    "melee_1H": {
+      "neck": {
+        "x": 60,
+        "y": 44
+      },
+      "back": {
+        "x": 51,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 73,
+        "y": 56
+      },
+      "hand_l": {
+        "x": 51,
+        "y": 64
+      },
+      "hip": {
+        "x": 60,
+        "y": 63
+      }
+    },
+    "melee_2H": {
+      "neck": {
+        "x": 61,
+        "y": 44
+      },
+      "back": {
+        "x": 52,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 71,
+        "y": 58
+      },
+      "hand_l": {
+        "x": 69,
+        "y": 55
+      },
+      "hip": {
+        "x": 61,
+        "y": 63
+      }
+    },
+    "shoot_dual": {
+      "neck": {
+        "x": 60,
+        "y": 44
+      },
+      "back": {
+        "x": 51,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 73,
+        "y": 56
+      },
+      "hand_l": {
+        "x": 47,
+        "y": 56
+      },
+      "hip": {
+        "x": 60,
+        "y": 63
+      }
+    },
+    "melee_dual": {
+      "neck": {
+        "x": 60,
+        "y": 44
+      },
+      "back": {
+        "x": 51,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 73,
+        "y": 56
+      },
+      "hand_l": {
+        "x": 47,
+        "y": 56
+      },
+      "hip": {
+        "x": 60,
+        "y": 63
+      }
+    },
+    "bash": {
+      "neck": {
+        "x": 60,
+        "y": 44
+      },
+      "back": {
+        "x": 51,
+        "y": 54
+      },
+      "hand_r": {
+        "x": 73,
+        "y": 58
+      },
+      "hand_l": {
+        "x": 68,
+        "y": 56
+      },
+      "hip": {
+        "x": 60,
+        "y": 63
+      }
+    }
+  }
+}

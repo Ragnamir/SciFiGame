@@ -1,0 +1,152 @@
+{
+  "race": "rebels",
+  "role": "heavy",
+  "sheet": "heavy_sheet.jpg",
+  "status": "proposal",
+  "note": "PROJECT, not truth.  Rename a part by editing `name`; phase B writes parts/<name>.png.  `notable_features` is the evidence for accepting the name.",
+  "parts": [
+    {
+      "temp_id": "body_00",
+      "class": "body",
+      "slot": "run_1",
+      "name": "run_1",
+      "role_of_part": "body",
+      "pixel_size": [
+        49,
+        64
+      ],
+      "notable_features": "49x64 compact, thickest run 55 px, outline 48%, base 27%, shadow 18%",
+      "file": "phase_a/parts/body_00.png"
+    },
+    {
+      "temp_id": "body_01",
+      "class": "body",
+      "slot": "run_2",
+      "name": "run_2",
+      "role_of_part": "body",
+      "pixel_size": [
+        47,
+        64
+      ],
+      "notable_features": "47x64 compact, thickest run 64 px, outline 51%, base 26%, shadow 16%",
+      "file": "phase_a/parts/body_01.png"
+    },
+    {
+      "temp_id": "body_02",
+      "class": "body",
+      "slot": "idle",
+      "name": "idle",
+      "role_of_part": "body",
+      "pixel_size": [
+        45,
+        64
+      ],
+      "notable_features": "45x64 compact, thickest run 64 px, outline 50%, base 30%, shadow 12%",
+      "file": "phase_a/parts/body_02.png"
+    },
+    {
+      "temp_id": "body_03",
+      "class": "body",
+      "slot": "attack",
+      "name": "attack",
+      "role_of_part": "body",
+      "pixel_size": [
+        56,
+        52
+      ],
+      "notable_features": "56x52 compact, thickest run 52 px, outline 48%, base 23%, shadow 22%",
+      "file": "phase_a/parts/body_03.png"
+    },
+    {
+      "temp_id": "body_04",
+      "class": "corpse",
+      "slot": "dead",
+      "name": "dead",
+      "role_of_part": "corpse",
+      "pixel_size": [
+        88,
+        32
+      ],
+      "notable_features": "88x32 wide, thickest run 32 px, outline 45%, base 28%, shadow 22%",
+      "file": "phase_a/parts/body_04.png"
+    },
+    {
+      "temp_id": "helmet_00",
+      "class": "helmet",
+      "slot": "helmet_1",
+      "name": "helmet_1",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        16,
+        27
+      ],
+      "notable_features": "16x27 tall, thickest run 27 px, outline 40%, base 28%, shadow 24%",
+      "file": "phase_a/parts/helmet_00.png"
+    },
+    {
+      "temp_id": "helmet_01",
+      "class": "helmet",
+      "slot": "helmet_2",
+      "name": "helmet_2",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        22,
+        20
+      ],
+      "notable_features": "22x20 compact, thickest run 20 px, outline 41%, base 31%, shadow 19%",
+      "file": "phase_a/parts/helmet_01.png"
+    },
+    {
+      "temp_id": "helmet_02",
+      "class": "helmet",
+      "slot": "helmet_3",
+      "name": "helmet_3",
+      "role_of_part": "helmet",
+      "pixel_size": [
+        15,
+        15
+      ],
+      "notable_features": "15x15 compact, thickest run 15 px, shadow 34%, outline 29%, base 26%",
+      "file": "phase_a/parts/helmet_02.png"
+    },
+    {
+      "temp_id": "item_00",
+      "class": "item",
+      "slot": "chainsaw",
+      "name": "chainsaw",
+      "role_of_part": "weapon_melee",
+      "pixel_size": [
+        32,
+        9
+      ],
+      "notable_features": "32x9 wide, thickest run 8 px, outline 62%, base 24%, shadow 10%",
+      "file": "phase_a/parts/item_00.png"
+    },
+    {
+      "temp_id": "item_01",
+      "class": "item",
+      "slot": "pickaxe",
+      "name": "pickaxe_axe",
+      "role_of_part": "weapon_melee",
+      "pixel_size": [
+        30,
+        15
+      ],
+      "notable_features": "30x15 wide, thickest run 13 px, outline 49%, shadow 24%, base 20%",
+      "file": "phase_a/parts/item_01.png"
+    },
+    {
+      "temp_id": "item_02",
+      "class": "item",
+      "slot": "sledge",
+      "name": "sledgehammer",
+      "role_of_part": "weapon_melee",
+      "pixel_size": [
+        30,
+        15
+      ],
+      "notable_features": "30x15 wide, thickest run 15 px, outline 53%, shadow 21%, base 17%",
+      "file": "phase_a/parts/item_02.png"
+    }
+  ]
+}

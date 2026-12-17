@@ -1,0 +1,33 @@
+id: shield
+race: rebels
+size:
+  tiles_w: 2
+  tiles_h: 2
+behavior: bash
+stats:
+  hp: 40
+  speed: 55
+  damage: 10
+  detect_range: 180
+sprites:
+  parts_dir: assets/fallback/enemies/rebels/shield/parts
+  palette: assets/fallback/enemies/rebels/shield/palette.json
+  bodies:
+  - run_1
+  - run_2
+  - idle
+  - attack_lunge
+  - dead
+  combos:
+  - helmet: helmet_1
+    weapon: shield_1
+  - helmet: helmet_2
+    weapon: shield_2
+  - helmet: helmet_3
+    weapon: shield_3
+  - helmet: helmet_1
+    weapon: shield_2
+  - helmet: helmet_2
+    weapon: shield_3
+  anchors: assets/fallback/enemies/rebels/shield/anchors.json
+accent: red

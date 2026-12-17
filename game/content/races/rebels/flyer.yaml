@@ -1,0 +1,18 @@
+id: flyer
+race: rebels
+size: {tiles_w: 3, tiles_h: 2}
+behavior: melee
+equipment: none
+stats: {hp: 28, speed: 80, damage: 7, detect_range: 180}
+sprites:
+  parts_dir: assets/fallback/enemies/rebels/flyer/parts
+  palette: assets/fallback/enemies/rebels/flyer/palette.json
+  bodies:
+  - run_1
+  - run_2
+  - idle
+  - attack_dive
+  - dead
+  combos: []
+  anchors: assets/fallback/enemies/rebels/flyer/anchors.json
+accent: red

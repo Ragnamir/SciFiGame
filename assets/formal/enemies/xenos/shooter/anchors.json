@@ -1,0 +1,120 @@
+{
+  "race": "xenos",
+  "role": "shooter",
+  "sheet": "shooter_sheet.jpg",
+  "source": "approved",
+  "frames": {
+    "run_1": {
+      "head": [
+        23.0,
+        22.0
+      ],
+      "item_anchor": [
+        38.0,
+        36.0
+      ]
+    },
+    "run_2": {
+      "head": [
+        26.0,
+        25.0
+      ],
+      "item_anchor": [
+        34.0,
+        36.0
+      ]
+    },
+    "idle": {
+      "head": [
+        25.5,
+        23.0
+      ],
+      "item_anchor": [
+        28.0,
+        35.0
+      ]
+    },
+    "attack": {
+      "head": [
+        26.5,
+        31.5
+      ],
+      "item_anchor": [
+        43.0,
+        33.0
+      ]
+    },
+    "crouch": {
+      "head": [
+        25.5,
+        29.0
+      ],
+      "item_anchor": [
+        35.0,
+        41.0
+      ]
+    },
+    "dead": {
+      "head": [
+        10.05,
+        29.5
+      ],
+      "item_anchor": [
+        61.0,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "item_00": {
+      "grip": [
+        9.0,
+        9.5
+      ],
+      "fore": [
+        20.0,
+        6.0
+      ]
+    },
+    "item_01": {
+      "grip": [
+        10.0,
+        12.0
+      ],
+      "fore": [
+        15.0,
+        10.0
+      ]
+    },
+    "item_02": {
+      "grip": [
+        11.0,
+        10.5
+      ],
+      "fore": [
+        26.0,
+        6.0
+      ]
+    }
+  },
+  "helmets": {
+    "helmet_00": {
+      "head": [
+        7.0,
+        12.0
+      ]
+    },
+    "helmet_01": {
+      "head": [
+        8.5,
+        16.0
+      ]
+    },
+    "helmet_02": {
+      "head": [
+        9.0,
+        13.0
+      ]
+    }
+  }
+}

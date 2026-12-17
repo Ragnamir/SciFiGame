@@ -1,0 +1,62 @@
+{
+  "race": null,
+  "role": null,
+  "source": "armor-hit.png",
+  "fx": "armor-hit",
+  "max_colours": 8,
+  "colours": [
+    [
+      254,
+      254,
+      250
+    ],
+    [
+      44,
+      34,
+      21
+    ],
+    [
+      244,
+      219,
+      93
+    ],
+    [
+      254,
+      253,
+      228
+    ],
+    [
+      254,
+      252,
+      207
+    ],
+    [
+      69,
+      58,
+      18
+    ],
+    [
+      245,
+      229,
+      134
+    ],
+    [
+      250,
+      240,
+      164
+    ]
+  ],
+  "hex": [
+    "#fefefa",
+    "#2c2215",
+    "#f4db5d",
+    "#fefde4",
+    "#fefccf",
+    "#453a12",
+    "#f5e586",
+    "#faf0a4"
+  ],
+  "metric": "sqrt(2*dR^2 + 4*dG^2 + 3*dB^2)",
+  "outline_required": false,
+  "glow_recolor": false
+}

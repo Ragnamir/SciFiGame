@@ -1,0 +1,69 @@
+# Player archetype (§13). One active archetype in v1.
+# `sheets` are the four §12.3 player sheets; `bodies` lists the frame slots they
+# fill. Frame and part names are resolved against the files on disk by
+# validator.py, so a rename has to land here and in the sheet manifest together.
+id: desantnik
+display_name: Desantnik (Drop Trooper)
+status: pending          # flips to ready once A-D sheets and frame anchors land
+todo:
+  - "§12.3 player sheets A-D are not generated yet (TBD-10)"
+  - "frame anchors in the A-D sheet manifest are not published yet (TBD-10)"
+mechanics:               # the movers every other archetype key off
+  crouch: true           # crouch behind cover (real pose, half speed)
+  two_handed: true       # two-handed and one-handed melee/ranged
+  shields: true          # one-handed shield kits
+size: {tiles_w: 2, tiles_h: 2}
+stats: {hp: 100, speed: 90, jump: 260}
+sprites:
+  sheets_dir: assets/fallback/player/frames
+  sheets: [A_movement, B_grip1, C_attacks, D_dual]
+  fallback_dir: assets/fallback/player   # geometric stand-in until TBD-10 lands
+  fallback_manifest: assets/fallback/player/manifest_fallback.json
+  bodies:
+    - idle
+    - run_1
+    - run_2
+    - jump
+    - fall
+    - land
+    - crouch
+    - crouch_move
+    - vault
+    - climb
+    - hurt
+    - shoot_2H
+    - shoot_1H
+    - melee_1H
+    - melee_2H
+    - shoot_dual
+    - melee_dual
+    - bash
+  parts: [pistol, sword, shield, carbine, shotgun, emitter]
+  anchors: assets/fallback/player/manifest_fallback.json   # §12.3 part knots
+grips:                        # grip state -> frames that carry it
+  G_TWO:      [run_1, run_2, jump, fall, crouch]
+  G_ONE:      [idle, run_1, run_2]
+  G_DUAL_SAME: [idle, run_1, run_2]   # fists at DIFFERENT heights: the near
+                                      # one sits 1-2 px lower
+  G_DUAL_MIX: []                      # frames shared with G_ONE
+attacks:                      # attack frame + the hand that swings it
+  shoot_2H:  {frame: shoot_2H,  attack_hand: both}
+  shoot_1H:  {frame: shoot_1H,  attack_hand: near, off_hand: hip}
+  melee_1H:  {frame: melee_1H,  attack_hand: near, off_hand: hip}
+  melee_2H:  {frame: melee_2H,  attack_hand: both}
+  shoot_dual: {frame: shoot_dual, attack_hand: both, per_hand: true}
+  melee_dual: {frame: melee_dual, attack_hand: both, per_hand: true}
+  bash:      {frame: bash, requires: shield}
+loadouts:                     # legal kits; for a dual grip items[0] is the
+                              # near hand and items[1] is the far hand
+  rifle_2h:     {grip: G_TWO,      items: [carbine],       atk: shoot_2H}
+  shotgun_2h:   {grip: G_TWO,      items: [shotgun],       atk: shoot_2H}
+  emitter_2h:   {grip: G_TWO,      items: [emitter],       atk: shoot_2H}
+  greatsword:   {grip: G_TWO,      items: [sword_2h_mode], atk: melee_2H}
+  sword_shield: {grip: G_ONE, shield: true, items: [sword], atk: [melee_1H, bash]}
+  pistol_shield: {grip: G_ONE, shield: true, items: [pistol], atk: [shoot_1H, bash]}
+  sword_pistol: {grip: G_DUAL_MIX, items: [sword, pistol], atk: [melee_1H, shoot_1H]}
+  dual_pistols: {grip: G_DUAL_SAME, items: [pistol, pistol], atk: shoot_dual}
+  dual_swords:  {grip: G_DUAL_SAME, items: [sword, sword],  atk: melee_dual}
+  dual_plus_shield:             # any dual on top of a shield
+    {grip: G_DUAL_SAME, shield: true, items: [pistol, pistol], atk: [shoot_dual, bash]}

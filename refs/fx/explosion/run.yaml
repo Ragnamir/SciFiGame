@@ -1,0 +1,28 @@
+# FX sheet config: refs/fx/explosion.png (fully opaque, 1024x1024).
+# Only the declared cells are read; captions/grids/borders elsewhere are
+# ignored forever. Frame-1 flash centre becomes the canvas centre of all frames.
+class: fx
+fx: explosion
+sheet: explosion.png
+canvas: [96, 96]
+frame_ms: 60
+gif_scale: 4
+palette_max: 8
+frames:
+  - f1
+  - f2
+  - f3
+  - f4
+  - f5
+  - f6
+  - f7
+  - f8
+cells:
+  - {id: f1, x: [45, 82], y: [490, 533]}
+  - {id: f2, x: [127, 252], y: [444, 579]}
+  - {id: f3, x: [259, 380], y: [444, 579]}
+  - {id: f4, x: [387, 508], y: [443, 580]}
+  - {id: f5, x: [516, 636], y: [444, 579]}
+  - {id: f6, x: [645, 762], y: [451, 572]}
+  - {id: f7, x: [778, 885], y: [445, 578]}
+  - {id: f8, x: [906, 1013], y: [445, 572]}

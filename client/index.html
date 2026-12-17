@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stage 9 — Co-op Platformer Client</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0d1117;
+      overflow: hidden;
+      font-family: monospace;
+    }
+    #game-canvas {
+      display: block;
+      image-rendering: pixelated;
+    }
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #c9d1d9;
+      background: #0d1117;
+      gap: 12px;
+      z-index: 10;
+    }
+    #boot-screen input {
+      padding: 8px 12px;
+      font-size: 16px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      color: #c9d1d9;
+      border-radius: 6px;
+      width: 260px;
+    }
+    #boot-screen button {
+      padding: 8px 20px;
+      font-size: 15px;
+      border: 0;
+      border-radius: 6px;
+      background: #238636;
+      color: white;
+      cursor: pointer;
+    }
+    #boot-screen button:hover { background: #2ea043; }
+    #status-line { color: #8b949e; font-size: 13px; min-height: 18px; }
+    .error { color: #f85149; }
+  </style>
+</head>
+<body>
+  <div id="boot-screen">
+    <h2>Co-op Platformer</h2>
+    <input id="name-input" type="text" placeholder="Player name" maxlength="24" value="pilot" />
+    <button id="join-button">Join session</button>
+    <div id="status-line">Enter a name and press Join.</div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

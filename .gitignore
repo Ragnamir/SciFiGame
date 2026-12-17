@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Vision-probe / tool caches
+.cache/
+**/.cache/
+
+# Java / Maven build
+server/target/
+
+# Node dependencies and build output
+node_modules/
+client/node_modules/
+client/dist/
+
+# Generated reports (regenerable by validator / generators)
+build_report.csv

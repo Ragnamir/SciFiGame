@@ -1,0 +1,134 @@
+{
+  "fx": "explosion",
+  "source": "explosion.png",
+  "canvas": [
+    96,
+    96
+  ],
+  "frame_ms": 60,
+  "gif_scale": 4,
+  "palette_max": 8,
+  "scale": 0.666667,
+  "anchor": {
+    "x": 63.42,
+    "y": 511.2
+  },
+  "anchor_mode": "centre",
+  "anchor_floats_check": false,
+  "frame_count": 8,
+  "frames": [
+    {
+      "id": "f1",
+      "file": "parts/frame_f1.png",
+      "w": 96,
+      "h": 96,
+      "offset_x": 36,
+      "offset_y": 34,
+      "source": [
+        45,
+        490,
+        82,
+        532
+      ]
+    },
+    {
+      "id": "f2",
+      "file": "parts/frame_f2.png",
+      "w": 96,
+      "h": 96,
+      "offset_x": 7,
+      "offset_y": 3,
+      "source": [
+        127,
+        444,
+        252,
+        579
+      ]
+    },
+    {
+      "id": "f3",
+      "file": "parts/frame_f3.png",
+      "w": 96,
+      "h": 96,
+      "offset_x": 8,
+      "offset_y": 3,
+      "source": [
+        259,
+        444,
+        380,
+        579
+      ]
+    },
+    {
+      "id": "f4",
+      "file": "parts/frame_f4.png",
+      "w": 96,
+      "h": 96,
+      "offset_x": 9,
+      "offset_y": 2,
+      "source": [
+        387,
+        443,
+        508,
+        580
+      ]
+    },
+    {
+      "id": "f5",
+      "file": "parts/frame_f5.png",
+      "w": 96,
+      "h": 96,
+      "offset_x": 9,
+      "offset_y": 5,
+      "source": [
+        516,
+        444,
+        636,
+        579
+      ]
+    },
+    {
+      "id": "f6",
+      "file": "parts/frame_f6.png",
+      "w": 96,
+      "h": 96,
+      "offset_x": 8,
+      "offset_y": 14,
+      "source": [
+        646,
+        451,
+        762,
+        572
+      ]
+    },
+    {
+      "id": "f7",
+      "file": "parts/frame_f7.png",
+      "w": 96,
+      "h": 96,
+      "offset_x": 10,
+      "offset_y": 3,
+      "source": [
+        778,
+        445,
+        885,
+        578
+      ]
+    },
+    {
+      "id": "f8",
+      "file": "parts/frame_f8.png",
+      "w": 96,
+      "h": 96,
+      "offset_x": 13,
+      "offset_y": 2,
+      "source": [
+        906,
+        445,
+        1013,
+        572
+      ]
+    }
+  ],
+  "palette": "palette.json"
+}

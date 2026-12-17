@@ -1,0 +1,52 @@
+# Player archetype (§13): terminator. Heavy armour, slow, tough.
+id: terminator
+display_name: Terminator (Hvy Armour)
+status: pending
+todo:
+  - "§12.3 player sheets A-D are not generated yet (TBD-10)"
+  - "§12.3 heavy-anatomy sheets for the terminator are part of TBD-10"
+mechanics:
+  heavy: true           # heavier, slower, tougher than the baseline
+  teleport_jump: true   # teleport replaces the jump command
+  big_weapons: true     # may carry the heavy-weapon category
+  power_field: true     # optional loadout: eats fixed damage then drops
+  rocket_pod: true      # optional loadout: rocket pod instead of the field
+size: {tiles_w: 2, tiles_h: 2}
+stats: {hp: 180, speed: 55, jump: 120}
+sprites:
+  sheets_dir: assets/fallback/player/frames
+  sheets: [A_movement, B_grip1, C_attacks, D_dual]
+  fallback_dir: assets/fallback/player
+  fallback_manifest: assets/fallback/player/manifest_fallback.json
+  bodies:
+    - idle
+    - run_1
+    - run_2
+    - jump
+    - fall
+    - land
+    - vault
+    - climb
+    - hurt
+    - shoot_2H
+    - shoot_1H
+    - melee_1H
+    - melee_2H
+    - shoot_dual
+    - melee_dual
+    - bash
+  parts: [pistol, heavy_weapon, rocket_pod, power_field]
+  anchors: assets/fallback/player/manifest_fallback.json
+grips:
+  G_TWO:      [run_1, run_2, jump, fall, land]
+  G_ONE:      [idle, run_1, run_2]
+  G_DUAL_MIX: [idle, run_1, run_2]
+attacks:
+  shoot_2H:  {frame: shoot_2H,  attack_hand: both}
+  shoot_1H:  {frame: shoot_1H,  attack_hand: near, off_hand: hip}
+  melee_1H:  {frame: melee_1H,  attack_hand: near, off_hand: hip}
+  melee_2H:  {frame: melee_2H,  attack_hand: both}
+loadouts:
+  heavy_weapon: {grip: G_TWO, items: [heavy_weapon], atk: shoot_2H}
+  rocket_pod:   {grip: G_TWO, items: [rocket_pod],   atk: shoot_2H}
+  field_pistol: {grip: G_DUAL_MIX, items: [power_field, pistol], atk: shoot_1H}

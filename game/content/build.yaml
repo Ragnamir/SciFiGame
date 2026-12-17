@@ -1,0 +1,24 @@
+# Build configuration (§13). Filled by a human or an agent BEFORE packing and
+# only read at runtime. Every key is optional except `races_enabled` and
+# `archetype`; an empty list is a validator FAIL because empty content is not
+# a build.
+
+enemies:
+  races_enabled: [rebels]
+  per_race:
+    rebels:
+      roles_enabled: [runner, melee, shooter, flyer, shield, heavy]
+      spawn_weight: 10
+      difficulty_tier: 1
+
+player:
+  archetype: desantnik
+  loadouts_enabled:
+    - rifle_2h
+    - sword_shield
+
+rules:
+  max_enemy_types_on_level: 3
+
+fx:
+  enabled: [armor-hit, blood-hit, explosion]

@@ -1,0 +1,62 @@
+{
+  "race": null,
+  "role": null,
+  "source": "explosion.png",
+  "fx": "explosion",
+  "max_colours": 8,
+  "colours": [
+    [
+      44,
+      45,
+      55
+    ],
+    [
+      243,
+      9,
+      2
+    ],
+    [
+      251,
+      128,
+      4
+    ],
+    [
+      47,
+      20,
+      14
+    ],
+    [
+      255,
+      255,
+      253
+    ],
+    [
+      254,
+      236,
+      17
+    ],
+    [
+      13,
+      12,
+      22
+    ],
+    [
+      252,
+      101,
+      9
+    ]
+  ],
+  "hex": [
+    "#2c2d37",
+    "#f30902",
+    "#fb8004",
+    "#2f140e",
+    "#fffffd",
+    "#feec11",
+    "#0d0c16",
+    "#fc6509"
+  ],
+  "metric": "sqrt(2*dR^2 + 4*dG^2 + 3*dB^2)",
+  "outline_required": false,
+  "glow_recolor": false
+}
