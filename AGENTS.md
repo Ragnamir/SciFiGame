@@ -9,6 +9,15 @@ Every response, report, review comment and commit message written by an agent
 working in this repository is in English, regardless of the language of the
 request or of `PLAN.md` (which stays Russian).
 
+## Git workflow
+
+After every completed stage and after every report, commit the current state
+and push it to `origin` (`git add -A && git commit ... && git push`). Do not
+leave finished work only in the working tree.
+
+`provider.toml` has `allow_live = false` by default: live image submissions
+spend credits and require an explicit live-run authorisation.
+
 ## Asset tree
 
 Art lives under `assets/` in two tiers, **never mixed in one directory**:
