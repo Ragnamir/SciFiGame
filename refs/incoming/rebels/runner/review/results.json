@@ -1,0 +1,147 @@
+{
+  "sheet": "runner_sheet.jpg",
+  "verdict": "PASS",
+  "counts": {
+    "PASS": 18,
+    "WARN": 0,
+    "FAIL": 0,
+    "TODO": 0
+  },
+  "style_score": 0.764,
+  "run_source": "run.yaml",
+  "candidate": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mean_lum": 65.43292410373688,
+    "p99_lum": 116.627,
+    "mean_sat": 0.09204449394573411,
+    "dark_share": 0.07148551940917969,
+    "colours_16": 203,
+    "top": [
+      {
+        "rgb": [
+          64,
+          64,
+          64
+        ],
+        "weight": 837546
+      },
+      {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "weight": 36120
+      },
+      {
+        "rgb": [
+          64,
+          64,
+          48
+        ],
+        "weight": 34396
+      },
+      {
+        "rgb": [
+          0,
+          0,
+          16
+        ],
+        "weight": 17351
+      },
+      {
+        "rgb": [
+          112,
+          112,
+          64
+        ],
+        "weight": 16080
+      },
+      {
+        "rgb": [
+          112,
+          112,
+          48
+        ],
+        "weight": 15636
+      }
+    ]
+  },
+  "reference": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mean_lum": 69.88326387023926,
+    "p99_lum": 188.33525,
+    "mean_sat": 0.09935296722318654,
+    "dark_share": 0.07022762298583984,
+    "colours_16": 214,
+    "top": [
+      {
+        "rgb": [
+          64,
+          64,
+          64
+        ],
+        "weight": 869149
+      },
+      {
+        "rgb": [
+          0,
+          0,
+          16
+        ],
+        "weight": 55481
+      },
+      {
+        "rgb": [
+          128,
+          128,
+          64
+        ],
+        "weight": 28471
+      },
+      {
+        "rgb": [
+          64,
+          64,
+          32
+        ],
+        "weight": 16318
+      },
+      {
+        "rgb": [
+          128,
+          112,
+          64
+        ],
+        "weight": 6865
+      },
+      {
+        "rgb": [
+          80,
+          64,
+          32
+        ],
+        "weight": 5987
+      }
+    ]
+  },
+  "vision": {
+    "status": "skipped",
+    "reason": "vision disabled"
+  },
+  "suggestions": [],
+  "timing": {
+    "profile": 0.12,
+    "structural": 0.02,
+    "structural_cached": true,
+    "total": 0.23
+  },
+  "tokens": {},
+  "llm_calls": 0
+}

@@ -1,0 +1,151 @@
+{
+  "sheet": "broken_sheet.png",
+  "verdict": "FAIL",
+  "counts": {
+    "PASS": 34,
+    "WARN": 4,
+    "FAIL": 3,
+    "TODO": 3
+  },
+  "style_score": 0.487,
+  "run_source": "run.yaml",
+  "candidate": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mean_lum": 61.22512915706635,
+    "p99_lum": 101.15299999999999,
+    "mean_sat": 0.08271498893717144,
+    "dark_share": 0.08978271484375,
+    "colours_16": 239,
+    "top": [
+      {
+        "rgb": [
+          48,
+          48,
+          48
+        ],
+        "weight": 691065
+      },
+      {
+        "rgb": [
+          64,
+          64,
+          64
+        ],
+        "weight": 122280
+      },
+      {
+        "rgb": [
+          64,
+          64,
+          48
+        ],
+        "weight": 59414
+      },
+      {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "weight": 36906
+      },
+      {
+        "rgb": [
+          48,
+          64,
+          48
+        ],
+        "weight": 21082
+      },
+      {
+        "rgb": [
+          96,
+          96,
+          48
+        ],
+        "weight": 11309
+      }
+    ]
+  },
+  "reference": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mean_lum": 69.88326387023926,
+    "p99_lum": 188.33525,
+    "mean_sat": 0.09935296722318654,
+    "dark_share": 0.07022762298583984,
+    "colours_16": 214,
+    "top": [
+      {
+        "rgb": [
+          64,
+          64,
+          64
+        ],
+        "weight": 869149
+      },
+      {
+        "rgb": [
+          0,
+          0,
+          16
+        ],
+        "weight": 55481
+      },
+      {
+        "rgb": [
+          128,
+          128,
+          64
+        ],
+        "weight": 28471
+      },
+      {
+        "rgb": [
+          64,
+          64,
+          32
+        ],
+        "weight": 16318
+      },
+      {
+        "rgb": [
+          128,
+          112,
+          64
+        ],
+        "weight": 6865
+      },
+      {
+        "rgb": [
+          80,
+          64,
+          32
+        ],
+        "weight": 5987
+      }
+    ]
+  },
+  "vision": {
+    "status": "skipped",
+    "reason": "vision disabled"
+  },
+  "suggestions": [
+    "scale/body part: missing",
+    "scale/body part: missing",
+    "scale/body part: missing"
+  ],
+  "timing": {
+    "profile": 0.02,
+    "structural": 0.01,
+    "structural_cached": true,
+    "total": 0.07
+  },
+  "tokens": {},
+  "llm_calls": 0
+}

@@ -1,0 +1,144 @@
+{
+  "race": "rebels",
+  "role": "shooter",
+  "style_reference": "/mnt/f/AI-stuff/Sci-Fi_Game/project/refs/style origins/rebel.jpg",
+  "style_name": "rebel",
+  "example_sheet": "/mnt/f/AI-stuff/Sci-Fi_Game/project/refs/rebels/shooter_sheet.jpg",
+  "target_size": [
+    1024,
+    1024
+  ],
+  "layout": {
+    "rows": [
+      {
+        "y": [
+          0.0,
+          0.36
+        ],
+        "slots": [
+          {
+            "id": "run_1",
+            "class": "body"
+          },
+          {
+            "id": "run_2",
+            "class": "body"
+          },
+          {
+            "id": "idle",
+            "class": "body"
+          }
+        ]
+      },
+      {
+        "y": [
+          0.36,
+          0.62
+        ],
+        "slots": [
+          {
+            "id": "crouch",
+            "class": "body"
+          },
+          {
+            "id": "attack",
+            "class": "body"
+          },
+          {
+            "id": "dead",
+            "class": "corpse"
+          }
+        ]
+      },
+      {
+        "y": [
+          0.62,
+          1.01
+        ],
+        "slots": [
+          {
+            "id": "helmet_1",
+            "class": "helmet"
+          },
+          {
+            "id": "helmet_2",
+            "class": "helmet"
+          },
+          {
+            "id": "helmet_3",
+            "class": "helmet"
+          },
+          {
+            "id": "carbine_1",
+            "class": "item"
+          },
+          {
+            "id": "carbine_2",
+            "class": "item"
+          },
+          {
+            "id": "carbine_3",
+            "class": "item"
+          }
+        ],
+        "group_by": "aspect"
+      }
+    ],
+    "canvas": {
+      "body": [
+        48,
+        64
+      ],
+      "dead": [
+        64,
+        48
+      ],
+      "bottom_body": 60,
+      "bottom_dead": 44,
+      "margin": 4
+    },
+    "frames": [
+      "run_1",
+      "run_2",
+      "idle",
+      "attack",
+      "crouch",
+      "dead"
+    ],
+    "equipment": "helmet+item",
+    "combos": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "requirements": [
+    "flat uniform neutral-grey background (#464646, luminance ~70), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow",
+    "one isolated figure per cell, no touching neighbours, no shared outlines",
+    "no cast shadows under the figures; keep the ground clean",
+    "side view, a single pose per cell, figure fully inside its cell",
+    "hard 1px outline, clean posterised flat tones, no anti-aliasing",
+    "limited palette, roughly 5 dominant tones; no photographic detail",
+    "BODY and CORPSE cells show the figure bare-headed with EMPTY hands: draw NO weapon and NO helmet on the body. The weapon is drawn ONLY in its own item cell and the helmet ONLY in its own helmet cell; they are composited onto the body later, so a weapon or helmet baked into a body cell is a defect. Pose the empty hand as if gripping, but leave it empty.",
+    "Arms and empty hands are posed as if holding a carbine: both hands in front of the chest, the rear hand closed at the grip near the chest, the forward hand cupped under the fore-end, elbows bent. The carbine itself is NOT drawn.",
+    "Leg shape is consistent in every standing body frame: the same leg count (two legs for a biped, four for a quadruped), the same joints (hip, knee, ankle, foot) and the same silhouette in every frame; the number of legs and joints must never change between frames; no extra, missing, fused or duplicated limbs."
+  ],
+  "brief": "Rebels shooter sprite sheet, side view.\nStyle: match the rebel style origin — muted palette (mean luminance ~70, saturation ~0.10, ~7% near-black), hard 1px outline, posterised flat tones, about five dominant colours.\nParts:\n- run_1 <body>\n- run_2 <body>\n- idle <body>\n- crouch <body>\n- attack <body>\n- dead <corpse>\n- helmet_1 <helmet>\n- helmet_2 <helmet>\n- helmet_3 <helmet>\n- carbine_1 <item>\n- carbine_2 <item>\n- carbine_3 <item>\nConstraints: flat uniform neutral-grey background (#464646, luminance ~70), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow; one isolated figure per cell; no anti-aliasing; no text.\nBody and corpse parts are bare-headed with empty hands: no weapon and no helmet on the body; weapons and helmets appear only in their own cells."
+}

@@ -4,4 +4,4 @@ base_url = "https://plusvibeapi.ru"
 model = "nano-banana-2.1"
 # Live submissions spend credits. Keep this OFF until the owner supplies the key
 # and explicitly authorises a live run (or set SPRITE_ALLOW_LIVE=1 per run).
-allow_live = true
+allow_live = false

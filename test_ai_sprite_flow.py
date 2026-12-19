@@ -12,6 +12,9 @@ brief or prompt — it would fight the pose contract.  An equipped role such as
 """
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import os
 import unittest
 from pathlib import Path
@@ -83,9 +86,12 @@ class VisionGateCase(unittest.TestCase):
 
     def setUp(self) -> None:
         self._saved_gate = dict(flow._VISION_GATE)
-        self._saved_env = {k: os.environ.get(k)
-                           for k in ("LLM_API_KEY", "VISION_MODEL")}
+        self._saved_env = {k: os.environ.get(k) for k in
+                           ("LLM_API_KEY", "VISION_MODEL", "SPRITE_NO_CACHE")}
         flow._VISION_GATE.clear()
+        # A persisted positive probe would short-circuit the blind-model test,
+        # so the on-disk cache is off for the duration of this case.
+        os.environ["SPRITE_NO_CACHE"] = "1"
 
     def tearDown(self) -> None:
         flow._VISION_GATE.clear()
@@ -260,6 +266,301 @@ class ResponseLookupCase(unittest.TestCase):
             (d / "reference.png").write_bytes(b"x")
             self.assertIsNone(flow._newest_response(root, "rebels",
                                                     "shooter"))
+
+
+class GatewayCapsCase(unittest.TestCase):
+    def _gw(self, calls):
+        from nb_gateway import Gateway
+
+        gw = Gateway(api_key="k", base_url="http://gateway.test", model="m1")
+
+        def fake_caps(model=None):
+            calls.append(model)
+            return {"supported": True, "opts": {"batch": 2}, "raw": {}}
+
+        gw.capabilities = fake_caps
+        return gw
+
+    def test_caps_probed_once_per_model(self) -> None:
+        import tempfile
+
+        cfg = {"base_url": "http://gateway.test", "model": "m1"}
+        calls: list = []
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gw = self._gw(calls)
+            first = flow._gateway_caps(gw, cfg, root)
+            second = flow._gateway_caps(gw, cfg, root)
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(first, second)
+            self.assertEqual(second["opts"], {"batch": 2})
+            self.assertTrue((root / ".cache" / "gateway_caps.json").is_file())
+            flow._gateway_caps(gw, dict(cfg, model="m2"), root)
+            self.assertEqual(len(calls), 2)
+
+    def test_unknown_caps_do_not_raise(self) -> None:
+        import contextlib
+        import io
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            flow._report_caps({"supported": None, "reason": "404"}, {})
+            flow._report_caps({"supported": True, "opts": ["batch"]}, {})
+        self.assertIn("unknown", buf.getvalue())
+
+
+class UploadRetryCase(unittest.TestCase):
+    def test_failed_upload_is_retried_serially_in_order(self) -> None:
+        import tempfile
+
+        from nb_gateway import Gateway, GatewayError
+
+        with tempfile.TemporaryDirectory() as td:
+            names = ("a.png", "b.png", "c.png")
+            paths = []
+            for name in names:
+                p = Path(td) / name
+                p.write_bytes(name.encode())
+                paths.append(p)
+            gw = Gateway(api_key="k", base_url="http://gateway.test",
+                         model="m1", upload_workers=3)
+            tried: list = []
+
+            def flaky(path, purpose="vision"):
+                tried.append(path.name)
+                if path.name == "b.png" and tried.count("b.png") == 1:
+                    raise GatewayError("transient 503")
+                return f"file-{path.stem}"
+
+            gw.upload = flaky
+            ids = gw.upload_many(paths, workers=3, log=lambda *_: None)
+            self.assertEqual(ids, ["file-a", "file-b", "file-c"])
+            self.assertEqual(tried.count("b.png"), 2)
+
+
+class BackoffCase(unittest.TestCase):
+    def test_wait_collects_a_fast_job_before_the_full_interval(self) -> None:
+        import time as _time
+
+        from nb_gateway import Gateway
+
+        gw = Gateway(api_key="k", base_url="http://gateway.test", model="m1",
+                     poll_interval=4.0)
+        polls: list = []
+
+        def fake_json(path, body=None, method="GET"):
+            polls.append(path)
+            return {"status": "queued" if len(polls) < 3 else "success"}, {}
+
+        gw._json = fake_json
+        sleeps: list = []
+        real_sleep = _time.sleep
+        _time.sleep = sleeps.append
+        try:
+            out = gw.wait("job-1")
+        finally:
+            _time.sleep = real_sleep
+        self.assertEqual(out["status"], "success")
+        self.assertEqual(sleeps, [0.5, 1.0])
+
+
+class VisionCacheKeyCase(unittest.TestCase):
+    def test_same_inputs_share_a_key_and_brief_changes_it(self) -> None:
+        import tempfile
+
+        from PIL import Image
+
+        run = sp.load_run(ROOT, "rebels", "shooter")
+        cfg = {"api_key": "k", "model": "vision-a", "max_side": 1024,
+               "image_quality": 0}
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            sheet = tmp / "sheet.png"
+            style = tmp / "style.jpg"
+            layout = tmp / "layout.png"
+            for p, colour in ((sheet, "red"), (style, "blue"),
+                              (layout, "white")):
+                Image.new("RGB", (32, 32), colour).save(p)
+            a = flow._vision_cache_key(run, sheet, style, layout, "brief", cfg)
+            b = flow._vision_cache_key(run, sheet, style, layout, "brief", cfg)
+            c = flow._vision_cache_key(run, sheet, style, layout, "other",
+                                       cfg)
+            d = flow._vision_cache_key(run, sheet, style, layout, "brief",
+                                       dict(cfg, model="vision-b"))
+            self.assertEqual(a, b)
+            self.assertNotEqual(a, c)
+            self.assertNotEqual(a, d)
+
+class VisionLadderCase(unittest.TestCase):
+    """The vision ladder must be bounded and must not pay for the full prompt
+    when a compact answer was merely truncated.
+
+    Measured on one gold sheet with one identical request: 4.4s / 74.8s /
+    206.6s (completion tokens 248 / 1247 / 1959).  That spread is the model's
+    own variance, so the ladder has to (a) retry the cheap compact rung instead
+    of escalating to the long full prompt and (b) stop at a deadline.
+    """
+
+    def setUp(self) -> None:
+        self._saved_env = {k: os.environ.get(k) for k in ("SPRITE_NO_CACHE",)}
+        os.environ["SPRITE_NO_CACHE"] = "1"
+        self.spec = sp.load_run(ROOT, "rebels", "shooter")
+        self.sheet = ROOT / "refs" / "rebels" / "shooter_sheet.jpg"
+        self.style = ROOT / "refs" / "style origins" / "rebel.jpg"
+        self.cfg = dict(flow.VISION_DEFAULTS, api_key="test-key")
+
+    def tearDown(self) -> None:
+        for k, v in self._saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    GOOD = {"choices": [{"finish_reason": "stop", "message": {
+        "content": json.dumps({"verdict": "WARN", "style_match": 0.6,
+                               "is_grid": True, "missing": [],
+                               "problems": ["soft edges"], "fix": []})}}]}
+    TRUNCATED = {"choices": [{"finish_reason": "length", "message": {
+        "content": '{"verdict": "WA'}}]}
+    PROSE = {"choices": [{"finish_reason": "stop", "message": {
+        "content": "It looks broadly fine to me."}}]}
+
+    def _review(self, responder, **over):
+        calls = []
+        orig = flow._post_chat
+
+        def fake(cfg_, payload):
+            calls.append((cfg_, payload))
+            res = responder(len(calls))
+            if isinstance(res, Exception):
+                raise res
+            return res
+
+        flow._post_chat = fake
+        try:
+            out, _ = flow.vision_review(
+                ROOT, self.spec, self.sheet, self.style, None,
+                cfg=dict(self.cfg, **over), use_cache=False)
+        finally:
+            flow._post_chat = orig
+        return out, calls
+
+    def test_truncated_compact_retries_compact(self) -> None:
+        out, calls = self._review(
+            lambda n: self.TRUNCATED if n == 1 else self.GOOD)
+        self.assertEqual(out["status"], "ok")
+        self.assertEqual(out["verdict"], "WARN")
+        self.assertEqual([c[1]["max_tokens"] for c in calls], [2048, 4096],
+                         "a truncated compact reply must be retried compact")
+        self.assertEqual([r["compact"] for r in out["rungs"]], [True, True])
+
+    def test_prose_falls_back_to_the_full_prompt(self) -> None:
+        out, calls = self._review(lambda n: self.PROSE if n < 3 else self.GOOD)
+        self.assertEqual(out["status"], "ok")
+        self.assertEqual([c[1]["max_tokens"] for c in calls],
+                         [2048, 4096, int(self.cfg["max_tokens"])])
+        self.assertFalse(out["rungs"][-1]["compact"])
+
+    def test_deadline_stops_before_a_call(self) -> None:
+        out, calls = self._review(lambda n: self.GOOD, deadline=5)
+        self.assertEqual(out["status"], "timeout")
+        self.assertEqual(calls, [], "no rung may start inside the deadline tail")
+
+    def test_rung_timeout_is_bounded_by_the_deadline(self) -> None:
+        _out, calls = self._review(
+            lambda n: TimeoutError("The read operation timed out"),
+            deadline=40)
+        self.assertLessEqual(calls[0][0]["timeout"], 40)
+
+    def test_read_timeout_is_not_an_error(self) -> None:
+        out, _calls = self._review(
+            lambda n: TimeoutError("The read operation timed out"))
+        self.assertEqual(out["status"], "timeout")
+        self.assertIn("timed out", out["reason"])
+
+    def _inspect_with(self, vis, bound=None):
+        orig_gate = flow._require_vision
+        orig_vis = flow.vision_review
+        orig_bound = flow.structural_bound
+        flow._require_vision = lambda root, cfg=None: self.cfg
+        flow.vision_review = lambda *a, **k: (vis, self.cfg)
+        if bound is not None:
+            flow.structural_bound = lambda *a, **k: ([], set(bound), None, True)
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = flow.cmd_inspect(ROOT, "rebels", "shooter",
+                                      str(self.sheet))
+        finally:
+            flow._require_vision = orig_gate
+            flow.vision_review = orig_vis
+            flow.structural_bound = orig_bound
+        return rc, buf.getvalue()
+
+    def test_inspect_degrades_loudly_on_timeout(self) -> None:
+        rc, text = self._inspect_with(
+            {"status": "timeout", "reason": "deadline", "elapsed_s": 150.0})
+        self.assertEqual(rc, 0, text)
+        self.assertIn("TIMEOUT", text)
+        self.assertIn("degraded", text)
+
+    def test_vision_fail_without_missing_parts_is_a_warn(self) -> None:
+        # The model's verdict alone must not reject a sheet whose every
+        # required part the binder found: 4 of 5 gold sheets drew a vision
+        # FAIL at style_match 0.55, so a hard FAIL on the verdict alone would
+        # block every accepted sheet.
+        rc, text = self._inspect_with(
+            {"status": "ok", "verdict": "FAIL", "style_match": 0.55,
+             "is_grid": True, "slots": {}, "problems": ["style drift"],
+             "fix": []})
+        self.assertEqual(rc, 0, text)
+        self.assertIn("gate        : WARN", text)
+
+    def test_absent_required_part_fails_the_gate(self) -> None:
+        # A slot the model calls missing AND the binder cannot find is a real
+        # absence: the gate must reject the sheet, not WARN it.
+        absent = set(flow._absent_by_design(self.spec))
+        expected = [s for s, _ in flow._slot_descriptions(self.spec)
+                    if s not in absent]
+        slots = {s: True for s in expected}
+        slots[expected[-1]] = False
+        rc, text = self._inspect_with(
+            {"status": "ok", "verdict": "WARN", "style_match": 0.6,
+             "is_grid": True, "slots": slots, "problems": [], "fix": []},
+            bound=expected[:-1])
+        self.assertIn("gate        : FAIL", text)
+        self.assertEqual(rc, 1)
+
+    def test_vision_false_negative_on_a_bound_part_is_a_warn(self) -> None:
+        absent = set(flow._absent_by_design(self.spec))
+        expected = [s for s, _ in flow._slot_descriptions(self.spec)
+                    if s not in absent]
+        slots = {s: True for s in expected}
+        slots[expected[-1]] = False
+        rc, text = self._inspect_with(
+            {"status": "ok", "verdict": "FAIL", "style_match": 0.55,
+             "is_grid": True, "slots": slots, "problems": [], "fix": []},
+            bound=expected)
+        self.assertEqual(rc, 0, text)
+        self.assertIn("pixels present", text)
+
+    def test_inspect_record_carries_tokens(self) -> None:
+        vis = {"status": "ok", "verdict": "FAIL", "style_match": 0.55,
+               "is_grid": True, "slots": {}, "problems": [], "fix": [],
+               "usage": {"prompt_tokens": 10, "completion_tokens": 5,
+                         "total_tokens": 15}}
+        self._inspect_with(vis)
+        rec = json.loads(
+            (ROOT / "refs" / "incoming" / "rebels" / "shooter" / "inspect"
+             / "inspect.json").read_text())
+        self.assertEqual(rec["tokens"]["total_tokens"], 15)
+
+
+
+class BatchCliCase(unittest.TestCase):
+    def test_bad_pair_is_rejected(self) -> None:
+        with self.assertRaises(SystemExit):
+            flow.main(["batch", "shooter", "--dry-run"])
 
 
 if __name__ == "__main__":

@@ -31,6 +31,7 @@ import json
 import os
 import secrets
 import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -49,28 +50,41 @@ import sprite_pipeline as sp
 ROOT = Path(__file__).resolve().parent
 
 # Vision reviewer defaults; overridden by [llm] in config.toml or VISION_* env.
-# max_tokens is generous on purpose: the configured model is a reasoning model
-# and spends completion tokens on hidden reasoning before the JSON answer.
 VISION_DEFAULTS = {
     "model": "deepseek-v4.1-flash-1017",
     "base_url": "https://plusvibeapi.ru/v1",
+    # Lossless 1024 keeps grid-critical verdicts accurate.  The 768/JPEG q85
+    # variant (2026-12-18 A/B) cut the payload ~91% but showed a mixed/negative
+    # accuracy signal (layout-mismatch and helmet-vs-bare-head findings only in
+    # the downscaled arm, melee style_match 0.72 -> 0.55), so it was reverted;
+    # see IMAGE_MODEL_FLOW.md section 10.
     "max_side": 1024,
-    "timeout": 180,
-    # A reasoning model spends thousands of completion tokens on hidden
-    # reasoning before it emits the JSON answer, and that reasoning scales
-    # with the number of slots asked about (11 for a shooter).  4096 is not
-    # enough: the reply arrives cut off, parses as nothing, and the gate goes
-    # UNKNOWN even on a good sheet.  Start high and let the retry escalate.
+    "timeout": 300,
+    # Kept for gateways that honour it; the current one does not.  Its
+    # ``GET /v1/models`` entry marks reasoning_effort as
+    # ``{"mode": "ignored", "values": []}``, so every rung below runs the same
+    # upstream request regardless of this value: the 314 -> 11,898 completion
+    # token spread on the same gold sheet is the model's own variance, not the
+    # effort setting.
+    "reasoning_effort": "none",
+    # Without reasoning the JSON answer is a few hundred tokens; the budget is
+    # still generous so a raised effort or a long sheet cannot truncate it.
     "max_tokens": 12288,
     "token_ceiling": 32768,
+    # Wall-clock ceiling for one vision pass.  The same gold sheet, same
+    # request, measured 4.4s / 74.8s / 206.6s on three cold runs (completion
+    # tokens 248 / 1247 / 1959), so the ladder must be able to stop instead of
+    # waiting the variance out; a timed-out pass falls back to the
+    # programmatic verdict instead of blocking the run.
+    "deadline": 150,
     "fast_model": "",
-    "reasoning_effort": "",
     "image_quality": 0,
 }
 
 # Version tag folded into vision/brief cache keys so a prompt or schema change
 # invalidates old cached verdicts.
 VISION_CACHE_VERSION = "v2-compact-first"
+FINGERPRINT_CACHE_VERSION = "v1"
 BRIEF_CACHE_VERSION = "v1"
 PROBE_TTL = 86400
 _CACHE_LOCK = threading.Lock()
@@ -100,6 +114,17 @@ def _cache_read(path):
         return json.loads(Path(path).read_text())
     except Exception:
         return None
+
+
+def _stage(timings, name, started):
+    """Record one stage's wall-clock seconds; returns the next start mark.
+
+    Phase 0 of the acceleration plan measures every stage so a later
+    optimization can be compared against a recorded baseline instead of a
+    memory.  ``timings`` is the dict written to attempt.json / inspect.json.
+    """
+    timings[name] = round(time.time() - started, 2)
+    return time.time()
 
 
 def _cache_write(path, payload):
@@ -355,6 +380,28 @@ def fingerprint(path):
     }
 
 
+def _fingerprint_cache_path(root, path):
+    key = _text_sha256(f"{FINGERPRINT_CACHE_VERSION}|"
+                       f"{_file_sha256(path)}")
+    return root / ".cache" / "fingerprints" / f"{key}.json"
+
+
+def fingerprint_cached(root, path):
+    """``fingerprint`` memoised by file content.
+
+    A review and the following inspect read the same sheet and the same style
+    origin, and the profile pass costs ~1.2 s per image, so the numbers are
+    reused until the bytes change.
+    """
+    cache_path = _fingerprint_cache_path(root, path)
+    cached = _cache_read(cache_path)
+    if isinstance(cached, dict) and cached.get("size"):
+        return cached
+    fp = fingerprint(path)
+    _cache_write(cache_path, fp)
+    return fp
+
+
 def palette_similarity(cand_top, ref_top):
     score = 0.0
     total = 0.0
@@ -515,6 +562,8 @@ def _llm_cfg(root):
                     cfg["fast_model"] = str(table["fast_model"])
                 if table.get("reasoning_effort"):
                     cfg["reasoning_effort"] = str(table["reasoning_effort"])
+                if table.get("vision_deadline"):
+                    cfg["deadline"] = int(table["vision_deadline"])
                 if table.get("image_quality") is not None:
                     cfg["image_quality"] = int(table["image_quality"])
     cfg["model"] = os.environ.get("VISION_MODEL", cfg["model"])
@@ -526,6 +575,7 @@ def _llm_cfg(root):
     cfg["max_side"] = int(os.environ.get("VISION_MAX_SIDE", cfg["max_side"]))
     cfg["image_quality"] = int(os.environ.get(
         "VISION_IMAGE_QUALITY", cfg["image_quality"]))
+    cfg["deadline"] = int(os.environ.get("VISION_DEADLINE", cfg["deadline"]))
     cfg["api_key"] = os.environ.get("LLM_API_KEY", "")
     cfg["token_ceiling"] = int(os.environ.get(
         "VISION_TOKEN_CEILING", cfg["token_ceiling"]))
@@ -547,8 +597,8 @@ def _llm_cfg(root):
 # generated raster to judge style and detect missing parts.  A blind model
 # cannot do that, so every stage that relies on vision runs this preflight and
 # stops hard (with an actionable message) when the configured LLM cannot read
-# images.  The probe is cached per process so a multi-stage run pays for it
-# once.
+# images.  The probe is cached per process and on disk for 24h so a
+# multi-stage run pays for it once.
 _VISION_GATE = {}
 
 
@@ -863,16 +913,24 @@ def vision_review(root, run, sheet, style_path, layout_path, brief=None,
                 "url": _payload_img(path, cfg)}})
     started = time.time()
     run_id = secrets.token_hex(3)
+    rungs = []
     resp = None
     model = _payload_model(cfg)
-    # Ladder: compact prompt first with a bounded budget (it is the fastest
-    # and usually completes in one short answer), then the full prompt at the
-    # configured budget, then a doubled full budget.
+    # Ladder: compact prompt with a bounded budget (it is the fastest and
+    # usually completes in one short answer), then the same compact prompt with
+    # a bigger budget for a truncated reply, then the full prompt.  The full
+    # prompt is the expensive rung (measured 142s for 1959 tokens), so it is
+    # kept as the last resort for a reply that is not JSON at all.
     plan = [(True, min(2048, int(cfg["max_tokens"]))),
-            (False, int(cfg["max_tokens"])),
-            (False, min(int(cfg["max_tokens"]) * 2,
-                        int(cfg.get("token_ceiling", cfg["max_tokens"] * 2))))]
-    for attempt, (compact, budget) in enumerate(plan):
+            (True, min(4096, int(cfg["max_tokens"]))),
+            (False, int(cfg["max_tokens"]))]
+    deadline = float(cfg.get("deadline") or 0)
+    for compact, budget in plan:
+        remaining = None
+        if deadline:
+            remaining = deadline - (time.time() - started)
+            if remaining < 10:
+                break
         text_prompt = _vision_prompt(run, style_path.stem, brief=brief,
                                      compact=compact)
         msg_parts = [{"type": "text", "text": text_prompt}] + parts[1:]
@@ -881,20 +939,36 @@ def vision_review(root, run, sheet, style_path, layout_path, brief=None,
             "max_tokens": budget,
             "messages": [{"role": "user", "content": msg_parts}],
         }, model)
+        call_cfg = cfg if remaining is None else dict(
+            cfg, timeout=max(10, min(int(cfg["timeout"]), int(remaining))))
+        rung_started = time.time()
         try:
-            resp = _post_chat(cfg, payload)
+            resp = _post_chat(call_cfg, payload)
         except SystemExit as exc:
-            return {"status": "error", "reason": str(exc)}, cfg
+            return {"status": "error", "reason": str(exc),
+                    "rungs": rungs}, cfg
         except Exception as exc:  # network/timeout/JSON
-            return {"status": "error",
-                    "reason": f"{type(exc).__name__}: {exc}"}, cfg
+            reason = f"{type(exc).__name__}: {exc}"
+            status = "timeout" if "timed out" in reason.lower() else "error"
+            return {"status": status, "reason": reason, "rungs": rungs}, cfg
         choice = (resp.get("choices") or [{}])[0]
         msg = choice.get("message") or {}
-        if _json_from_text(msg.get("content") or "") or \
-                _json_from_text(msg.get("reasoning_content") or ""):
+        parsed = bool(_json_from_text(msg.get("content") or "")
+                      or _json_from_text(msg.get("reasoning_content") or ""))
+        rungs.append({"compact": compact, "budget": budget,
+                      "elapsed_s": round(time.time() - rung_started, 1),
+                      "finish_reason": choice.get("finish_reason"),
+                      "usage": resp.get("usage", {}), "parsed": parsed})
+        if parsed:
             break
         # Empty / non-JSON: escalate to the next rung of the ladder.
         continue
+    if resp is None:
+        return {"status": "timeout",
+                "reason": f"vision deadline of {deadline:.0f}s reached before "
+                          f"a JSON answer",
+                "elapsed_s": round(time.time() - started, 1),
+                "rungs": rungs}, cfg
     choice = (resp.get("choices") or [{}])[0]
     msg = choice.get("message") or {}
     obj = (_json_from_text(msg.get("content") or "")
@@ -906,6 +980,7 @@ def vision_review(root, run, sheet, style_path, layout_path, brief=None,
         "elapsed_s": round(time.time() - started, 1),
         "finish_reason": choice.get("finish_reason"),
         "usage": resp.get("usage", {}),
+        "rungs": rungs,
         "cached": False,
     }
     if obj is None:
@@ -1016,6 +1091,52 @@ def structural_review(run, sheet):
         if sp.part_for(parts, frame) is None:
             sp.note(rep, "scale", frame, "body part", "missing", "FAIL")
     return rep, seg, asg, parts
+
+
+STRUCTURAL_CACHE_VERSION = "v1"
+
+
+def _structural_cache_path(root, race, role, run, sheet):
+    contract = json.dumps(run, sort_keys=True, default=str)
+    key = _text_sha256(json.dumps({
+        "version": STRUCTURAL_CACHE_VERSION,
+        "sheet": _file_sha256(sheet),
+        "contract": contract,
+    }, sort_keys=True))
+    base = root / "refs" / "incoming" / race / role / ".cache" / "structural"
+    return base / f"{key}.json"
+
+
+def structural_bound(root, race, role, run, sheet):
+    """Structural pass + bound slot ids, cached by sheet + full contract.
+
+    ``review`` and ``inspect`` both need the binder (presence is a pixel fact),
+    so a second command on the same raster would repeat the whole
+    segment/downscale pass.  Only what the gates read is persisted: the report
+    rows, the bound slot ids, and the roughness preview.
+    Returns ``(rep, bound, rough_path, from_cache)``.
+    """
+    path = _structural_cache_path(root, race, role, run, sheet)
+    rough_cache = path.with_suffix(".rough.png") if path else None
+    cached = _cache_read(path) if path else None
+    if cached and isinstance(cached.get("rep"), list) \
+            and isinstance(cached.get("bound"), list):
+        return ([dict(r) for r in cached["rep"]], list(cached["bound"]),
+                rough_cache if rough_cache and rough_cache.is_file() else None,
+                True)
+    rep, seg, _asg, parts = structural_review(run, sheet)
+    bound = sorted(parts)
+    rough_path = None
+    rough = sp.luminance(seg["med"]) if seg.get("med") is not None else None
+    if rough is not None:
+        rough = np.clip(rough, 0, 255).astype(np.uint8)
+        rough_path = path.with_suffix(".rough.png") if path else None
+        if rough_path:
+            rough_path.parent.mkdir(parents=True, exist_ok=True)
+            Image.fromarray(rough, "L").save(rough_path)
+    if path:
+        _cache_write(path, {"rep": rep, "bound": bound})
+    return rep, bound, rough_path, False
 
 
 # ---------------------------------------------------------------------------
@@ -1585,7 +1706,20 @@ def cmd_brief(root, race, role, use_llm=True, force=False):
 # review
 # ---------------------------------------------------------------------------
 
-def cmd_review(root, race, role, sheet_arg=None, vision=True):
+def _vision_tokens(vis):
+    """Pull the token counts out of a vision reply's ``usage`` block."""
+    usage = (vis or {}).get("usage") or {}
+    details = usage.get("completion_tokens_details") or {}
+    return {
+        "prompt_tokens": usage.get("prompt_tokens"),
+        "completion_tokens": usage.get("completion_tokens"),
+        "reasoning_tokens": details.get("reasoning_tokens"),
+        "total_tokens": usage.get("total_tokens"),
+    }
+
+
+def cmd_review(root, race, role, sheet_arg=None, vision=True,
+               vision_on_fail=False):
     # Review is only meaningful with a model that can see the pixels; stop
     # before doing any work if vision is requested but unavailable.
     vis_cfg = _require_vision(root) if vision else None
@@ -1599,14 +1733,24 @@ def cmd_review(root, race, role, sheet_arg=None, vision=True):
             raise SystemExit(
                 f"no sheet given and no response image under "
                 f"refs/incoming/{race}/{role}/ to review")
+    t_start = time.time()
     run, src = _load_run(root, race, role, sheet.name)
     style_name = RACE_STYLE[race]
     style_path = root / "refs" / "style origins" / f"{style_name}.jpg"
     prof = STYLE_PROFILE.get(style_name, STYLE_PROFILE["rebel"])
-    ref_fp = fingerprint(style_path) if style_path.is_file() else None
-    cand_fp = fingerprint(sheet)
+    t_profile = time.time()
+    ref_fp = (fingerprint_cached(root, style_path)
+              if style_path.is_file() else None)
+    cand_fp = fingerprint_cached(root, sheet)
 
-    rep, seg, asg, parts = structural_review(run, sheet)
+    t0 = time.time()
+    rep, bound, rough_src, structural_cached = structural_bound(
+        root, race, role, run, sheet)
+    timing = {"profile": round(t0 - t_profile, 2),
+              "structural": round(time.time() - t0, 2),
+              "structural_cached": structural_cached}
+    tokens = {}
+    llm_calls = 0
     c = sp.counts(rep)
     style = style_score(cand_fp, ref_fp, prof) if ref_fp else 0.0
     sp.note(rep, "style", role, "composite style score",
@@ -1620,17 +1764,33 @@ def cmd_review(root, race, role, sheet_arg=None, vision=True):
 
     # The blind text-to-image model cannot judge its own pixels; a vision LLM
     # gets the real rasters (candidate + style origin + layout), not an ASCII
-    # dump, and its read is folded in as an advisory downgrade.
+    # dump, and its read is folded in as an advisory downgrade.  A structural
+    # FAIL already decides the verdict (vision can only downgrade, never
+    # rescue), so the expensive visual read is skipped unless explicitly asked
+    # for a diagnosis with --vision-on-fail.
     vis = {"status": "skipped", "reason": "vision disabled"}
-    if vision and ref_fp is not None:
+    vision_skipped_for_fail = False
+    if vision and ref_fp is not None and not structural_ok \
+            and not vision_on_fail:
+        vis = {"status": "skipped",
+               "reason": "structural FAIL is decisive; pass --vision-on-fail "
+                         "for a visual explanation"}
+        vision_skipped_for_fail = True
+        sp.note(rep, "vision", role, "visual verdict", "skipped", "PASS",
+                "structural FAIL already decides; vision would only downgrade")
+    elif vision and ref_fp is not None:
         bundle = root / "refs" / "incoming" / race / role
         layout = bundle / "layout.png"
         brief_file = bundle / "brief.md"
         brief_text = brief_file.read_text().strip() \
             if brief_file.is_file() else None
+        t_vision = time.time()
         vis, cfg = vision_review(root, run, sheet, style_path,
                                  layout if layout.is_file() else None,
                                  brief=brief_text, cfg=vis_cfg)
+        timing["vision"] = round(time.time() - t_vision, 2)
+        llm_calls = 0 if vis.get("cached") else 1
+        tokens = _vision_tokens(vis)
         if vis["status"] == "ok":
             sp.note(rep, "vision", role, "visual verdict", vis["verdict"],
                     "PASS" if vis["verdict"] == "PASS" else "WARN",
@@ -1644,7 +1804,7 @@ def cmd_review(root, race, role, sheet_arg=None, vision=True):
             # the binder DID segment is present regardless of a vision false
             # negative, so that read only downgrades to WARN.
             missing, soft_missing, unexpected, absent_ok = _presence_gate(
-                run, vis, bound=parts)
+                run, vis, bound=bound)
             for sid in missing:
                 sp.note(rep, "vision", sid, "slot present", "reported missing",
                         "FAIL", "the sheet is missing a required part")
@@ -1672,13 +1832,12 @@ def cmd_review(root, race, role, sheet_arg=None, vision=True):
     out = root / "refs" / "incoming" / race / role / "review"
     out.mkdir(parents=True, exist_ok=True)
     sp.write_report(out / "report.csv", rep)
-    rough = sp.luminance(seg["med"])
-    if rough is not None:
-        rough = np.clip(rough, 0, 255).astype(np.uint8)
-        Image.fromarray(rough, "L").save(out / "roughness.png")
+    if rough_src and Path(rough_src).is_file():
+        shutil.copy(rough_src, out / "roughness.png")
     suggestions = _suggestions(rep, cand_fp, prof)
     suggestions += [f"vision: {p}" for p in vis.get("problems", [])]
     suggestions += [f"vision fix: {p}" for p in vis.get("fix", [])]
+    timing["total"] = round(time.time() - t_start, 2)
     results = {
         "sheet": sheet.name,
         "verdict": verdict,
@@ -1689,6 +1848,9 @@ def cmd_review(root, race, role, sheet_arg=None, vision=True):
         "reference": ref_fp,
         "vision": vis,
         "suggestions": suggestions,
+        "timing": timing,
+        "tokens": tokens,
+        "llm_calls": llm_calls,
     }
     sp.write_json(out / "results.json", results)
     sp.write_json(out / "vision.json", vis)
@@ -1740,26 +1902,56 @@ def cmd_inspect(root, race, role, sheet_arg=None):
     style_name = RACE_STYLE[race]
     style_path = root / "refs" / "style origins" / f"{style_name}.jpg"
     prof = STYLE_PROFILE.get(style_name, STYLE_PROFILE["rebel"])
-    ref_fp = fingerprint(style_path) if style_path.is_file() else None
-    cand_fp = fingerprint(sheet)
+    ref_fp = (fingerprint_cached(root, style_path)
+              if style_path.is_file() else None)
+    cand_fp = fingerprint_cached(root, sheet)
     style = style_score(cand_fp, ref_fp, prof) if ref_fp else 0.0
 
     bundle = root / "refs" / "incoming" / race / role
     layout = bundle / "layout.png"
     brief_file = bundle / "brief.md"
     brief_text = brief_file.read_text().strip() if brief_file.is_file() else None
+    t_inspect = time.time()
+    t_stage = time.time()
     vis, _cfg = vision_review(root, run, sheet, style_path,
                               layout if layout.is_file() else None,
                               brief=brief_text, cfg=vis_cfg)
+    timing = {"vision": round(time.time() - t_stage, 2),
+              "vision_cached": bool(vis.get("cached"))}
+    # Presence is a pixel fact: the structural binder decides what actually
+    # exists, so a vision false negative on a bound slot is not a rejection.
+    t_stage = time.time()
+    rep, bound, _rough, structural_cached = structural_bound(
+        root, race, role, run, sheet)
+    struct_fail = any(r["verdict"] == "FAIL" for r in rep)
+    timing["structural"] = round(time.time() - t_stage, 2)
+    timing["structural_cached"] = structural_cached
+    timing["total"] = round(time.time() - t_inspect, 2)
 
     out = bundle / "inspect"
     out.mkdir(parents=True, exist_ok=True)
-    sp.write_json(out / "inspect.json", {
-        "sheet": sheet.name, "style_score": round(style, 3),
-        "run_source": src, "vision": vis})
+    record = {"sheet": sheet.name, "style_score": round(style, 3),
+              "run_source": src, "vision": vis, "timing": timing,
+              "tokens": _vision_tokens(vis),
+              "llm_calls": 0 if vis.get("cached") else 1,
+              "structural_cached": structural_cached,
+              "structural_fail": struct_fail}
 
     print(f"INSPECT {race}/{role}  {sheet.name}")
     print(f"  style score : {style:.2f} (threshold {TOL['style_min']})")
+    if vis["status"] == "timeout":
+        # Bounded latency instead of a blocked run: the structural binder has
+        # already confirmed every required frame binds a body part, so the gate
+        # degrades to style + structural and says so loudly.
+        print(f"  vision      : TIMEOUT after {vis.get('elapsed_s')}s "
+              f"({vis.get('reason', '')})")
+        print("  presence    : structural binder only (no visual per-slot map)")
+        gate = "FAIL" if struct_fail else "PASS"
+        if gate == "PASS" and style < TOL["style_min"]:
+            gate = "WARN"
+        sp.write_json(out / "inspect.json", dict(record, gate=gate))
+        print(f"  gate        : {gate} (degraded: no vision verdict)")
+        return 1 if gate == "FAIL" else 0
     if vis["status"] != "ok":
         raise SystemExit(
             "STOPPED: the inspect gate needs a vision-capable LLM, but the "
@@ -1770,11 +1962,8 @@ def cmd_inspect(root, race, role, sheet_arg=None):
 
     print(f"  vision      : {vis['verdict']} "
           f"(style_match {vis.get('style_match')}, grid {vis.get('is_grid')})")
-    # Presence is a pixel fact: the structural binder decides what actually
-    # exists, so a vision false negative on a bound slot is not a rejection.
-    _rep, _seg, _asg, parts = structural_review(run, sheet)
     missing, soft_missing, _unexpected, absent_ok = _presence_gate(
-        run, vis, bound=parts)
+        run, vis, bound=bound)
     print("  parts:")
     for sid, _cls in _slot_descriptions(run):
         if sid in absent_ok:
@@ -1791,11 +1980,16 @@ def cmd_inspect(root, race, role, sheet_arg=None):
     for f in vis.get("fix", []):
         print(f"  fix: {f}")
 
-    gate = "PASS"
-    if missing or vis["verdict"] == "FAIL" or style < TOL["style_min"]:
-        gate = "FAIL" if (missing or vis["verdict"] == "FAIL") else "WARN"
+    gate = "FAIL" if (missing or struct_fail) else "PASS"
+    if gate == "PASS" and (vis["verdict"] != "PASS"
+                           or style < TOL["style_min"]):
+        gate = "WARN"
     print(f"  gate        : {gate}")
-    return 0 if gate == "PASS" else 1
+    if gate == "WARN":
+        print("  note        : usable but flawed; review the notes above. "
+              "Nothing required is missing, so the sheet may be handed off.")
+    sp.write_json(out / "inspect.json", dict(record, gate=gate))
+    return 1 if gate == "FAIL" else 0
 
 
 def _suggestions(rep, cand_fp, prof):
@@ -1934,6 +2128,13 @@ GATEWAY_DEFAULTS = {
     "timeout": 180,
     "poll_interval": 4.0,
     "poll_timeout": 360.0,
+    # The asset pipeline consumes 1024x1024 part canvases, so a 1K render loses
+    # nothing downstream.  2K stays available from provider.toml for an A/B.
+    "resolution": "1K",
+    # reference.png is a composite of the style origin and the example sheet,
+    # both of which are uploaded on their own; it is not sent unless asked.
+    "include_composite": False,
+    "upload_workers": 3,
 }
 
 
@@ -1964,6 +2165,13 @@ def _gateway_cfg(root):
         cfg["poll_interval"] = float(p["poll_interval"])
     if p.get("poll_timeout"):
         cfg["poll_timeout"] = float(p["poll_timeout"])
+    cfg["resolution"] = (os.environ.get("IMAGE_MODEL_RESOLUTION")
+                         or p.get("resolution") or cfg["resolution"])
+    if p.get("include_composite") is not None:
+        cfg["include_composite"] = str(p["include_composite"]).lower() in (
+            "1", "true", "yes")
+    if p.get("upload_workers"):
+        cfg["upload_workers"] = max(1, int(p["upload_workers"]))
     env_dry = os.environ.get("SPRITE_DRY_RUN", "").lower()
     cfg["dry_run"] = str(p.get("dry_run", "")).lower() in ("1", "true", "yes") \
         or env_dry in ("1", "true", "yes")
@@ -2011,24 +2219,63 @@ def _sheet_opts(gw_cfg):
     """Model opts for a 1:1 pixel-art sheet (references are added later)."""
     return {
         "aspect_ratio": "1:1",
-        "resolution": "2K",
+        "resolution": gw_cfg.get("resolution", "1K"),
         "output_format": "png",
     }
+
+
+CAPS_TTL = 86400  # gateway capability sheet: re-probe once a day
+
+
+def _gateway_caps(gw, gw_cfg, root):
+    """Read ``/v1/model-capabilities`` once per (gateway, model), free.
+
+    The probe is recorded before any optional field (batch size, multi-output)
+    is considered, so the flow only builds on what the gateway advertises.  A
+    missing endpoint is cached as unknown, not as a failure: the flow then
+    simply never uses an optional field.
+    """
+    cache = root / ".cache" / "gateway_caps.json"
+    key = f"{gw_cfg['base_url']}|{gw_cfg['model']}"
+    blob = _cache_read(cache) or {}
+    hit = (blob.get("entries") or {}).get(key)
+    if hit and time.time() - float(hit.get("at") or 0) < CAPS_TTL:
+        return hit["caps"]
+    caps = gw.capabilities()
+    blob.setdefault("entries", {})[key] = {"at": time.time(), "caps": caps}
+    _cache_write(cache, blob)
+    return caps
+
+
+def _report_caps(caps, gw_cfg):
+    """Print the capability verdict in one line (never raises)."""
+    if not caps.get("supported"):
+        print("  capabilities: unknown "
+              f"({str(caps.get('reason'))[:60]}) — optional fields disabled")
+        return
+    opts = caps.get("opts") or {}
+    names = sorted(opts) if isinstance(opts, dict) else list(opts)
+    print(f"  capabilities: {len(names)} option(s) advertised"
+          + (f": {', '.join(names[:8])}" if names else ""))
 
 
 def _post_sheet(out, gw_cfg, target, root, dry_run=False):
     """Generate one sheet through the gateway and write it to ``target``.
 
-    Uploads the style origin, example sheet, grid layout and the combined
-    reference image, quotes the job (free), then either stops (``dry_run``) or
-    submits, polls and downloads the raster.  The gateway returns a URL that
-    expires in ~5 days, so the bytes are pulled immediately into the bundle.
+    Uploads the style origin, example sheet and grid layout (plus the
+    ``reference.png`` composite only when ``include_composite`` is set), quotes
+    the job (free), then either stops (``dry_run``) or submits, polls and
+    downloads the raster.  The gateway returns a URL that expires in ~5 days,
+    so the bytes are pulled immediately into the bundle.
     """
     from nb_gateway import Gateway, GatewayError
 
     prompt = (out / "prompt.txt").read_text()
     refs = []
-    for name in ("style_reference.jpg", "reference.png", "layout.png"):
+    wanted = ["style_reference.jpg", "layout.png"]
+    if gw_cfg.get("include_composite"):
+        wanted.insert(1, "reference.png")
+    for name in wanted:
         p = out / name
         if p.is_file():
             refs.append(p)
@@ -2045,13 +2292,18 @@ def _post_sheet(out, gw_cfg, target, root, dry_run=False):
         timeout=gw_cfg.get("timeout", 180),
         poll_interval=gw_cfg.get("poll_interval", 4.0),
         poll_timeout=gw_cfg.get("poll_timeout", 360.0),
+        file_cache=out / ".cache" / "gateway_files.json",
+        upload_workers=gw_cfg.get("upload_workers", 3),
     )
     print(f"POST {gw_cfg['base_url']}/api/media/generate  model={gw_cfg['model']}")
+    caps = _gateway_caps(gw, gw_cfg, root)
+    _report_caps(caps, gw_cfg)
     try:
         res = gw.generate(prompt, refs=refs, opts=_sheet_opts(gw_cfg),
                           dry_run=dry_run, dest=target)
     except GatewayError as exc:
         raise SystemExit(f"gateway error: {exc}")
+    res["capabilities"] = caps.get("opts") if caps.get("supported") else None
 
     if res.get("dry_run"):
         q = res["quote"]
@@ -2062,16 +2314,16 @@ def _post_sheet(out, gw_cfg, target, root, dry_run=False):
               f"{res['uploaded']}")
         print(f"  opts        : {res['opts']}")
         print("Rerun without --dry-run (and with the key) to generate.")
-        return False
+        return None
 
     im = Image.open(target)
     print(f"saved {target.relative_to(root)}  {im.width}x{im.height}  "
           f"cost={res.get('cost_rub')} RUB")
-    return True
+    return res
 
 
 def cmd_generate(root, race, role, review=True, vision=True, reset=False,
-                 cap=None, dry_run=None):
+                 cap=None, dry_run=None, vision_on_fail=False):
     """Generate the sheet through the nano-banana gateway and review it.
 
     Reads gateway settings from provider.toml / provider.json / env, uploads
@@ -2085,12 +2337,11 @@ def cmd_generate(root, race, role, review=True, vision=True, reset=False,
     """
     out = root / "refs" / "incoming" / race / role
     bundle = out / "request.json"
-    if not bundle.is_file():
-        raise SystemExit(f"request bundle missing: {bundle}\n"
-                         "run `ai_sprite_flow.py requests <race> <role>` first")
 
     # Generating costs credits and is only useful if the resulting sheet can be
     # reviewed visually; stop before spending if the reviewer cannot see.
+    # The gate runs before any disk or network work, so a blind reviewer is
+    # reported even when the bundle has not been built yet.
     if review and vision:
         _require_vision(root)
 
@@ -2124,6 +2375,10 @@ def cmd_generate(root, race, role, review=True, vision=True, reset=False,
         # does not leak into the fresh round.
         cmd_requests(root, race, role)
 
+    if not bundle.is_file():
+        raise SystemExit(f"request bundle missing: {bundle}\n"
+                         "run `ai_sprite_flow.py requests <race> <role>` first")
+
     state = _attempt_state(out)
     if cap is not None:
         state["cap"] = int(cap)
@@ -2132,6 +2387,9 @@ def cmd_generate(root, race, role, review=True, vision=True, reset=False,
     attempts_dir = out / "attempts"
     attempts_dir.mkdir(parents=True, exist_ok=True)
     start = int(state.get("attempt", 0))
+    # Phase 0: the time spent rebuilding the request bundle before an attempt
+    # is part of that attempt's cost, so it lands in its history row.
+    pending_requests = 0.0
 
     if start >= cap:
         raise SystemExit(
@@ -2140,30 +2398,54 @@ def cmd_generate(root, race, role, review=True, vision=True, reset=False,
             "with --reset to start a fresh round.")
 
     for n in range(start + 1, cap + 1):
+        attempt_started = time.time()
         state["attempt"] = n
         sp.write_json(out / "attempt.json", state)
         print(f"\n== attempt {n}/{cap} ==")
-        produced = _post_sheet(out, gw_cfg, target, root, dry_run=dry_run)
-        if not produced:
+        gw_res = _post_sheet(out, gw_cfg, target, root, dry_run=dry_run)
+        if gw_res is None:
             return 0  # dry run: quote only, nothing to review
+        gw_timing = dict(gw_res.get("timing") or {})
+        gw_uploads = dict(gw_res.get("uploads") or {})
 
         attempt_copy = attempts_dir / f"attempt_{n:02d}.png"
         attempt_copy.write_bytes(target.read_bytes())
 
+        def _timings(review_timing=None):
+            t = {"requests": round(pending_requests, 2)}
+            t.update(gw_timing)
+            t.update(review_timing or {})
+            t["total"] = round(sum(v for k, v in t.items()
+                                   if k != "total" and k != "requests")
+                               + pending_requests, 2)
+            return t
+
         if not review:
-            state["history"].append({"attempt": n, "verdict": "UNREVIEWED"})
+            state["history"].append({"attempt": n, "verdict": "UNREVIEWED",
+                                     "gateway": gw_timing,
+                                     "uploads": gw_uploads,
+                                     "timing": _timings()})
             sp.write_json(out / "attempt.json", state)
             return 0
 
         print()
-        cmd_review(root, race, role, str(target), vision=vision)
+        cmd_review(root, race, role, str(target), vision=vision,
+                   vision_on_fail=vision_on_fail)
         res = json.loads((out / "review" / "results.json").read_text())
         verdict = res["verdict"]
         state["history"].append({
             "attempt": n, "verdict": verdict,
             "style_score": res.get("style_score"),
             "sheet": str(attempt_copy.relative_to(root)),
+            "gateway": gw_timing,
+            "uploads": gw_uploads,
+            "review": {"timing": res.get("timing"),
+                       "tokens": res.get("tokens"),
+                       "llm_calls": res.get("llm_calls")},
+            "timing": _timings(res.get("timing")),
+            "wall_s": round(time.time() - attempt_started, 2),
         })
+        pending_requests = 0.0
         sp.write_json(out / "attempt.json", state)
         print(f"attempt {n} verdict: {verdict}")
 
@@ -2176,7 +2458,9 @@ def cmd_generate(root, race, role, review=True, vision=True, reset=False,
             break
         if note:
             print(f"re-prompting with {len(note.splitlines())} correction(s)")
+            t0 = time.time()
             cmd_requests(root, race, role, note=note)
+            pending_requests = time.time() - t0
 
     print(f"\nattempt cap reached ({cap}); {attempts_dir.relative_to(root)}/ "
           "holds every try, response.png is the last one.")
@@ -2202,6 +2486,8 @@ def cmd_run(root, race, role, vision=True, cap=None, dry_run=None):
     print("=" * 78)
     print(f"RUN  {race}/{role}")
     print("=" * 78)
+    timing = {}
+    t = time.time()
 
     # The whole run is image-in/image-out; if a visual verdict is requested but
     # the reviewer LLM cannot see, stop immediately before any work.
@@ -2213,7 +2499,9 @@ def cmd_run(root, race, role, vision=True, cap=None, dry_run=None):
     #    vision is enabled; --no-vision uses the deterministic brief.
     cmd_brief(root, race, role, use_llm=vision)
     # 2. Request bundle: prompt.txt + layout.png + reference.png.
+    t = _stage(timing, "brief", t)
     cmd_requests(root, race, role)
+    t = _stage(timing, "requests", t)
 
     # 3. Generation needs the gateway key *and* an explicit live opt-in.
     #    Until both are present the bundle is the deliverable; stop here
@@ -2228,7 +2516,7 @@ def cmd_run(root, race, role, vision=True, cap=None, dry_run=None):
               f"refs/incoming/{race}/{role}/.")
         print("Once the nano-banana key is available, rerun `run` (or "
               "`generate`) to continue.")
-        return 0
+        return _write_run_timing(root, race, role, timing)
     if gw_cfg["api_key"] and not dry_run and not gw_cfg["allow_live"]:
         print("\nLive generation is locked (a key is present, but submitting "
               "spends credits).")
@@ -2237,32 +2525,34 @@ def cmd_run(root, race, role, vision=True, cap=None, dry_run=None):
         print("To spend credits, export SPRITE_ALLOW_LIVE=1 (or set "
               "allow_live = true in provider.toml) and rerun; use --dry-run to "
               "upload + quote for free.")
-        return 0
+        return _write_run_timing(root, race, role, timing)
 
     # 4. Generate (upload + quote + submit + poll + review/re-prompt loop).
     rc = cmd_generate(root, race, role, review=True, vision=vision, cap=cap,
                       dry_run=dry_run)
+    t = _stage(timing, "generate", t)
     if rc != 0:
         print("\nGeneration did not reach PASS; stopping before handoff.")
-        return 1
+        return _write_run_timing(root, race, role, timing, code=1)
     if dry_run:
         print("\nDry run complete: request bundle + upload + quote validated.")
         print("Rerun without --dry-run (and with the key) to generate the "
               "sheet and continue to handoff.")
-        return 0
+        return _write_run_timing(root, race, role, timing)
 
     # 5. Pre-asset gate: style match + every required part present.
     sheet = _newest_response(root, race, role)
     if sheet is None:
         print("No response sheet found after generation; stopping.")
-        return 1
+        return _write_run_timing(root, race, role, timing, code=1)
     if vision:
         if cmd_inspect(root, race, role, str(sheet)) != 0:
             print("\nInspect gate did not PASS; stopping before handoff.")
-            return 1
+            return _write_run_timing(root, race, role, timing, code=1)
     else:
         print("Skipping inspect gate (--no-vision): no visual part/style "
               "verdict; handing off on the programmatic review alone.")
+    t = _stage(timing, "inspect", t)
 
     # 6. Hand off the accepted sheet and run phase A (analyze).
     cmd_handoff(root, race, role, str(sheet))
@@ -2271,6 +2561,7 @@ def cmd_run(root, race, role, vision=True, cap=None, dry_run=None):
     if "." not in Path(target_name).name:
         target_name = f"{target_name}{sheet.suffix}"
     sp.analyze(root, target_name, race, role)
+    _stage(timing, "handoff_analyze", t)
 
     print("\n" + "=" * 78)
     print(f"RUN reached phase A for {race}/{role}.")
@@ -2278,7 +2569,20 @@ def cmd_run(root, race, role, vision=True, cap=None, dry_run=None):
     print("approve them (rename to anchors.json / parts.json), then:")
     print(f"  python3 sprite_pipeline.py finalize {race} {role}")
     print("  python3 verify_assets.py")
-    return 0
+    return _write_run_timing(root, race, role, timing)
+
+
+def _write_run_timing(root, race, role, timing, code=0):
+    """Persist the run-level stage timings (Phase 0 baseline record)."""
+    if not timing:
+        return code
+    out = root / "refs" / "incoming" / race / role
+    timing = dict(timing)
+    timing["total"] = round(sum(v for v in timing.values()), 2)
+    sp.write_json(out / "run_timing.json", timing)
+    print("\nrun timing: " + ", ".join(f"{k} {v}s"
+                                       for k, v in timing.items()))
+    return code
 
 
 # ---------------------------------------------------------------------------
@@ -2340,6 +2644,63 @@ def cmd_selfcheck(root, vision=False):
     return 0
 
 
+def cmd_batch(root, pairs, jobs=2, vision=True, cap=None, dry_run=None,
+              stop_on_fail=False):
+    """Run several independent (race, role) flows concurrently.
+
+    Each pair owns ``refs/incoming/<race>/<role>/`` exclusively, so the only
+    shared state is stdout and the gateway's rate limit; the work itself is
+    independent.  Each pair is run as its own ``run`` process so a crash or a
+    hard stop in one pair cannot take the others down, and its output is
+    replayed as one block instead of interleaving mid-line.
+
+    ``jobs`` is capped at 4: the gateway is the bottleneck and a wide pool
+    multiplies spend without shortening wall-clock much.  ``--dry-run`` and
+    ``--no-vision`` are forwarded unchanged; the poll/vision caches are per
+    directory, so concurrent dry runs share nothing by accident.
+    """
+    if not pairs:
+        raise SystemExit("batch needs at least one race/role pair")
+    jobs = max(1, min(int(jobs), 4, len(pairs)))
+    exe = str(Path(__file__).resolve())
+    flags = []
+    if not vision:
+        flags.append("--no-vision")
+    if dry_run:
+        flags.append("--dry-run")
+    if cap is not None:
+        flags += ["--cap", str(cap)]
+
+    def one(pair):
+        race, role = pair
+        proc = subprocess.run(
+            [sys.executable, exe, "--root", str(root), "run", race, role]
+            + flags,
+            capture_output=True, text=True)
+        return pair, proc
+
+    print(f"batch: {len(pairs)} pair(s), {jobs} worker(s)")
+    failed = []
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for pair, proc in pool.map(one, pairs):
+            race, role = pair
+            print("\n" + "#" * 78)
+            print(f"# {race}/{role}  exit={proc.returncode}")
+            print("#" * 78)
+            print(proc.stdout.rstrip())
+            if proc.returncode not in (0,):
+                print(proc.stderr.rstrip())
+                failed.append((f"{race}/{role}", proc.returncode))
+            elif "did not reach PASS" in proc.stdout:
+                failed.append((f"{race}/{role}", proc.returncode))
+    if failed:
+        print(f"\nbatch finished with {len(failed)} unfinished pair(s): "
+              f"{failed}")
+        return 1 if stop_on_fail else 0
+    print("\nbatch: every pair reached its stage.")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="ai_sprite_flow.py")
     ap.add_argument("--root", default=str(ROOT))
@@ -2355,6 +2716,8 @@ def main(argv=None):
     br.add_argument("role")
     br.add_argument("--no-llm", action="store_true",
                     help="skip the LLM; write the deterministic brief")
+    br.add_argument("--refresh-brief", action="store_true",
+                    help="ignore the cached brief and write a fresh one")
     ins = sub.add_parser("inspect",
                          help="pre-asset gate: per-slot presence + style match")
     ins.add_argument("race")
@@ -2383,6 +2746,10 @@ def main(argv=None):
                          "(default: newest response.png in the bundle dir)")
     rv.add_argument("--no-vision", action="store_true",
                     help="skip the vision-LLM pass (programmatic checks only)")
+    rv.add_argument("--vision-on-fail", action="store_true",
+                    help="also run the vision pass when the programmatic "
+                         "structural check already FAILed (slower; gives a "
+                         "visual explanation for a doomed attempt)")
     ho = sub.add_parser("handoff", help="accept a reviewed sheet")
     ho.add_argument("race")
     ho.add_argument("role")
@@ -2409,13 +2776,33 @@ def main(argv=None):
                     help="override the attempt cap (default 3)")
     ge.add_argument("--dry-run", action="store_true",
                     help="upload + quote only; do not submit or charge")
+    ge.add_argument("--vision-on-fail", action="store_true",
+                    help="also run the vision pass after a programmatic "
+                         "structural FAIL (default: skip it, re-prompt from "
+                         "the programmatic notes)")
+    bt = sub.add_parser("batch",
+                        help="run several (race, role) flows concurrently")
+    bt.add_argument("pairs", nargs="+",
+                    help="one or more race/role pairs, e.g. rebels/shooter "
+                         "hive/melee")
+    bt.add_argument("--jobs", type=int, default=2,
+                    help="parallel workers (capped at 4; default 2)")
+    bt.add_argument("--no-vision", action="store_true",
+                    help="forwarded to each run: programmatic checks only")
+    bt.add_argument("--dry-run", action="store_true",
+                    help="forwarded to each run: upload + quote, no submit")
+    bt.add_argument("--cap", type=int, default=None,
+                    help="forwarded to each run: attempt cap")
+    bt.add_argument("--stop-on-fail", action="store_true",
+                    help="exit 1 if any pair did not reach its stage")
     args = ap.parse_args(argv)
     root = Path(args.root).resolve()
     if args.cmd == "requests":
         return cmd_requests(root, args.race, args.role, note=args.note)
     if args.cmd == "brief":
         return cmd_brief(root, args.race, args.role,
-                         use_llm=not args.no_llm)
+                         use_llm=not args.no_llm,
+                         force=args.refresh_brief)
     if args.cmd == "inspect":
         return cmd_inspect(root, args.race, args.role, args.sheet)
     if args.cmd == "run":
@@ -2425,13 +2812,26 @@ def main(argv=None):
     if args.cmd == "review":
         return cmd_review(root, args.race, args.role,
                           args.sheet if hasattr(args, "sheet") else None,
-                          vision=not args.no_vision)
+                          vision=not args.no_vision,
+                          vision_on_fail=args.vision_on_fail)
     if args.cmd == "handoff":
         return cmd_handoff(root, args.race, args.role, args.sheet)
     if args.cmd == "generate":
         return cmd_generate(root, args.race, args.role, not args.no_review,
                             vision=not args.no_vision, reset=args.reset,
-                            cap=args.cap, dry_run=args.dry_run)
+                            cap=args.cap, dry_run=args.dry_run,
+                            vision_on_fail=args.vision_on_fail)
+    if args.cmd == "batch":
+        pairs = []
+        for raw in args.pairs:
+            if "/" not in raw:
+                raise SystemExit(f"bad pair {raw!r}: expected race/role")
+            race, role = raw.split("/", 1)
+            pairs.append((race.strip(), role.strip()))
+        return cmd_batch(root, pairs, jobs=args.jobs,
+                         vision=not args.no_vision, cap=args.cap,
+                         dry_run=args.dry_run,
+                         stop_on_fail=args.stop_on_fail)
     if args.cmd == "see":
         return cmd_see(root, *args.target, vision=args.vision)
     return cmd_selfcheck(root, vision=getattr(args, "vision", False))

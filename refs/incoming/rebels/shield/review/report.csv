@@ -1,0 +1,31 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,12,PASS,
+shadow,sheet,stage skipped,hand_edited: true,PASS,
+segment,"(122,371)",split pose rejoined,"+(61,511)",WARN,"a detached foot was a second component; the gap is the cast shadow, not a new pose"
+scale,sheet,body scale,0.1084,PASS,"canvas 48x64, floor row 60"
+scale,sheet,corpse scale,0.1577,PASS,
+scale,sheet,helmet scale,0.1555,PASS,own factor: the sheet draws helmets at a larger zoom than bodies
+scale,sheet,item scale,0.0821,PASS,own factor: items are drawn at a larger zoom than bodies
+scale,run_1,enclosed transparency,18 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_1,downscale,249x292 -> 27x32 (0.1084),PASS,
+scale,run_2,enclosed transparency,18 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_2,downscale,236x298 -> 26x32 (0.1084),PASS,
+scale,idle,enclosed transparency,22 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,idle,downscale,184x296 -> 20x32 (0.1084),PASS,
+scale,attack_lunge,enclosed transparency,21 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,attack_lunge,downscale,369x202 -> 40x22 (0.1084),PASS,
+scale,dead,corpse orientation,"head was on the right, mirrored",PASS,"the head ends on the left, as the role contract asks"
+scale,dead,enclosed transparency,66 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,dead,downscale,355x128 -> 56x20 (0.1577),PASS,
+scale,helmet_1,enclosed transparency,6 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_1,downscale,108x83 -> 17x13 (0.1555),PASS,
+scale,helmet_2,enclosed transparency,9 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_2,downscale,99x110 -> 15x17 (0.1555),PASS,
+scale,helmet_3,enclosed transparency,1 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_3,downscale,102x86 -> 16x13 (0.1555),PASS,
+scale,shield_1,enclosed transparency,1 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,shield_1,downscale,292x190 -> 24x16 (0.0821),PASS,
+scale,shield_2,downscale,236x232 -> 19x19 (0.0821),PASS,
+scale,shield_3,enclosed transparency,5 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,shield_3,downscale,292x236 -> 24x19 (0.0821),PASS,
+style,shield,composite style score,0.48,PASS,vs rebel

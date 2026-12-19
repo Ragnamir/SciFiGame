@@ -1,0 +1,105 @@
+{
+  "attempt": 3,
+  "cap": 3,
+  "history": [
+    {
+      "attempt": 1,
+      "verdict": "WARN",
+      "style_score": 0.479,
+      "sheet": "refs/incoming/rebels/shooter/attempts/attempt_01.png",
+      "gateway": {
+        "upload": 0.004,
+        "quote": 0.002,
+        "submit": 0.0,
+        "poll": 0.501,
+        "download": 0.01
+      },
+      "uploads": {
+        "network": 0,
+        "cached": 3
+      },
+      "review": {
+        "timing": {
+          "profile": 0.01,
+          "structural": 0.01,
+          "structural_cached": true,
+          "vision": 106.52,
+          "total": 106.57
+        },
+        "tokens": {
+          "prompt_tokens": 1840,
+          "completion_tokens": 1788,
+          "reasoning_tokens": null,
+          "total_tokens": 3628
+        },
+        "llm_calls": 1
+      }
+    },
+    {
+      "attempt": 2,
+      "verdict": "WARN",
+      "style_score": 0.479,
+      "sheet": "refs/incoming/rebels/shooter/attempts/attempt_02.png",
+      "gateway": {
+        "upload": 0.006,
+        "quote": 0.001,
+        "submit": 0.0,
+        "poll": 0.501,
+        "download": 0.012
+      },
+      "uploads": {
+        "network": 0,
+        "cached": 3
+      },
+      "review": {
+        "timing": {
+          "profile": 0.01,
+          "structural": 0.01,
+          "structural_cached": true,
+          "vision": 0.01,
+          "total": 0.06
+        },
+        "tokens": {
+          "prompt_tokens": 1840,
+          "completion_tokens": 1788,
+          "reasoning_tokens": null,
+          "total_tokens": 3628
+        },
+        "llm_calls": 0
+      }
+    },
+    {
+      "attempt": 3,
+      "verdict": "WARN",
+      "style_score": 0.479,
+      "sheet": "refs/incoming/rebels/shooter/attempts/attempt_03.png",
+      "gateway": {
+        "upload": 0.005,
+        "quote": 0.001,
+        "submit": 0.0,
+        "poll": 0.501,
+        "download": 0.01
+      },
+      "uploads": {
+        "network": 0,
+        "cached": 3
+      },
+      "review": {
+        "timing": {
+          "profile": 0.01,
+          "structural": 0.01,
+          "structural_cached": true,
+          "vision": 0.01,
+          "total": 0.05
+        },
+        "tokens": {
+          "prompt_tokens": 1840,
+          "completion_tokens": 1788,
+          "reasoning_tokens": null,
+          "total_tokens": 3628
+        },
+        "llm_calls": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+Create a rebels shooter enemy sprite sheet.
+Style: the enclosed style origin (rebel.jpg). Match its colours, tone and figure language; do not copy the example sheet's art.
+
+Art brief (per-part description; follow it):
+  Rebels shooter sprite sheet, side view.
+  Style: match the rebel style origin — muted palette (mean luminance ~70, saturation ~0.10, ~7% near-black), hard 1px outline, posterised flat tones, about five dominant colours.
+  Parts:
+  - run_1 <body>
+  - run_2 <body>
+  - idle <body>
+  - crouch <body>
+  - attack <body>
+  - dead <corpse>
+  - helmet_1 <helmet>
+  - helmet_2 <helmet>
+  - helmet_3 <helmet>
+  - carbine_1 <item>
+  - carbine_2 <item>
+  - carbine_3 <item>
+  Constraints: flat uniform neutral-grey background (#464646, luminance ~70), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow; one isolated figure per cell; no anti-aliasing; no text.
+  Body and corpse parts are bare-headed with empty hands: no weapon and no helmet on the body; weapons and helmets appear only in their own cells.
+Grid format: copy the enclosed example sheet's cell layout and background treatment.
+
+Each band of the sheet is horizontal, top to bottom:
+  rows 0.00-0.36: run_1, run_2, idle
+  rows 0.36-0.62: crouch, attack, dead
+  rows 0.62-1.01: upper sub-row (left to right): helmet_1, helmet_2, helmet_3; lower sub-row (left to right): carbine_1, carbine_2, carbine_3
+
+Standing body cells must fit a 48x64px canvas; corpse/dead cells must fit a 64x48px canvas, lying down (wider than tall).
+Equipment:helmet+item
+Separation rule: body and corpse cells are bare-headed with empty hands. Draw the weapon only in its item cell and the helmet only in its helmet cell; the game composites them onto the body at a grip and a head anchor. Do NOT paint a weapon or helmet into any body pose.
+Compositing anchors (where the game later attaches the separate item/helmet to the body — pose the EMPTY hand to match, but do NOT draw the item or helmet here): standing/crouch: grip = centre between the fists at the chest; attack: fore-end at the tip of the extended palm; corpse: helmet beside the face, rifle lying on the floor
+
+Hard requirements:
+  - flat uniform neutral-grey background (#464646, luminance ~70), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow
+  - one isolated figure per cell, no touching neighbours, no shared outlines
+  - no cast shadows under the figures; keep the ground clean
+  - side view, a single pose per cell, figure fully inside its cell
+  - hard 1px outline, clean posterised flat tones, no anti-aliasing
+  - limited palette, roughly 5 dominant tones; no photographic detail
+  - BODY and CORPSE cells show the figure bare-headed with EMPTY hands: draw NO weapon and NO helmet on the body. The weapon is drawn ONLY in its own item cell and the helmet ONLY in its own helmet cell; they are composited onto the body later, so a weapon or helmet baked into a body cell is a defect. Pose the empty hand as if gripping, but leave it empty.
+  - Arms and empty hands are posed as if holding a carbine: both hands in front of the chest, the rear hand closed at the grip near the chest, the forward hand cupped under the fore-end, elbows bent. The carbine itself is NOT drawn.
+  - Leg shape is consistent in every standing body frame: the same leg count (two legs for a biped, four for a quadruped), the same joints (hip, knee, ankle, foot) and the same silhouette in every frame; the number of legs and joints must never change between frames; no extra, missing, fused or duplicated limbs.
+
+Canvas: 1024x1024, all cells on one sheet. Background: flat uniform neutral-grey background (#464646, luminance ~70), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow.
+
+Correction from the previous attempt:
+  - attack body pose extends the forward arm outward instead of the two-handed carbine grip at chest
+  - run_1/run_2/idle hands are open and splayed, not closed at grip and cupped under fore-end
+  - helmet_2 has a Greek plume crest and helmet_3 a red faceplate, inconsistent with the style-origin helmet form
+  - carbine_3 reads as a sci-fi blaster rather than a carbine
+  - outline is thinner and less uniformly near-black than the style origin
+  - fix: reshape attack arms to the same bent two-handed empty-grip as idle
+  - fix: close the rear hand and cup the forward hand on all standing body frames
+  - fix: rebuild helmet_2/helmet_3 on the style-origin helmet silhouette with red stripe accent only
+  - fix: redraw carbine_3 as a conventional carbine with stock, receiver, magazine
+  - fix: strengthen to a hard 1px near-black outline on every figure and item

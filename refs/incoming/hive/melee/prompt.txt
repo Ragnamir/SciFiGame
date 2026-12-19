@@ -1,0 +1,48 @@
+Create a hive melee enemy sprite sheet.
+Style: the enclosed style origin (hive.jpg). Match its colours, tone and figure language; do not copy the example sheet's art.
+
+Art brief (per-part description; follow it):
+  Hive melee sprite sheet, side view.
+  Style: match the hive style origin — muted palette (mean luminance ~76, saturation ~0.07, ~9% near-black), hard 1px outline, posterised flat tones, about five dominant colours.
+  Parts:
+  - attack_overhead <body>
+  - run_2 <body>
+  - idle <body>
+  - crouch <body>
+  - attack_thrust <body>
+  - dead <corpse>
+  - helmet_1 <helmet>
+  - helmet_2 <helmet>
+  - helmet_3 <helmet>
+  - cleaver <item>
+  - mace <item>
+  - pipe <item>
+  Constraints: flat uniform neutral-grey background (#4c4c4c, luminance ~76), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow; one isolated figure per cell; no anti-aliasing; no text.
+  Body and corpse parts are bare-headed with empty hands: no weapon and no helmet on the body; weapons and helmets appear only in their own cells.
+Grid format: copy the enclosed example sheet's cell layout and background treatment.
+
+Each band of the sheet is horizontal, top to bottom:
+  rows 0.05-0.34: attack_overhead, run_2, idle
+  rows 0.40-0.55: crouch, attack_thrust
+  rows 0.55-0.63: dead
+  rows 0.63-0.85: helmet_1, helmet_2, helmet_3
+  rows 0.85-1.01: cleaver, mace, pipe
+
+Standing body cells must fit a 48x64px canvas; corpse/dead cells must fit a 64x48px canvas, lying down (wider than tall).
+Equipment:helmet+item
+Separation rule: body and corpse cells are bare-headed with empty hands. Draw the weapon only in its item cell and the helmet only in its helmet cell; the game composites them onto the body at a grip and a head anchor. Do NOT paint a weapon or helmet into any body pose.
+Compositing anchors (where the game later attaches the separate item/helmet to the body — pose the EMPTY hand to match, but do NOT draw the item or helmet here): overhead: the fist above the crown, the item points up; thrust: the fist of the extended arm, the item points forward; idle/run/crouch: the item at the chest fist; corpse: the item on the ground beside the body
+
+Hard requirements:
+  - flat uniform neutral-grey background (#4c4c4c, luminance ~76), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow
+  - one isolated figure per cell, no touching neighbours, no shared outlines
+  - no cast shadows under the figures; keep the ground clean
+  - side view, a single pose per cell, figure fully inside its cell
+  - hard 1px outline, clean posterised flat tones, no anti-aliasing
+  - limited palette, roughly 5 dominant tones; no photographic detail
+  - BODY and CORPSE cells show the figure bare-headed with EMPTY hands: draw NO weapon and NO helmet on the body. The weapon is drawn ONLY in its own item cell and the helmet ONLY in its own helmet cell; they are composited onto the body later, so a weapon or helmet baked into a body cell is a defect. Pose the empty hand as if gripping, but leave it empty.
+  - Arms and empty hands are posed as if gripping an axe haft: two closed fists held close together in front of the torso at chest height, one hand above the other as on a haft, elbows bent. The axe itself is NOT drawn.
+  - Leg shape is consistent in every standing body frame: the same leg count (two legs for a biped, four for a quadruped), the same joints (hip, knee, ankle, foot) and the same silhouette in every frame; the number of legs and joints must never change between frames; no extra, missing, fused or duplicated limbs.
+  - CROUCH cell is left EMPTY: draw only the flat uniform background in that cell, no figure, no limbs, no shadow. Only rebels use a crouch frame.
+
+Canvas: 1024x1024, all cells on one sheet. Background: flat uniform neutral-grey background (#4c4c4c, luminance ~76), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow.

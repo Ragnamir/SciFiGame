@@ -1,0 +1,45 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,13,PASS,
+shadow,"(241,378)",shadow fully removed,"rows 430-430 cut (grey fill, 1 rows, 6 px wide); new bottom row 429",PASS,
+shadow,"(507,378)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(732,378)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(814,378)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(389,440)",shadow fully removed,"rows 712-712 cut (grey fill, 1 rows, 28 px wide); new bottom row 711",PASS,
+shadow,"(81,491)",shadow fully removed,"rows 712-712 cut (grey fill, 1 rows, 21 px wide); new bottom row 711",PASS,
+shadow,"(588,568)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(454,745)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(276,762)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(641,762)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(678,855)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(49,899)",shadow fully removed,"rows 963-963 cut (grey fill, 1 rows, 8 px wide); new bottom row 962",PASS,
+shadow,"(373,902)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+segment,"(507,378)",split pose rejoined,"+(389,440)",WARN,"a detached foot was a second component; the gap is the cast shadow, not a new pose"
+segment,sheet,band composition,"y[0.0, 0.36]: 0 objects for 3 slots",WARN,"positional binding uses the objects found; a missing slot is a TODO, an extra object is left unbound"
+segment,sheet,band composition,"y[0.36, 0.62]: 6 objects for 3 slots",WARN,"positional binding uses the objects found; a missing slot is a TODO, an extra object is left unbound"
+segment,sheet,unbound objects,3,WARN,"42x52 at (732,378), 67x52 at (814,378), 354x128 at (588,568)"
+segment,run_1,expected frame,absent from sheet,TODO,
+segment,run_2,expected frame,absent from sheet,TODO,
+segment,idle,expected frame,absent from sheet,TODO,
+scale,sheet,body scale,0.1613,PASS,"canvas 48x64, floor row 60"
+scale,sheet,corpse scale,0.1228,PASS,
+scale,sheet,helmet scale,0.1360,PASS,own factor: the sheet draws helmets at a larger zoom than bodies
+scale,sheet,item scale,0.1225,PASS,own factor: items are drawn at a larger zoom than bodies
+scale,crouch,enclosed transparency,95 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,crouch,downscale,248x221 -> 40x36 (0.1613),PASS,
+scale,attack,enclosed transparency,7 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,attack,downscale,82x52 -> 13x8 (0.1613),PASS,
+scale,dead,corpse orientation,head already on the left,PASS,
+scale,dead,enclosed transparency,24 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,dead,downscale,231x334 -> 28x41 (0.1228),PASS,
+scale,helmet_1,enclosed transparency,2 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_1,downscale,86x82 -> 12x11 (0.1360),PASS,
+scale,helmet_2,downscale,97x109 -> 13x15 (0.1360),PASS,
+scale,helmet_3,enclosed transparency,1 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_3,downscale,100x89 -> 14x12 (0.1360),PASS,
+scale,carbine_1,downscale,260x64 -> 32x8 (0.1225),PASS,
+scale,carbine_2,downscale,228x61 -> 28x7 (0.1225),PASS,
+scale,carbine_3,downscale,237x121 -> 29x15 (0.1225),PASS,
+scale,run_1,body part,missing,FAIL,
+scale,run_2,body part,missing,FAIL,
+scale,idle,body part,missing,FAIL,
+style,shooter,composite style score,0.49,PASS,vs rebel

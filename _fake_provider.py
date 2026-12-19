@@ -21,8 +21,9 @@ Run: ``python3 _fake_provider.py [port]``.
 """
 import os
 import sys
+import threading
 import uuid
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -31,6 +32,7 @@ BAD = ROOT / "refs" / "incoming" / "broken_sheet.png"
 BAD_FIRST = os.environ.get("FAKE_BAD_FIRST", "1") == "1"
 
 state = {"n": 0, "jobn": 0, "jobs": {}, "polls": {}}
+LOCK = threading.Lock()
 
 
 class H(BaseHTTPRequestHandler):
@@ -49,23 +51,31 @@ class H(BaseHTTPRequestHandler):
         if length:
             self.rfile.read(length)
         if self.path == "/v1/files":
-            state["n"] += 1
-            return self._send(200, {"id": f"file-fake-{state['n']}"})
+            with LOCK:
+                state["n"] += 1
+                n = state["n"]
+            return self._send(200, {"id": f"file-fake-{n}"})
         if self.path == "/api/media/price":
             return self._send(200, {
                 "ok": True, "priceRub": 1.0, "chargeBasis": "per_image",
                 "quoteId": "q-" + uuid.uuid4().hex[:8],
                 "expiresAt": "2099-01-01T00:00:00Z"})
         if self.path == "/api/media/generate":
-            state["jobn"] += 1
+            with LOCK:
+                state["jobn"] += 1
+                n = state["jobn"]
             job = "job-" + uuid.uuid4().hex[:8]
-            state["jobs"][job] = state["jobn"]
+            state["jobs"][job] = n
             state["polls"][job] = 0
             return self._send(202, {"ok": True, "jobId": job,
                                     "status": "processing"})
         return self._send(404, {"error": "not found"})
 
     def do_GET(self):
+        if self.path.startswith("/v1/model-capabilities/"):
+            return self._send(200, {"capabilities": {
+                "resolution": ["1K", "2K"], "batch": 1,
+                "aspect_ratio": ["1:1"]}})
         if self.path.startswith("/api/media/jobs/"):
             job = self.path.rsplit("/", 1)[-1]
             if job not in state["jobs"]:
@@ -90,4 +100,6 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     print(f"fake gateway on http://127.0.0.1:{port}  bad_first={BAD_FIRST}")
-    HTTPServer(("127.0.0.1", port), H).serve_forever()
+    # Threaded so the client's parallel reference uploads are served
+    # concurrently, matching the real gateway instead of serialising them.
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()

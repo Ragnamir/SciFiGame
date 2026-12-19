@@ -1,0 +1,8 @@
+{
+  "race": "hive",
+  "role": "melee",
+  "style": "hive",
+  "model": "fallback",
+  "source": "run.yaml (bootstrapped)",
+  "text": "Hive melee sprite sheet, side view.\nStyle: match the hive style origin — muted palette (mean luminance ~76, saturation ~0.07, ~9% near-black), hard 1px outline, posterised flat tones, about five dominant colours.\nParts:\n- attack_overhead <body>\n- run_2 <body>\n- idle <body>\n- crouch <body>\n- attack_thrust <body>\n- dead <corpse>\n- helmet_1 <helmet>\n- helmet_2 <helmet>\n- helmet_3 <helmet>\n- cleaver <item>\n- mace <item>\n- pipe <item>\nConstraints: flat uniform neutral-grey background (#4c4c4c, luminance ~76), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow; one isolated figure per cell; no anti-aliasing; no text.\nBody and corpse parts are bare-headed with empty hands: no weapon and no helmet on the body; weapons and helmets appear only in their own cells."
+}

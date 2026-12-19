@@ -1,0 +1,41 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,12,PASS,
+shadow,"(153,153)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(819,266)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(1444,266)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(717,900)",shadow fully removed,"rows 1424-1433 cut (grey fill, 10 rows, 398 px wide); new bottom row 1423",PASS,
+shadow,"(123,983)",shadow fully removed,"rows 1424-1433 cut (grey fill, 10 rows, 533 px wide); new bottom row 1423",PASS,
+shadow,"(1177,1136)",shadow fully removed,"rows 1392-1392 cut (grey fill, 1 rows, 624 px wide); new bottom row 1391",PASS,
+shadow,"(1236,1477)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(900,1524)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(566,1534)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(1393,1755)",shadow fully removed,"rows 1846-1846 cut (grey fill, 1 rows, 14 px wide); new bottom row 1845",PASS,
+shadow,"(185,1789)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(752,1799)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+scale,sheet,body scale,0.0640,PASS,"canvas 48x64, floor row 60"
+scale,sheet,corpse scale,0.0792,PASS,
+scale,sheet,helmet scale,0.1062,PASS,own factor: the sheet draws helmets at a larger zoom than bodies
+scale,sheet,item scale,0.1115,PASS,own factor: items are drawn at a larger zoom than bodies
+scale,attack_overhead,enclosed transparency,48 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,attack_overhead,downscale,503x707 -> 32x45 (0.0640),PASS,
+scale,run_2,enclosed transparency,44 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_2,downscale,502x594 -> 32x38 (0.0640),PASS,
+scale,idle,enclosed transparency,78 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,idle,downscale,369x594 -> 24x38 (0.0640),PASS,
+scale,crouch,enclosed transparency,94 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,crouch,downscale,573x441 -> 37x28 (0.0640),PASS,
+scale,attack_thrust,enclosed transparency,126 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,attack_thrust,downscale,625x524 -> 40x34 (0.0640),PASS,
+scale,dead,corpse orientation,"head was on the right, mirrored",PASS,"the head ends on the left, as the role contract asks"
+scale,dead,enclosed transparency,79 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,dead,downscale,707x256 -> 56x20 (0.0792),PASS,
+scale,helmet_1,enclosed transparency,4 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_1,downscale,162x160 -> 17x17 (0.1062),PASS,
+scale,helmet_2,enclosed transparency,11 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_2,downscale,160x161 -> 17x17 (0.1062),PASS,
+scale,helmet_3,enclosed transparency,4 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_3,downscale,193x209 -> 20x22 (0.1062),PASS,
+scale,cleaver,downscale,231x73 -> 26x8 (0.1115),PASS,
+scale,mace,downscale,287x73 -> 32x8 (0.1115),PASS,
+scale,pipe,downscale,276x91 -> 31x10 (0.1115),PASS,
+style,melee,composite style score,0.65,PASS,vs rebel

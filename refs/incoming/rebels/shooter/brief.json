@@ -1,0 +1,8 @@
+{
+  "race": "rebels",
+  "role": "shooter",
+  "style": "rebel",
+  "model": "fallback",
+  "source": "run.yaml",
+  "text": "Rebels shooter sprite sheet, side view.\nStyle: match the rebel style origin — muted palette (mean luminance ~70, saturation ~0.10, ~7% near-black), hard 1px outline, posterised flat tones, about five dominant colours.\nParts:\n- run_1 <body>\n- run_2 <body>\n- idle <body>\n- crouch <body>\n- attack <body>\n- dead <corpse>\n- helmet_1 <helmet>\n- helmet_2 <helmet>\n- helmet_3 <helmet>\n- carbine_1 <item>\n- carbine_2 <item>\n- carbine_3 <item>\nConstraints: flat uniform neutral-grey background (#464646, luminance ~70), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow; one isolated figure per cell; no anti-aliasing; no text.\nBody and corpse parts are bare-headed with empty hands: no weapon and no helmet on the body; weapons and helmets appear only in their own cells."
+}

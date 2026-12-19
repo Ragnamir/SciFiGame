@@ -1,0 +1,38 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,11,PASS,
+shadow,"(154,194)",shadow fully removed,"rows 860-860 cut (grey fill, 1 rows, 40 px wide); new bottom row 859",PASS,
+shadow,"(819,194)",shadow fully removed,"rows 860-860 cut (grey fill, 1 rows, 142 px wide); new bottom row 859",PASS,
+shadow,"(1371,195)",shadow fully removed,"rows 860-860 cut (grey fill, 1 rows, 232 px wide); new bottom row 859",PASS,
+shadow,"(737,880)",shadow fully removed,"rows 1424-1433 cut (grey fill, 10 rows, 409 px wide); new bottom row 1423",PASS,
+shadow,"(1177,1136)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(570,1439)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(884,1486)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(1279,1532)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(855,1766)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(1443,1767)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(271,1815)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+scale,sheet,body scale,0.0959,PASS,"canvas 64x80, floor row 76"
+scale,sheet,corpse scale,0.1263,PASS,
+scale,sheet,helmet scale,0.1084,PASS,own factor: the sheet draws helmets at a larger zoom than bodies
+scale,sheet,item scale,0.0914,PASS,own factor: items are drawn at a larger zoom than bodies
+scale,run_1,enclosed transparency,167 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_1,downscale,512x666 -> 49x64 (0.0959),PASS,
+scale,run_2,enclosed transparency,186 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_2,downscale,492x666 -> 47x64 (0.0959),PASS,
+scale,idle,enclosed transparency,228 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,idle,downscale,471x665 -> 45x64 (0.0959),PASS,
+scale,attack,enclosed transparency,281 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,attack,downscale,584x544 -> 56x52 (0.0959),PASS,
+scale,dead,corpse orientation,"head was on the right, mirrored",PASS,"the head ends on the left, as the role contract asks"
+scale,dead,enclosed transparency,197 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,dead,downscale,697x257 -> 88x32 (0.1263),PASS,
+scale,helmet_1,enclosed transparency,18 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_1,downscale,146x248 -> 16x27 (0.1084),PASS,
+scale,helmet_2,enclosed transparency,1 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_2,downscale,203x192 -> 22x20 (0.1084),PASS,
+scale,helmet_3,enclosed transparency,2 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_3,downscale,141x134 -> 15x15 (0.1084),PASS,
+scale,chainsaw,downscale,350x103 -> 32x9 (0.0914),PASS,
+scale,pickaxe,downscale,329x168 -> 30x15 (0.0914),PASS,
+scale,sledge,downscale,331x161 -> 30x15 (0.0914),PASS,
+style,heavy,composite style score,0.61,PASS,vs rebel

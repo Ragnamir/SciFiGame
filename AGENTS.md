@@ -130,9 +130,9 @@ removed with the old experiment trees they read.
   `sprite_pipeline.py`). Input is a `(race, role)` pair. `brief` writes a
   text description (LLM if `LLM_API_KEY`, else a deterministic fallback);
   `requests` assembles the bundle in `refs/incoming/<race>/<role>/`:
-  `reference.png` + `style_reference.jpg` (style origin + example sheet),
-  `layout.png` (the role's required bands/parts drawn as a target grid), and
-  `prompt.txt`. `generate` uploads those refs to the nano-banana gateway,
+  `style_reference.jpg`, the example sheet copy and `layout.png` (the three
+  uploaded refs), plus `prompt.txt`, `request.json` and a local-only
+  `reference.png` preview. `generate` uploads those refs to the nano-banana gateway,
   quotes (free), submits, polls, downloads `response.png`, and runs the
   layout-aware reviewer; on non-PASS it folds the notes back into the prompt and
   retries up to `cap` (default 3), quarantining each attempt under `attempts/`.

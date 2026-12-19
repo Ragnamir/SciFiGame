@@ -85,29 +85,33 @@ The mapping is `RACE_STYLE` in `ai_sprite_flow.py`; `RACE_DIR` (mirrored by
 ```
               ┌────── vision gate (preflight) ───┐
 (race, role) ─┤ probe: can the LLM read images?├─ STOP hard if blind
-              │ (cached per process)             │  (opt out: --no-vision)
+              │ (process + disk cache, 24h TTL)  │  (opt out: --no-vision)
               └──────────────────────────────────┘
                             │
               ┌───────────── brief ─────────────┐
 (race, role) ─┤ LLM writes a text description    ├─ brief.md / brief.json
               │ (sees style origin + sheet)      │
+              │ (cached by input contract hash)  │
               └──────────────────────────────────┘
                             │
               ┌──────────── requests ────────────┐
               │ style origin + example sheet     ├─ prompt.txt
               │ + brief + grid layout            ├─ layout.png
-              │ + reference.png (composite)      ├─ reference.png
-              └──────────────────────────────────┘ ├─ request.json
+              │ + reference.png (preview only,   ├─ reference.png
+              │   not uploaded by default)       ├─ request.json
+              └──────────────────────────────────┘
                             │
               ┌──────────── generate ────────────┐
-              │ upload refs → quote → submit     ├─ response.png
-              │ → poll → review → re-prompt (3)  ├─ attempts/attempt_NN.png
-              └──────────────────────────────────┘ ├─ attempt.json
+              │ upload refs (parallel, cached)   ├─ response.png
+              │ → quote → submit → poll (backoff)├─ attempts/attempt_NN.png
+              │ → review → re-prompt (3)         ├─ attempt.json
+              └──────────────────────────────────┘
                             │
               ┌──────────── review ──────────────┐
-              │ structural + style + vision LLM  ├─ review/report.csv
-              │ (vision judges style + presence) │    review/results.json
-              └──────────────────────────────────┘    review/vision.json
+              │ structural (cached) + style +    ├─ review/report.csv
+              │ vision LLM (cached, compact-first)│   review/results.json
+              │ (vision judges style + presence) │    review/vision.json
+              └──────────────────────────────────┘    review/roughness.png
                             │
               ┌──────────── inspect ─────────────┐
               │ pre-asset gate: style + every    ├─ inspect/inspect.json
@@ -159,7 +163,11 @@ contract and the measured style profile) is used only on an explicit opt-out —
 errors after the gate has passed, so the text stage never silently degrades.
 
 The brief is the **third reference input** to the image model, alongside the two
-images.
+images. The brief is cached by its input contract (`style_name`, style/example
+file hashes, the run layout contract and the vision model) in
+`refs/incoming/<race>/<role>/.cache/brief.json`; a matching cache key and an
+existing `brief.md` are reused without calling the LLM. Pass `--refresh-brief`
+to force a new one.
 
 ### `requests` — the request bundle
 
@@ -181,12 +189,20 @@ Builds everything nano banana needs, in `refs/incoming/<race>/<role>/`:
   model must paint (bands top-to-bottom, stacked equipment sub-rows drawn as
   two sub-rows so the picture matches the sheet).
 - `reference.png` — `build_reference_png`: example sheet + style origin side by
-  side, labelled.
+  side, labelled. It is a **local preview only** and is not uploaded by
+  default: both parts are already uploaded separately. Set
+  `include_composite = true` in `provider.toml` to send it as well.
 - `style_reference.jpg` — a copy of the race's style origin.
 - the example sheet copy (e.g. `shooter_sheet.jpg`).
 - `request.json` — the same contract as structured data (rows, canvas, frames,
   equipment, combos, requirements, brief) so the reviewer compares the raster
   against **exactly what was requested**.
+
+The image inputs (`style_reference.jpg`, the example sheet copy, `layout.png`,
+`reference.png`) are only regenerated when the style file, example file or run
+contract hash changes (`.cache/bundle.json`); a retry that only changes the
+correction note rewrites `prompt.txt` and `request.json` and leaves the images
+and their uploaded file ids untouched.
 
 The example sheet is `pick_example`: `refs/<race>/<role>_sheet.*` if the race
 already has one, else the rebels gold sheet for that role.
@@ -197,15 +213,25 @@ already has one, else the rebels gold sheet for that role.
 env), then drives the `nb_gateway.py` job flow for each attempt:
 
 1. **Upload** the bundle's references once via `POST /v1/files` — the style
-   origin, the example sheet, `layout.png`, and `reference.png` (composite) —
-   collecting their `file-pv-...` ids.
+   origin, the example sheet, and `layout.png` — collecting their
+   `file-pv-...` ids. `reference.png` (the composite) is not uploaded unless
+   `include_composite = true`. The unique references are uploaded in parallel
+   (`upload_workers`, default 3); uploaded ids are cached by content hash in
+   `refs/incoming/<race>/<role>/.cache/gateway_files.json`, so a retry that only
+   changes the prompt reuses them without another network upload.
 2. **Quote** via `POST /api/media/price` (free): same body as generate, returns
    `priceRub` / `chargeBasis` / `quoteId`. `--dry-run` stops here: refs are
    uploaded and the price printed, but nothing is submitted or charged.
 3. **Submit** via `POST /api/media/generate` (202 + `jobId`), **poll**
-   `GET /api/media/jobs/{jobId}` at `poll_interval` until success/fail or
-   `poll_timeout`, then **download** the result raster to `response.png`.
+   `GET /api/media/jobs/{jobId}` with backoff (`0.5s -> 1s -> 2s`, then
+   `poll_interval`, default 4s) until success/fail or `poll_timeout`, then
+   **download** the result raster to `response.png`.
 4. Each attempt is copied to `attempts/attempt_NN.png`.
+
+Before submitting, `generate` checks the gateway's advertised options once per
+`(base_url, model)` via `GET /v1/model-capabilities/<model>` (cached in
+`.cache/gateway_caps.json` for a day). A missing endpoint is treated as
+"unknown" and no optional batch fields are used.
 
 After each successful download it runs `review`. On `PASS` it stops. On
 `WARN`/`FAIL` it feeds the concrete failure notes back through
@@ -231,7 +257,10 @@ results.json, vision.json, roughness.png) and prints a verdict. Three layers:
 1. **Structural** (`structural_review`, reuses the pipeline stages):
    segmentation finds objects; every expected frame binds a body part; shadow
    kill / merge / block-majority downscale don't error; absent-by-design frames
-   don't count as missing. No bindable frame -> **FAIL**.
+   don't count as missing. No bindable frame -> **FAIL**. The pass and its bound
+   slot ids are cached by sheet content + full run contract under
+   `.cache/structural/<hash>.json`, so a second command on the same raster
+   reuses the binder.
 2. **Style** (`style_score` vs the measured `STYLE_PROFILE` + palette): mean
    luminance / saturation / dark-share vs the style origin, plus palette
    similarity. Score >= `TOL["style_min"]` (0.40) passes; below is a WARN unless
@@ -240,8 +269,24 @@ results.json, vision.json, roughness.png) and prints a verdict. Three layers:
    the candidate sheet, the style origin, and the layout grid (never an ASCII
    dump) — plus the brief. It returns `verdict`, `style_match`, `is_grid`, a
    per-slot `slots` presence map, and `problems`/`fix`. It has a ladder
-   (full prompt -> doubled budget -> compact prompt) so a reasoning model can
-   always reach its JSON.
+   (compact prompt with a 2048-token budget -> compact prompt with a 4096-token
+   budget -> full prompt) so a reasoning model can always reach its JSON; the
+   whole pass is bounded by a
+   wall-clock `deadline` (150s) and a timed-out pass falls back to the
+   programmatic verdict. The vision result is cached by sheet, style, layout,
+   brief, layout contract, model and image settings under
+   `refs/incoming/<race>/<role>/.cache/vision/<hash>.json`; `inspect` and a
+   rerun on the same sheet reuse it instead of paying for another LLM call.
+   A decisive structural FAIL skips the vision call entirely (it could only
+   downgrade the verdict); pass `--vision-on-fail` to get a visual explanation
+   anyway.
+
+The reviewer image payload is downscaled to `max_side=1024` and kept as
+lossless PNG by default (`VISION_MAX_SIDE` / `VISION_IMAGE_QUALITY`). The
+2026-12-18 A/B (section 10) showed a ~91% payload drop for 768/JPEG q85 but a
+mixed/negative accuracy signal (layout-mismatch and helmet-vs-bare-head
+findings appear only in the downscaled arm; melee `style_match` 0.72 -> 0.55),
+so the downscaled default was reverted and the A/B is not repeated.
 
 **Presence gate** (`_presence_gate`): the vision per-slot map is compared to the
 run contract. Presence is a *pixel* fact, so the structural binder is the
@@ -265,7 +310,11 @@ feeds back into the re-prompt.
 style score, the vision verdict, and a per-part present/MISSING/absent-by-design
 table, then a `gate` of PASS / WARN / FAIL. `run` calls it between `generate`
 and `handoff` so a sheet never reaches the asset pipeline with a missing part.
-Returns exit 0 only on PASS.
+Returns exit 0 only on PASS. Both the vision read and the structural binder are
+taken from the disk caches described under `review`, so inspecting an accepted
+sheet does not pay for a second LLM call or a second segmentation pass. If the
+vision pass times out at the deadline, the gate degrades loudly to style +
+structural and writes `gate` with a note; it does not hang the run.
 
 ### `handoff` — become a consumable sheet
 
@@ -319,10 +368,19 @@ through `_gateway_cfg` from `provider.toml` (flat `key = value`) or
 | `model` | model id | `nano-banana-2.1` | `IMAGE_MODEL` |
 | `api_key` | bearer token (**the key you will supply**) | — | `NanoBanana_API_KEY`, `IMAGE_MODEL_API_KEY` |
 | `timeout` | per-request timeout (s) | `180` | — |
-| `poll_interval` | job poll interval (s) | `4.0` | — |
+| `poll_interval` | maximum job poll interval (s) after backoff | `4.0` | — |
 | `poll_timeout` | job poll ceiling (s) | `360.0` | — |
+| `resolution` | requested output resolution | `1K` | `IMAGE_MODEL_RESOLUTION` |
+| `include_composite` | also upload `reference.png` | off | — |
+| `upload_workers` | parallel reference uploads (capped by ref count) | `3` | — |
 | `dry_run` | quote-only, never submit/charge | off | `SPRITE_DRY_RUN=1` |
 | `allow_live` | **opt-in to spend credits** — live submit needs this | off | `SPRITE_ALLOW_LIVE=1` |
+
+Polling `GET /api/media/jobs/{jobId}` uses a backoff ladder
+`0.5s -> 1s -> 2s`, then repeats `poll_interval` (4s) until `poll_timeout`.
+Uploaded reference ids are cached per bundle in `.cache/gateway_files.json`
+(content-hash keyed), and the gateway option probe is cached in
+`.cache/gateway_caps.json` for a day.
 
 > **Live submissions are locked by default.** A key merely being present in the
 > environment (e.g. an exported `NanoBanana_API_KEY`) is **not** enough to
@@ -369,14 +427,19 @@ credits — this is the current state while the flow is reviewed.
 Read by `_llm_cfg` from `config.toml` `[llm]` (project root or its parent) or
 env:
 
-| config `[llm]` | env | meaning |
-|---|---|---|
-| `model` | `VISION_MODEL` | vision model id |
-| `base_url` | `VISION_BASE_URL` | OpenAI-compatible base URL |
-| `max_output_tokens` | `VISION_TOKEN_CEILING` | provider ceiling |
-| `timeout` | — | request timeout |
-| — | `LLM_API_KEY` | bearer token (**required** for every vision stage) |
-| — | `VISION_MAX_SIDE` / `VISION_MAX_TOKENS` | image downscale / per-call budget |
+| config `[llm]` | env | meaning | default |
+|---|---|---|---|
+| `model` | `VISION_MODEL` | vision model id | `deepseek-v4.1-flash-1017` |
+| `base_url` | `VISION_BASE_URL` | OpenAI-compatible base URL | `https://plusvibeapi.ru/v1` |
+| `max_output_tokens` | `VISION_TOKEN_CEILING` | provider ceiling | `32768` |
+| `timeout` | — | request timeout (s) | `300` |
+| `vision_deadline` | `VISION_DEADLINE` | wall-clock ceiling for one vision pass (s) | `150` |
+| — | `VISION_MAX_TOKENS` | per-call output budget (env only) | `12288` |
+| — | `VISION_MAX_SIDE` | reviewer image downscale, px (env only) | `1024` |
+| `image_quality` | `VISION_IMAGE_QUALITY` | reviewer JPEG quality (`0` = lossless PNG) | `0` |
+| `fast_model` | `VISION_FAST_MODEL` | optional fast vision model (empty = use `model`) | `""` |
+| `reasoning_effort` | `VISION_REASONING_EFFORT` | reasoning control where supported (`none` default) | `none` |
+| — | `LLM_API_KEY` | bearer token (**required** for every vision stage) | — |
 
 The vision LLM is a **hard requirement** of the flow, not an optional extra.
 `LLM_API_KEY` must be set and the configured model must actually be able to read
@@ -384,8 +447,31 @@ images: on the first vision stage the flow renders a random 4-character probe
 image and asks the model to read it back (`_vision_probe`). A missing key or a
 model that cannot read the probe **stops the flow immediately** with a message
 telling you to set `LLM_API_KEY` / point `[llm]` at a vision model, or to opt out
-with `--no-vision`. The probe is cached per process, so a multi-stage `run` pays
-for it once. The live config here points `[llm]` at an OpenAI-compatible gateway.
+with `--no-vision`. A successful probe is cached per `(base_url, model)` in
+`.cache/vision_probe/<hash>.json` for 24h, so a multi-stage `run` pays for it
+once and later CLI runs reuse it. The live config here points `[llm]` at an
+OpenAI-compatible gateway.
+
+**Caches** (all opt out with `SPRITE_NO_CACHE=1`):
+- `.cache/fingerprints/<hash>.json` — style/sheet fingerprints;
+- `.cache/vision_probe/<hash>.json` — visibility probe, 24h TTL;
+- `.cache/gateway_caps.json` — gateway capability probe, 24h TTL;
+- `refs/incoming/<race>/<role>/.cache/brief.json` — brief by input contract;
+- `refs/incoming/<race>/<role>/.cache/bundle.json` — reference bundle by input
+  contract;
+- `refs/incoming/<race>/<role>/.cache/gateway_files.json` — uploaded file ids by
+  content hash;
+- `refs/incoming/<race>/<role>/.cache/vision/<hash>.json` — vision read by sheet
+  + contract + model + image settings;
+- `refs/incoming/<race>/<role>/.cache/structural/<hash>.json` — structural
+  review by sheet + run contract.
+
+**Run-level timings.** `run` writes `refs/incoming/<race>/<role>/run_timing.json`
+(`brief`, `requests`, `generate`, `inspect`, `handoff_analyze`, `total`); each
+`review/results.json` and `inspect/inspect.json` carries `timing`, `tokens` and
+`llm_calls`; each attempt history row in `attempt.json` carries gateway stage
+timings (`upload`, `quote`, `submit`, `poll`, `download`), `uploads`
+(network/cached counts), review `timing`/`tokens`/`llm_calls` and `wall_s`.
 
 ---
 
@@ -407,17 +493,23 @@ The model cannot see its output, so the flow iterates the prompt:
 ## 7. Command reference
 
 ```bash
-python3 ai_sprite_flow.py brief     <race> <role>            # LLM text brief (or fallback)
+python3 ai_sprite_flow.py brief     <race> <role> [--no-llm] [--refresh-brief]   # LLM text brief (or fallback)
 python3 ai_sprite_flow.py requests  <race> <role> [--note]   # build request bundle
-python3 ai_sprite_flow.py generate  <race> <role> [--no-review] [--no-vision] [--reset] [--cap N] [--dry-run]
+python3 ai_sprite_flow.py generate  <race> <role> [--no-review] [--no-vision] [--reset] [--cap N] [--dry-run] [--vision-on-fail]
 #  ^ live submit is LOCKED until allow_live=1 / SPRITE_ALLOW_LIVE=1 (spends credits)
-python3 ai_sprite_flow.py review    <race> <role> [sheet] [--no-vision]
+python3 ai_sprite_flow.py review    <race> <role> [sheet] [--no-vision] [--vision-on-fail]
 python3 ai_sprite_flow.py inspect   <race> <role> [sheet]    # pre-asset gate
 python3 ai_sprite_flow.py handoff   <race> <role> <sheet>    # copy flat + emit run.yaml
 python3 ai_sprite_flow.py run       <race> <role> [--no-vision] [--cap N] [--dry-run]   # end-to-end
+python3 ai_sprite_flow.py batch     <race>/<role> [...] [--jobs N] [--no-vision] [--dry-run] [--cap N] [--stop-on-fail]
 python3 ai_sprite_flow.py selfcheck [--vision]               # reviewer vs gold + broken
 python3 ai_sprite_flow.py see       <race> [role] | <image> [--vision]      # preview/fingerprint
 ```
+
+`batch` runs independent `(race, role)` flows as separate `run` subprocesses
+with a worker pool (`--jobs`, capped at 4; default 2), each writing only to its
+own `refs/incoming/<race>/<role>/` directory. `allow_live` stays in force for
+every worker; `--dry-run` only uploads and quotes.
 
 Then the asset pipeline:
 
@@ -435,7 +527,9 @@ python3 verify_assets.py                                     # acceptance check
 - **Reviewer selfcheck — PASS**: `selfcheck` FAILs the deliberately broken
   sheet (missing idle frame, style 0.49) and PASSes/WARNs the gold sheets (style
   threshold 0.40). The vision pass is opt-in in `selfcheck` (`--vision`); the
-  production `run`/`generate`/`review`/`inspect` paths require it.
+  production `run`/`generate`/`review`/`inspect` paths require it. `selfcheck
+  --vision` has not been re-run after the compact-first vision ladder; run it
+  before trusting a new vision model/config.
 - **Retry loop — validated (fake provider)**: a rebel sheet served against a
   xenos style drove attempts 1-3 to WARN/FAIL with concrete fixes, re-prompted
   each time, and stopped at the cap (3/3). Programmatic review produced 39 PASS;
@@ -445,7 +539,8 @@ python3 verify_assets.py                                     # acceptance check
   style 0.48 > 0.40), confirming the full submit -> poll -> download -> review ->
   re-prompt -> accept path.
 - **Dry-run quote — validated (fake provider)**: `generate ... --dry-run`
-  uploads the 4 reference images (`/v1/files`), gets a free `/api/media/price`
+  uploads the reference images (`/v1/files`) — now 3 `reference.png`-free refs
+  unless `include_composite` is set — gets a free `/api/media/price`
   quote (`1.0 RUB`, `per_image`), prints the resolved options, and submits
   nothing.
 - **Clean-stop without an image key — validated**: with no `api_key`/URL the
@@ -504,10 +599,11 @@ python3 verify_assets.py                                     # acceptance check
 
 ## 10. Pipeline acceleration plan (fixed 2026-12-14)
 
-Status: **plan only; no item below is implemented yet.** The work stays inside
-`project/`; caches go under `refs/incoming/<race>/<role>/.cache/` or
-`project/.cache/`. Every optimization is compared against the timings recorded
-by Phase 0.
+Status: **in progress; no item is `done` yet. First item still open: Phase 0
+(instrumentation is in the working tree, baseline timings and the `done` gate
+are not recorded).** The work stays inside `project/`; caches go under
+`refs/incoming/<race>/<role>/.cache/` or `project/.cache/`. Every optimization
+is compared against the timings recorded by Phase 0.
 
 ### 10.0 Progress ledger and recording rules
 
@@ -515,25 +611,28 @@ The plan is only useful if finished steps survive between sessions. Keep one
 ledger in this section and update it in the same change that moves the code.
 
 **Ledger.** One row per item; the `state` column carries exactly one of the
-four words below.
+four words below. All `wip` items below are implemented in the uncommitted
+working tree (`ai_sprite_flow.py`, `nb_gateway.py`, `test_ai_sprite_flow.py`,
+`_fake_provider.py`); none has a commit hash, a measured baseline/after pair or
+a post-change `selfcheck --vision`, so none may move to `done` yet.
 
 | Phase | Item | State | Commit / note |
 |---|---|---|---|
-| 0 | per-stage timings + token counts in `review/results.json` / `attempt.json` | `todo` | — |
-| 1.1 | reuse one vision read for `review` and `inspect` | `todo` | — |
-| 1.2 | skip vision on decisive structural `FAIL` | `todo` | — |
-| 1.3 | prompt-only retries + upload cache by content hash | `todo` | — |
-| 1.4 | stop uploading the redundant `reference.png` composite | `todo` | — |
-| 1.5 | adaptive polling backoff | `todo` | — |
-| 1.6 | cache brief and vision probe | `todo` | — |
-| 2.1 | compact-first vision prompt/schema | `todo` | — |
-| 2.2 | `VISION_FAST_MODEL` / `VISION_REASONING_EFFORT` | `todo` | — |
-| 2.3 | smaller reviewer image payload (768 / JPEG q85) | `todo` | — |
-| 3.1 | 1K output instead of 2K | `todo` | — |
-| 3.2 | parallel reference uploads | `todo` | — |
-| 3.3 | gateway capability check before using batch fields | `todo` | — |
-| 4 | `batch` / `--jobs N` across `(race, role)` | `todo` | — |
-| 5 | reuse `structural_review` between `review` and `inspect` | `todo` | — |
+| 0 | per-stage timings + token counts in `review/results.json` / `attempt.json` | `wip` | `ai_sprite_flow.py`: `run_timing.json`, per-stage `timing`/`tokens`/`llm_calls` (also in `inspect/inspect.json`), attempt history gateway stages; baseline not yet recorded |
+| 1.1 | reuse one vision read for `review` and `inspect` | `wip` | `ai_sprite_flow.py`: `refs/incoming/<race>/<role>/.cache/vision/<hash>.json`, `VISION_CACHE_VERSION=v2-compact-first`, test `VisionCacheKeyCase`; blocked on Phase 0 baseline |
+| 1.2 | skip vision on decisive structural `FAIL` | `wip` | `ai_sprite_flow.py` `cmd_review`, `--vision-on-fail` flag; no dedicated test yet |
+| 1.3 | prompt-only retries + upload cache by content hash | `wip` | `ai_sprite_flow.py` + `nb_gateway.py`: `.cache/bundle.json`, `.cache/gateway_files.json` (per role, not project-wide) |
+| 1.4 | stop uploading the redundant `reference.png` composite | `wip` | `ai_sprite_flow.py`: `include_composite=False` default, `provider.toml` override |
+| 1.5 | adaptive polling backoff | `wip` | `nb_gateway.py`: `DEFAULT_BACKOFF=(0.5, 1.0, 2.0)`, test `BackoffCase` |
+| 1.6 | cache brief and vision probe | `wip` | `ai_sprite_flow.py`: `.cache/brief.json` + `--refresh-brief`, `.cache/vision_probe/<hash>.json` 24h TTL |
+| 2.1 | compact-first vision prompt/schema | `wip` | `ai_sprite_flow.py`: compact 2048 -> 4096 -> full ladder, 150s deadline; test `VisionLadderCase` |
+| 2.2 | `VISION_FAST_MODEL` / `VISION_REASONING_EFFORT` | `wip` | `ai_sprite_flow.py`: config + env keys wired; `reasoning_effort` is ignored by the current gateway, `fast_model` empty by default |
+| 2.3 | smaller reviewer image payload (768 / JPEG q85) | `todo` | `ai_sprite_flow.py`: A/B run 2026-12-18 (2 roles x 2 arms, compact rung, 1 call per arm): payload -91% (1821->161 KB shooter, 1413->146 KB melee); wall 7.7->18.0s shooter (slower), 12.7->6.3s melee (faster); style_match 0.55->0.55 shooter, 0.72->0.55 melee; problem sets 1/8 and 0/8 overlap. Mixed/negative accuracy signal; see "A/B result — reviewer payload" below. **reverted** — owner decided to revert defaults to `max_side=1024`, `image_quality=0` (lossless PNG) and not repeat the A/B; 768/q85 rejected for grid-critical checks, candidate kept lossless/1024 |
+| 3.1 | 1K output instead of 2K | `wip` | `ai_sprite_flow.py`: `resolution="1K"` default, `IMAGE_MODEL_RESOLUTION` / `provider.toml` override; A/B not run |
+| 3.2 | parallel reference uploads | `wip` | `nb_gateway.py` + `ai_sprite_flow.py`: `upload_many`, `upload_workers=3`, test `UploadRetryCase` |
+| 3.3 | gateway capability check before using batch fields | `wip` | `nb_gateway.py`: `capabilities()`, cached `.cache/gateway_caps.json`; batch fields not used |
+| 4 | `batch` / `--jobs N` across `(race, role)` | `wip` | `ai_sprite_flow.py`: `cmd_batch`, jobs capped at 4 (default 2); no multi-role timing yet |
+| 5 | reuse `structural_review` between `review` and `inspect` | `wip` | `ai_sprite_flow.py`: `structural_bound`, `.cache/structural/<hash>.json` |
 
 **States.**
 - `todo` — not started.
@@ -563,6 +662,41 @@ four words below.
 7. The `Status:` line at the top of section 10 is kept in sync with the ledger:
    it must state the first phase/item still not `done`. Never leave it saying
    "no item below is implemented yet" after the first item lands.
+
+### A/B result — reviewer payload (Phase 2.3, run 2026-12-18)
+
+One call per arm on the compact rung (budget 2048, `finish_reason=stop`,
+parsed on the first rung in every arm). Artifacts (gitignored, regenerable):
+`project/.cache/ab/vision_payload_ab.json`, `vision_payload_sizes.json`.
+Arms: `baseline_1024_png` (PNG, max side 1024) vs `variant_768_jpeg85`
+(JPEG q85, max side 768).
+
+| Role | Arm | Payload (KB) | Wall (s) | Verdict | style_match | Problems | Tokens (prompt/completion) |
+|---|---|---|---|---|---|---|---|
+| shooter | baseline | 1821 | 7.7 | FAIL | 0.55 | 8 | 2444 / 264 |
+| shooter | variant | 161 | 18.0 | FAIL | 0.55 | 8 | 1634 / 318 |
+| melee | baseline | 1413 | 12.7 | FAIL | 0.72 | 8 | 2457 / 361 |
+| melee | variant | 146 | 6.3 | FAIL | 0.55 | 8 | 1647 / 218 |
+
+- Variant re-encoded **all three** images (candidate sheet 833 -> 72 KB,
+  style 552 -> 36 KB, layout 13 -> 16 KB); the Phase 2.3 wording only proposes
+  downscaling style origin + layout and says to keep the candidate lossless or
+  1024 if presence/grid accuracy drops. Total payload drops ~91%.
+- Wall-clock: shooter got **slower** (7.7 -> 18.0 s), melee faster
+  (12.7 -> 6.3 s); one sample per arm, so latency is noise-dominated and not
+  evidence for or against.
+- Accuracy signal is mixed/negative: shooter style_match unchanged (0.55), melee
+  dropped (0.72 -> 0.55); only 1/8 and 0/8 problem strings overlap between arms,
+  and the variant arms report failures the baseline did not (shooter: "helmets
+  and carbines are in wrong cells: layout mismatch"; melee: "body cells are
+  helmeted" / "dead corpse is helmeted" vs baseline's "corpse has a dark
+  head/helmet shape").
+- By the Phase 2.3 rule ("keep candidate lossless or 1024 if presence/grid
+  accuracy drops") this A/B did **not** justify keeping the downscaled default
+  for grid-critical checks.
+- **Decision (2026-12-18):** defaults reverted to `max_side=1024`,
+  `image_quality=0` (lossless PNG); the A/B is not repeated. Per recording rule
+  6 the row is flipped back to `todo` with `reverted` appended.
 
 ### Measured bottlenecks
 

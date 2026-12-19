@@ -65,12 +65,18 @@ References are embedded as **images**, not described in words:
 
 - the style example: `refs/style origins/<race>.jpg`
 - an example sheet in a role with similar body proportions (from `refs/`)
+- the band-grid guide (`layout.png`) over the target canvas
 - a text prompt encoding the layout contract cell-by-cell (`prompt.txt`),
   authored from the LLM brief, plus `request.json` with the machine-readable
   target.
 
-`reference.png` is the composite of style origin + example sheet; `layout.png`
-is the band-grid guide over the target canvas.
+`reference.png` is the composite of style origin + example sheet. It is kept in
+the bundle as a **local preview only** and is not uploaded by default; set
+`include_composite = true` in `provider.toml` to send it as well. The three
+uploaded refs are style origin, example sheet and `layout.png`; their uploaded
+file ids are cached per bundle by content hash (`.cache/gateway_files.json`), and
+the images are only rewritten when the reference/contract hash changes
+(`.cache/bundle.json`).
 
 ## Directory layout
 
@@ -85,16 +91,26 @@ refs/incoming/<race>/<role>/
     <example_sheet>.jpg|png     copy of an existing sheet in a similar role
     response.png                [written by the generator] latest candidate sheet
     attempts/attempt_NN.png     every attempt, quarantined
-    attempt.json                attempt counter, cap and history
+    attempt.json                attempt counter, cap and history (+ per-stage timings)
+    run_timing.json             run-level stage timings (from `run`)
+    .cache/brief.json           brief cache keyed by the input contract
+    .cache/bundle.json          reference-image cache keyed by input contract
+    .cache/gateway_files.json   uploaded file ids by content hash
+    .cache/vision/<hash>.json   vision read shared by review and inspect
+    .cache/structural/<hash>.json  structural pass shared by review and inspect
     review/
         report.csv              the structural + style + vision review log
-        results.json            machine-readable verdict + metrics + suggestions
+        results.json            machine-readable verdict + metrics + suggestions + timings
         vision.json             raw vision-LLM read (style_match, is_grid, presence)
         roughness.png           distance-from-background map (what segment sees)
-    inspect/inspect.json        pre-asset gate result
+    inspect/inspect.json        pre-asset gate result + timings
 refs/<race>/<sheet>             the pipeline's flat source dir (analyze looks here)
 refs/<race>/<role>/run.yaml     the layout contract (bootstrapped if missing)
 ```
+
+Project-level caches: `.cache/fingerprints/<hash>.json`,
+`.cache/vision_probe/<hash>.json` (24h TTL) and `.cache/gateway_caps.json`
+(24h TTL). Set `SPRITE_NO_CACHE=1` to bypass all of them.
 
 ## Request format
 
@@ -134,13 +150,21 @@ and reuses `segment_sheet`, `merge_near`, `bind`, `strip_shadow`,
 - *Structural (sprite-sheet fit):* every segmented object must be explainable by
   the run layout; a band with `len(objects) != len(slots)` is a WARN; a frame in
   `run.yaml` that does not resolve to a body part is a TODO; objects larger than
-  the target canvas or touching band neighbours are FAIL.
+  the target canvas or touching band neighbours are FAIL. The result is cached
+  by sheet content + run contract (`.cache/structural/<hash>.json`).
 - *Style fit (fingerprint):* the candidate's dominant 16-level palette, mean
   luminance, mean saturation and dark share compared to the race's style
-  origin, using the same metrics `refs/style_analysis.md` reports.
+  origin, using the same metrics `refs/style_analysis.md` reports. Fingerprints
+  are cached by file content.
 - *Vision (the flow's eyes):* the vision LLM receives the real rasters
-  (candidate + style origin + layout, and the brief) and returns a visual
-  verdict, style match, grid check, per-part presence and fixes.
+  (candidate + style origin + layout, and the brief) downscaled to
+  `max_side=1024` and kept as lossless PNG by default, tries the compact prompt first
+  (2048-token budget, then 4096) before the full prompt, and is bounded by a
+  wall-clock deadline (150s). It returns a visual verdict, style match, grid check,
+  per-part presence and fixes. A decisive structural FAIL skips the vision call
+  (pass `--vision-on-fail` to force it). The vision read is cached by sheet +
+  style + layout + brief + contract + model + image settings
+  (`.cache/vision/<hash>.json`) and reused by `inspect`.
 - *Presence gate:* a part the run requires that the vision model reports
   missing **and** the pixel binder could not find is a hard FAIL. If the binder
   *did* segment the slot, the vision read only downgrades to WARN (a false
@@ -148,10 +172,14 @@ and reuses `segment_sheet`, `merge_near`, `bind`, `strip_shadow`,
   frames are allowed.
 
 Output: `review/results.json` with `verdict` of `PASS`, `WARN` or `FAIL`, the
-`counts`, `style_score`, the `vision` read and a `suggestions` list.
+`counts`, `style_score`, the `vision` read, a `suggestions` list, plus `timing`,
+`tokens` and `llm_calls`.
 
 **Inspect (`inspect`).** The pre-asset gate: style match plus every required
-part actually present. Writes `inspect/inspect.json`.
+part actually present. Reuses the cached vision read and structural pass from
+`review` for the same raster, so a second LLM call is not made. On a vision
+timeout at the deadline it degrades loudly to style + structural. Writes
+`inspect/inspect.json` (with `timing`, `tokens`, `llm_calls`, `structural_cached`).
 
 **Handoff (`handoff`).** On PASS, copies the sheet **flat** to
 `refs/<race>/<sheet>` (the classic pipeline's `resolve_sheet` only searches the
@@ -182,18 +210,20 @@ The generator cannot see its output, so the flow iterates the prompt:
 ## Commands
 
 ```bash
-python3 ai_sprite_flow.py brief     <race> <role>          # LLM text brief (or fallback)
+python3 ai_sprite_flow.py brief     <race> <role> [--no-llm] [--refresh-brief]  # LLM text brief (or fallback)
 python3 ai_sprite_flow.py requests  <race> <role> [--note] # build request bundle
 python3 ai_sprite_flow.py generate  <race> <role> [...]    # submit, poll, review, re-prompt
-python3 ai_sprite_flow.py review    <race> <role> [sheet]  # score a candidate sheet
+python3 ai_sprite_flow.py review    <race> <role> [sheet] [--no-vision] [--vision-on-fail]  # score a candidate sheet
 python3 ai_sprite_flow.py inspect   <race> <role> [sheet]  # pre-asset gate
 python3 ai_sprite_flow.py handoff   <race> <role> <sheet>  # copy flat + emit run.yaml
 python3 ai_sprite_flow.py run       <race> <role>          # end-to-end (stops before finalize)
+python3 ai_sprite_flow.py batch     <race>/<role> [...] [--jobs N] [--no-vision] [--dry-run]  # several roles
 ```
 
 Live submission is locked by default (`allow_live = false`): a key present in
 the environment never spends credits by accident. See `IMAGE_MODEL_FLOW.md` for
-gateway and LLM configuration.
+gateway and LLM configuration, cache paths and the vision defaults (1024 px
+lossless PNG, compact-first ladder, 150s deadline, 1K output, backoff polling).
 
 ## Performance work
 

@@ -1,0 +1,10 @@
+cleaver/mace/pipe cells contain modern firearms (rifle, SMG, shotgun) — wrong items
+attack_overhead duplicates run_2 stride pose, no overhead attack
+arms: one fist at chest, other hand extended open at side — spec requires two closed fists close together at chest
+background shows faint diagonal seams/stripes
+target canvas 1024x1024, sheet is 768
+fix: replace bottom-row guns with cleaver, mace, pipe (melee items, style-matching outline/tones)
+fix: redraw attack_overhead with raised overhead arm pose, distinct from run_2
+fix: pose both hands as closed fists stacked on an invisible haft in front of chest, elbows bent, in all body frames
+fix: flatten background to uniform #464646 with no seams
+fix: export at 1024x1024

@@ -1,0 +1,10 @@
+attack body pose extends the forward arm outward instead of the two-handed carbine grip at chest
+run_1/run_2/idle hands are open and splayed, not closed at grip and cupped under fore-end
+helmet_2 has a Greek plume crest and helmet_3 a red faceplate, inconsistent with the style-origin helmet form
+carbine_3 reads as a sci-fi blaster rather than a carbine
+outline is thinner and less uniformly near-black than the style origin
+fix: reshape attack arms to the same bent two-handed empty-grip as idle
+fix: close the rear hand and cup the forward hand on all standing body frames
+fix: rebuild helmet_2/helmet_3 on the style-origin helmet silhouette with red stripe accent only
+fix: redraw carbine_3 as a conventional carbine with stock, receiver, magazine
+fix: strengthen to a hard 1px near-black outline on every figure and item

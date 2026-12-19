@@ -1,0 +1,44 @@
+{
+  "sheet": "shooter_sheet.jpg",
+  "style_score": 0.479,
+  "run_source": "run.yaml",
+  "vision": {
+    "status": "ok",
+    "verdict": "FAIL",
+    "style_match": 0.55,
+    "is_grid": true,
+    "slots": {
+      "run_1": true,
+      "run_2": true,
+      "idle": true,
+      "crouch": true,
+      "attack": true,
+      "dead": true,
+      "helmet_1": true,
+      "helmet_2": true,
+      "helmet_3": true,
+      "carbine_1": true,
+      "carbine_2": true,
+      "carbine_3": false
+    },
+    "problems": [],
+    "fix": []
+  },
+  "timing": {
+    "vision": 0.0,
+    "vision_cached": false,
+    "structural": 0.0,
+    "structural_cached": true,
+    "total": 0.0
+  },
+  "tokens": {
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null
+  },
+  "llm_calls": 1,
+  "structural_cached": true,
+  "structural_fail": false,
+  "gate": "WARN"
+}
