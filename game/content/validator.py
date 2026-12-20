@@ -1359,6 +1359,72 @@ def validate_enabled_loadouts(player_cfg: dict, loadouts: dict, attacks: dict,
                              "missing", f"no part provides {knots}")
 
 
+def validate_fallback_coverage(root: Path, rep: Report) -> None:
+    """Fallback-immediacy rule (§13): every loadout is backed by existing art.
+
+    The check walks every ``archetype_*.yaml``, not only the one enabled in
+    ``build.yaml``.  Each loadout item must resolve to a record in
+    ``player/weapons.yaml`` whose ``part`` is published by the manifest the
+    archetype resolves to: ``manifest_fallback.json`` while ``status: pending``,
+    the formal player manifest once it is ``ready``.  A missing part is a FAIL,
+    so a new loadout, item or weapon cannot land without its fallback art.
+    """
+    stage = "player"
+    weapons_path = root / "game" / "content" / "player" / "weapons.yaml"
+    pool = (load_yaml(weapons_path, rep, stage, "weapons.yaml") or {}).get("weapons")
+    if not isinstance(pool, dict) or not pool:
+        return
+    fallback_rel = "assets/fallback/player/manifest_fallback.json"
+    formal_rel = "assets/formal/player/manifest_players.json"
+
+    def manifest_parts(rel: str) -> set[str] | None:
+        path = root / rel
+        if not path.is_file():
+            return None
+        data = load_json(path, rep, stage, path.name) or {}
+        return {p.get("name") for p in data.get("parts") or []
+                if isinstance(p, dict) and isinstance(p.get("name"), str)}
+
+    fallback_ids = manifest_parts(fallback_rel)
+    formal_ids = manifest_parts(formal_rel)
+    player_dir = root / "game" / "content" / "player"
+    for path in sorted(player_dir.glob("archetype_*.yaml")):
+        archetype = load_yaml(path, rep, stage, path.name)
+        if not isinstance(archetype, dict):
+            continue
+        obj = f"archetype_{archetype.get('id') or path.stem}"
+        pending = str(archetype.get("status", "ready")).lower() in ("pending", "todo", "draft")
+        known = fallback_ids if pending else formal_ids
+        source = fallback_rel if pending else formal_rel
+        loadouts = archetype.get("loadouts")
+        if not isinstance(loadouts, dict):
+            continue
+        if known is None:
+            rep.fail(stage, obj, "fallback manifest", source,
+                     "the manifest this archetype resolves to does not exist")
+            continue
+        for lid, spec in loadouts.items():
+            lobj = f"{obj}/{lid}"
+            if not isinstance(spec, dict):
+                continue
+            for item in spec.get("items") or []:
+                check = f"fallback coverage {item}"
+                rec = pool.get(item)
+                if not isinstance(rec, dict):
+                    rep.fail(stage, lobj, check, item,
+                             "loadout item is not a record in player/weapons.yaml")
+                    continue
+                part = rec.get("part")
+                if not isinstance(part, str) or not part.strip():
+                    rep.fail(stage, lobj, check, part,
+                             "the weapon record must name a `part` for the sprite")
+                elif part in known:
+                    rep.ok(stage, lobj, check, part)
+                else:
+                    rep.fail(stage, lobj, check, part,
+                             f"loadout needs art {part}, not published in {source}; "
+                             "generate the fallback part now or reuse an existing part")
+
 def validate_player(root: Path, build: dict, rep: Report) -> dict:
     """Validate the active archetype; return the weapon pool for later checks."""
     stage = "player"
@@ -1922,6 +1988,7 @@ def main(argv=None) -> int:
 
     player_cfg = build.get("player") or {}
     pool = validate_player(root, build, rep)
+    validate_fallback_coverage(root, rep)
     enabled["archetype"] = player_cfg.get("archetype")
     enabled["loadouts"] = list(player_cfg.get("loadouts_enabled") or [])
     validate_rules(build, rep, enabled_roles)
