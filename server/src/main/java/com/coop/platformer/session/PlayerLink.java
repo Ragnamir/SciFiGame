@@ -40,8 +40,13 @@ public final class PlayerLink {
     private final int[] sentVelY = new int[GameConstants.MAX_PLAYERS];
     private final int[] sentFacing = new int[GameConstants.MAX_PLAYERS];
     private final int[] sentHealth = new int[GameConstants.MAX_PLAYERS];
+    private final int[] sentMaxHealth = new int[GameConstants.MAX_PLAYERS];
     private final int[] sentState = new int[GameConstants.MAX_PLAYERS];
     private final int[] sentCrouch = new int[GameConstants.MAX_PLAYERS];
+    private final int[] sentPrimaryMag = new int[GameConstants.MAX_PLAYERS];
+    private final int[] sentPrimaryReload = new int[GameConstants.MAX_PLAYERS];
+    private final int[] sentSecondaryMag = new int[GameConstants.MAX_PLAYERS];
+    private final int[] sentSecondaryReload = new int[GameConstants.MAX_PLAYERS];
 
     PlayerLink(int slot, int playerId, String name, String token, CharacterConfig config,
                PlayerState player) {
@@ -152,8 +157,13 @@ public final class PlayerLink {
                 || sentVelY[s] != p.velY
                 || sentFacing[s] != p.facing
                 || sentHealth[s] != p.health
+                || sentMaxHealth[s] != p.maxHealth
                 || sentState[s] != p.state
-                || sentCrouch[s] != crouch;
+                || sentCrouch[s] != crouch
+                || sentPrimaryMag[s] != p.primaryMag
+                || sentPrimaryReload[s] != p.primaryReload
+                || sentSecondaryMag[s] != p.secondaryMag
+                || sentSecondaryReload[s] != p.secondaryReload;
         if (changed) {
             sent[s] = true;
             sentId[s] = p.entityId;
@@ -163,8 +173,13 @@ public final class PlayerLink {
             sentVelY[s] = p.velY;
             sentFacing[s] = p.facing;
             sentHealth[s] = p.health;
+            sentMaxHealth[s] = p.maxHealth;
             sentState[s] = p.state;
             sentCrouch[s] = crouch;
+            sentPrimaryMag[s] = p.primaryMag;
+            sentPrimaryReload[s] = p.primaryReload;
+            sentSecondaryMag[s] = p.secondaryMag;
+            sentSecondaryReload[s] = p.secondaryReload;
         }
         return changed;
     }
@@ -182,8 +197,13 @@ public final class PlayerLink {
                 sentVelY[s] = p.velY;
                 sentFacing[s] = p.facing;
                 sentHealth[s] = p.health;
+                sentMaxHealth[s] = p.maxHealth;
                 sentState[s] = p.state;
                 sentCrouch[s] = p.crouching ? 1 : 0;
+                sentPrimaryMag[s] = p.primaryMag;
+                sentPrimaryReload[s] = p.primaryReload;
+                sentSecondaryMag[s] = p.secondaryMag;
+                sentSecondaryReload[s] = p.secondaryReload;
             }
         }
     }

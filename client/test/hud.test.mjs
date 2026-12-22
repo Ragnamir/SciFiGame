@@ -164,3 +164,48 @@ test('tickToasts prunes expired entries', () => {
   assert.equal(hud.tickToasts(1050).length, 1);
   assert.equal(hud.tickToasts(1101).length, 0);
 });
+test('roster and selfHealth scale by the server maxHealth', () => {
+  const hud = new Hud({ baseHealth: 100 });
+  const s = new GameState();
+  s.applySnapshot({ tick: 1, seed: 1, entities: [
+    playerState(2, 7, [100, 0], { health: 90 }),
+  ]});
+  s.entities.get(7).maxHealth = 180;
+  s.self = { playerId: 2 };
+  const row = hud.roster(s)[0];
+  assert.equal(row.maxHealth, 180, 'roster uses the wire max health');
+  assert.equal(row.healing, true, '90 of 180 is damaged');
+  assert.equal(hud.selfHealth(s), 0.5, 'health fraction is 90/180');
+  // Full health at the larger pool is not "healing".
+  s.applyUpdate({ tick: 2, entities: [
+    { ...playerState(2, 7, [100, 0], { health: 180 }), maxHealth: 180 },
+  ]});
+  assert.equal(hud.roster(s)[0].healing, false);
+  assert.equal(hud.selfHealth(s), 1);
+});
+
+test('roster falls back to baseHealth when maxHealth is absent', () => {
+  const hud = new Hud({ baseHealth: 100 });
+  const s = new GameState();
+  s.applySnapshot({ tick: 1, seed: 1, entities: [
+    playerState(1, 1, [0, 0], { health: 50 }),
+  ]});
+  assert.equal(hud.roster(s)[0].maxHealth, 100);
+  assert.equal(hud.roster(s)[0].healing, true);
+});
+
+test('magazine prints live rounds and reload from the entity fields', () => {
+  const hud = new Hud({ tickHz: 30 });
+  const config = {
+    primary: { weaponId: 'bolter', displayName: 'Bolter', autoFire: true, magazineSize: 6, reloadTicks: 90 },
+    secondary: { weaponId: 'sword', displayName: 'Sword' },
+  };
+  const full = hud.magazine(config, { primaryMag: 4, primaryMagReload: 0 });
+  assert.equal(full[0].text, 'Bolter 4/6');
+  assert.equal(full[0].reloading, false);
+  const reloading = hud.magazine(config, { primaryMag: 0, primaryMagReload: 45 });
+  assert.equal(reloading[0].text, 'Bolter reload 1.5s');
+  assert.equal(reloading[0].reloading, true);
+  const melee = hud.magazine(config, { primaryMag: 4, primaryMagReload: 0 })[1];
+  assert.equal(melee.text, 'Sword', 'melee channel keeps the plain label');
+});

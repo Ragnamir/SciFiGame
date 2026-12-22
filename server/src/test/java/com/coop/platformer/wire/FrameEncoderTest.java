@@ -66,6 +66,59 @@ class FrameEncoderTest {
     }
 
     @Test
+    void welcomeCarriesMagazineShapeForRangedWeaponsOnly() throws Exception {
+        CharacterConfig config = new CharacterConfig(
+                1, "desantnik", "rebels",
+                new CharacterConfig.Weapon("bolter", "Bolter", true, true, 1200, 3000),
+                new CharacterConfig.Weapon("sword", "Sword", false, false, 1000, 1000),
+                new CharacterConfig.Stats(100, 80_000, 1000, 1000),
+                new CharacterConfig.Sprite("rebels", "melee", "palette", 1,
+                        java.util.List.of("torso_stand")));
+        GameProto.Welcome welcome = parse(FrameEncoder.encodeWelcome(sink, 1, config, world, 5, 1000, 0))
+                .getWelcome();
+        assertEquals(WeaponProfile.magazineCapacity("bolter"),
+                welcome.getConfig().getPrimary().getMagazineSize());
+        assertEquals(WeaponProfile.reloadTicks("bolter"),
+                welcome.getConfig().getPrimary().getReloadTicks());
+        assertEquals(0, welcome.getConfig().getSecondary().getMagazineSize(),
+                "melee has no magazine");
+    }
+
+    @Test
+    void snapshotCarriesMaxHealthAndLiveMagazine() throws Exception {
+        spawn(0, 1);
+        com.coop.platformer.sim.PlayerState p = simulation.player(0);
+        p.maxHealth = 180;
+        p.primaryId = "bolter";
+        p.primaryMag = 4;
+        p.primaryReload = 0;
+        p.hasSecondary = true;
+        p.secondaryId = "las_pistol";
+        p.secondaryMag = 7;
+        p.secondaryReload = 30;
+        GameProto.Snapshot snapshot = parse(FrameEncoder.encodeSnapshot(sink, simulation, 1, 7))
+                .getSnapshot();
+        GameProto.EntityState e = snapshot.getEntities(0);
+        assertEquals(180, e.getMaxHealth(), "max health rides the player entity");
+        assertEquals(4, e.getPrimaryMag());
+        assertEquals(0, e.getPrimaryMagReload());
+        assertEquals(7, e.getSecondaryMag());
+        assertEquals(30, e.getSecondaryMagReload());
+    }
+
+    @Test
+    void updateEmitsWhenOnlyMaxHealthChanges() throws Exception {
+        spawn(0, 1);
+        PlayerLink link = newLink(0, 1);
+        link.resetBaseline(simulation);
+        simulation.player(0).maxHealth = 180;
+        GameProto.SnapshotUpdate update = parse(FrameEncoder.encodeUpdate(sink, simulation, link, 10))
+                .getUpdate();
+        assertEquals(1, update.getEntitiesCount(), "a max-health change is a real delta");
+        assertEquals(180, update.getEntities(0).getMaxHealth());
+    }
+
+    @Test
     void welcomeCarriesConfigAndWorld() throws Exception {
         CharacterConfig config = ConfigFactory.build(ConfigFactory.seedFor(1, 1, "bot"));
         GameProto.Welcome welcome = parse(FrameEncoder.encodeWelcome(sink, 1, config, world, 5, 1000, 0))

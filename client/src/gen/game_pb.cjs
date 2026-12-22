@@ -2706,6 +2706,8 @@ $root.coopgame = (function() {
          * @property {number|null} [damagePermille] WeaponSlot damagePermille
          * @property {number|null} [ratePermille] WeaponSlot ratePermille
          * @property {boolean|null} [autoFire] WeaponSlot autoFire
+         * @property {number|null} [magazineSize] WeaponSlot magazineSize
+         * @property {number|null} [reloadTicks] WeaponSlot reloadTicks
          */
 
         /**
@@ -2772,6 +2774,22 @@ $root.coopgame = (function() {
         WeaponSlot.prototype.autoFire = false;
 
         /**
+         * WeaponSlot magazineSize.
+         * @member {number} magazineSize
+         * @memberof coopgame.WeaponSlot
+         * @instance
+         */
+        WeaponSlot.prototype.magazineSize = 0;
+
+        /**
+         * WeaponSlot reloadTicks.
+         * @member {number} reloadTicks
+         * @memberof coopgame.WeaponSlot
+         * @instance
+         */
+        WeaponSlot.prototype.reloadTicks = 0;
+
+        /**
          * Creates a new WeaponSlot instance using the specified properties.
          * @function create
          * @memberof coopgame.WeaponSlot
@@ -2811,6 +2829,10 @@ $root.coopgame = (function() {
                 writer.uint32(/* id 5, wireType 0 =*/40).sint32(message.ratePermille);
             if (message.autoFire != null && Object.hasOwnProperty.call(message, "autoFire"))
                 writer.uint32(/* id 6, wireType 0 =*/48).bool(message.autoFire);
+            if (message.magazineSize != null && Object.hasOwnProperty.call(message, "magazineSize"))
+                writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.magazineSize);
+            if (message.reloadTicks != null && Object.hasOwnProperty.call(message, "reloadTicks"))
+                writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.reloadTicks);
             return writer;
         };
 
@@ -2885,6 +2907,14 @@ $root.coopgame = (function() {
                         message.autoFire = reader.bool();
                         break;
                     }
+                case 7: {
+                        message.magazineSize = reader.uint32();
+                        break;
+                    }
+                case 8: {
+                        message.reloadTicks = reader.uint32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7, long);
                     break;
@@ -2947,6 +2977,12 @@ $root.coopgame = (function() {
             if (message.autoFire != null && Object.hasOwnProperty.call(message, "autoFire"))
                 if (typeof message.autoFire !== "boolean")
                     return "autoFire: boolean expected";
+            if (message.magazineSize != null && Object.hasOwnProperty.call(message, "magazineSize"))
+                if (!$util.isInteger(message.magazineSize))
+                    return "magazineSize: integer expected";
+            if (message.reloadTicks != null && Object.hasOwnProperty.call(message, "reloadTicks"))
+                if (!$util.isInteger(message.reloadTicks))
+                    return "reloadTicks: integer expected";
             return null;
         };
 
@@ -2980,6 +3016,10 @@ $root.coopgame = (function() {
                 message.ratePermille = object.ratePermille | 0;
             if (object.autoFire != null)
                 message.autoFire = Boolean(object.autoFire);
+            if (object.magazineSize != null)
+                message.magazineSize = object.magazineSize >>> 0;
+            if (object.reloadTicks != null)
+                message.reloadTicks = object.reloadTicks >>> 0;
             return message;
         };
 
@@ -3007,6 +3047,8 @@ $root.coopgame = (function() {
                 object.damagePermille = 0;
                 object.ratePermille = 0;
                 object.autoFire = false;
+                object.magazineSize = 0;
+                object.reloadTicks = 0;
             }
             if (message.weaponId != null && Object.hasOwnProperty.call(message, "weaponId"))
                 object.weaponId = message.weaponId;
@@ -3020,6 +3062,10 @@ $root.coopgame = (function() {
                 object.ratePermille = message.ratePermille;
             if (message.autoFire != null && Object.hasOwnProperty.call(message, "autoFire"))
                 object.autoFire = message.autoFire;
+            if (message.magazineSize != null && Object.hasOwnProperty.call(message, "magazineSize"))
+                object.magazineSize = message.magazineSize;
+            if (message.reloadTicks != null && Object.hasOwnProperty.call(message, "reloadTicks"))
+                object.reloadTicks = message.reloadTicks;
             return object;
         };
 
@@ -4179,6 +4225,11 @@ $root.coopgame = (function() {
          * @property {boolean|null} [corpseFading] EntityState corpseFading
          * @property {boolean|null} [corpseFalling] EntityState corpseFalling
          * @property {number|null} [particleType] EntityState particleType
+         * @property {number|null} [primaryMag] EntityState primaryMag
+         * @property {number|null} [primaryMagReload] EntityState primaryMagReload
+         * @property {number|null} [secondaryMag] EntityState secondaryMag
+         * @property {number|null} [secondaryMagReload] EntityState secondaryMagReload
+         * @property {number|null} [maxHealth] EntityState maxHealth
          */
 
         /**
@@ -4325,6 +4376,46 @@ $root.coopgame = (function() {
         EntityState.prototype.particleType = 0;
 
         /**
+         * EntityState primaryMag.
+         * @member {number} primaryMag
+         * @memberof coopgame.EntityState
+         * @instance
+         */
+        EntityState.prototype.primaryMag = 0;
+
+        /**
+         * EntityState primaryMagReload.
+         * @member {number} primaryMagReload
+         * @memberof coopgame.EntityState
+         * @instance
+         */
+        EntityState.prototype.primaryMagReload = 0;
+
+        /**
+         * EntityState secondaryMag.
+         * @member {number} secondaryMag
+         * @memberof coopgame.EntityState
+         * @instance
+         */
+        EntityState.prototype.secondaryMag = 0;
+
+        /**
+         * EntityState secondaryMagReload.
+         * @member {number} secondaryMagReload
+         * @memberof coopgame.EntityState
+         * @instance
+         */
+        EntityState.prototype.secondaryMagReload = 0;
+
+        /**
+         * EntityState maxHealth.
+         * @member {number} maxHealth
+         * @memberof coopgame.EntityState
+         * @instance
+         */
+        EntityState.prototype.maxHealth = 0;
+
+        /**
          * Creates a new EntityState instance using the specified properties.
          * @function create
          * @memberof coopgame.EntityState
@@ -4384,6 +4475,16 @@ $root.coopgame = (function() {
                 writer.uint32(/* id 15, wireType 0 =*/120).bool(message.corpseFalling);
             if (message.particleType != null && Object.hasOwnProperty.call(message, "particleType"))
                 writer.uint32(/* id 16, wireType 0 =*/128).uint32(message.particleType);
+            if (message.primaryMag != null && Object.hasOwnProperty.call(message, "primaryMag"))
+                writer.uint32(/* id 17, wireType 0 =*/136).uint32(message.primaryMag);
+            if (message.primaryMagReload != null && Object.hasOwnProperty.call(message, "primaryMagReload"))
+                writer.uint32(/* id 18, wireType 0 =*/144).uint32(message.primaryMagReload);
+            if (message.secondaryMag != null && Object.hasOwnProperty.call(message, "secondaryMag"))
+                writer.uint32(/* id 19, wireType 0 =*/152).uint32(message.secondaryMag);
+            if (message.secondaryMagReload != null && Object.hasOwnProperty.call(message, "secondaryMagReload"))
+                writer.uint32(/* id 20, wireType 0 =*/160).uint32(message.secondaryMagReload);
+            if (message.maxHealth != null && Object.hasOwnProperty.call(message, "maxHealth"))
+                writer.uint32(/* id 21, wireType 0 =*/168).sint32(message.maxHealth);
             return writer;
         };
 
@@ -4498,6 +4599,26 @@ $root.coopgame = (function() {
                         message.particleType = reader.uint32();
                         break;
                     }
+                case 17: {
+                        message.primaryMag = reader.uint32();
+                        break;
+                    }
+                case 18: {
+                        message.primaryMagReload = reader.uint32();
+                        break;
+                    }
+                case 19: {
+                        message.secondaryMag = reader.uint32();
+                        break;
+                    }
+                case 20: {
+                        message.secondaryMagReload = reader.uint32();
+                        break;
+                    }
+                case 21: {
+                        message.maxHealth = reader.sint32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7, long);
                     break;
@@ -4610,6 +4731,21 @@ $root.coopgame = (function() {
             if (message.particleType != null && Object.hasOwnProperty.call(message, "particleType"))
                 if (!$util.isInteger(message.particleType))
                     return "particleType: integer expected";
+            if (message.primaryMag != null && Object.hasOwnProperty.call(message, "primaryMag"))
+                if (!$util.isInteger(message.primaryMag))
+                    return "primaryMag: integer expected";
+            if (message.primaryMagReload != null && Object.hasOwnProperty.call(message, "primaryMagReload"))
+                if (!$util.isInteger(message.primaryMagReload))
+                    return "primaryMagReload: integer expected";
+            if (message.secondaryMag != null && Object.hasOwnProperty.call(message, "secondaryMag"))
+                if (!$util.isInteger(message.secondaryMag))
+                    return "secondaryMag: integer expected";
+            if (message.secondaryMagReload != null && Object.hasOwnProperty.call(message, "secondaryMagReload"))
+                if (!$util.isInteger(message.secondaryMagReload))
+                    return "secondaryMagReload: integer expected";
+            if (message.maxHealth != null && Object.hasOwnProperty.call(message, "maxHealth"))
+                if (!$util.isInteger(message.maxHealth))
+                    return "maxHealth: integer expected";
             return null;
         };
 
@@ -4721,6 +4857,16 @@ $root.coopgame = (function() {
                 message.corpseFalling = Boolean(object.corpseFalling);
             if (object.particleType != null)
                 message.particleType = object.particleType >>> 0;
+            if (object.primaryMag != null)
+                message.primaryMag = object.primaryMag >>> 0;
+            if (object.primaryMagReload != null)
+                message.primaryMagReload = object.primaryMagReload >>> 0;
+            if (object.secondaryMag != null)
+                message.secondaryMag = object.secondaryMag >>> 0;
+            if (object.secondaryMagReload != null)
+                message.secondaryMagReload = object.secondaryMagReload >>> 0;
+            if (object.maxHealth != null)
+                message.maxHealth = object.maxHealth | 0;
             return message;
         };
 
@@ -4758,6 +4904,11 @@ $root.coopgame = (function() {
                 object.corpseFading = false;
                 object.corpseFalling = false;
                 object.particleType = 0;
+                object.primaryMag = 0;
+                object.primaryMagReload = 0;
+                object.secondaryMag = 0;
+                object.secondaryMagReload = 0;
+                object.maxHealth = 0;
             }
             if (message.entityId != null && Object.hasOwnProperty.call(message, "entityId"))
                 object.entityId = message.entityId;
@@ -4791,6 +4942,16 @@ $root.coopgame = (function() {
                 object.corpseFalling = message.corpseFalling;
             if (message.particleType != null && Object.hasOwnProperty.call(message, "particleType"))
                 object.particleType = message.particleType;
+            if (message.primaryMag != null && Object.hasOwnProperty.call(message, "primaryMag"))
+                object.primaryMag = message.primaryMag;
+            if (message.primaryMagReload != null && Object.hasOwnProperty.call(message, "primaryMagReload"))
+                object.primaryMagReload = message.primaryMagReload;
+            if (message.secondaryMag != null && Object.hasOwnProperty.call(message, "secondaryMag"))
+                object.secondaryMag = message.secondaryMag;
+            if (message.secondaryMagReload != null && Object.hasOwnProperty.call(message, "secondaryMagReload"))
+                object.secondaryMagReload = message.secondaryMagReload;
+            if (message.maxHealth != null && Object.hasOwnProperty.call(message, "maxHealth"))
+                object.maxHealth = message.maxHealth;
             return object;
         };
 

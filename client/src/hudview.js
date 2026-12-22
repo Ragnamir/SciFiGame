@@ -40,6 +40,7 @@ export class HudView {
     this.container.addChild(this.root);
 
     this.rosterRows = [];
+    this.staticChildren = new Set();
     this.markerLayer = new Container();
     this.toastLayer = new Container();
     this.minimapLayer = new Container();
@@ -63,14 +64,21 @@ export class HudView {
     this.height = height;
   }
 
+  /** Drop the drawables `drawStatic` builds each frame (roster, self pill, magazine). */
   clearAll() {
-    for (const row of this.rosterRows) {
-      for (const drawable of row.drawables) {
-        if (drawable?.destroy) drawable.destroy();
-        if (drawable?.parent) drawable.parent.removeChild(drawable);
-      }
+    for (const drawable of this.staticChildren) {
+      if (drawable?.parent) drawable.parent.removeChild(drawable);
+      drawable?.destroy?.();
     }
+    this.staticChildren.clear();
     this.rosterRows = [];
+  }
+
+  /** Track a per-frame drawable on the root so the next frame can replace it. */
+  _addStatic(drawable) {
+    this.root.addChild(drawable);
+    this.staticChildren.add(drawable);
+    return drawable;
   }
 
   /** Draw the roster bars, health bar, and minimap background once per resize/frames. */
@@ -84,7 +92,7 @@ export class HudView {
       // panel
       const panel = new Graphics();
       panel.roundRect(10, y, 232, 26, 5).fill({ color: PANEL, alpha: BG_ALPHA });
-      this.root.addChild(panel);
+      this._addStatic(panel);
       drawables.push(panel);
       // health bar backing + fill
       const bg = new Graphics();
@@ -92,13 +100,13 @@ export class HudView {
       const frac = Math.max(0, Math.min(1, row.health / Math.max(1, row.maxHealth)));
       const fg = new Graphics();
       if (frac > 0) fg.rect(20, y + 9, 112 * frac, 8).fill({ color: BAR_FG });
-      this.root.addChild(bg);
-      this.root.addChild(fg);
+      this._addStatic(bg);
+      this._addStatic(fg);
       drawables.push(bg, fg);
       // label
       const label = this.textFactory(`${row.isMe ? '▸' : ' '}${row.name}`, {});
       label.setPosition(140, y + 5);
-      this.root.addChild(label);
+      this._addStatic(label);
       drawables.push(label);
       this.rosterRows.push({ ...row, drawables });
       y += 30;
@@ -113,19 +121,20 @@ export class HudView {
       .fill({ color: BAR_FG });
     const hpText = this.textFactory(`${Math.round(sf * 100)}%`, {});
     hpText.setPosition(18, this.height - 31);
-    this.root.addChild(bgSelf);
-    this.root.addChild(fgSelf);
-    this.root.addChild(hpText);
+    this._addStatic(bgSelf);
+    this._addStatic(fgSelf);
+    this._addStatic(hpText);
 
-    // Stage 9 "own magazine": the equipped weapon names below the health pill.
-    // The server exposes no ammo counter (refire is cooldown-driven), so this
-    // renders the truth it does have — the weapon labels + fire pattern.
-    const mag = hud.magazine(state.self?.config);
+    // Stage 9 "own magazine": the live rounds/reload of the equipped channels
+    // below the health pill, straight from the server entity.  A channel with
+    // no magazine keeps the plain weapon label.
+    const mag = hud.magazine(state.self?.config, state.selfEntity?.() ?? null);
     let magY = this.height - 14;
     for (const w of mag) {
-      const lab = this.textFactory(w.label, { fill: 0x8aafc8, fontSize: 10 });
+      const color = w.reloading ? 0xffc540 : (w.mag === 0 ? 0xff6b6b : 0x8aafc8);
+      const lab = this.textFactory(w.text, { fill: color, fontSize: 10 });
       lab.setPosition(14, magY);
-      this.root.addChild(lab);
+      this._addStatic(lab);
       magY -= 14;
     }
 

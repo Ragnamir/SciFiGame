@@ -27,6 +27,8 @@ import {
   floorDiv,
   AIM_OFFSET_MAX_FRACTION_X,
   AIM_OFFSET_MAX_FRACTION_Y,
+  STATE_DOWNED,
+  STATE_CORPSE,
 } from './constants.js';
 
 // Base zoom-out floor (TBD-2 reserves zoom-out, capped here).
@@ -143,8 +145,11 @@ export function planCameraTarget(players, vw, vh, opts = {}) {
   const fw = vw / zoom;
   const fh = vh / zoom;
 
-  // Horizontal: centre between the furthest players.
-  const targetCx0 = (minX + maxX) / 2;
+  // Horizontal: centroid of the living team (PLAN §Этап 9 "камера по центру
+  // масс").  A midpoint of the extreme players would let one lone straggler
+  // drag the camera off the majority; the centroid keeps the team readable,
+  // and the off-screen markers signpost whoever does not fit.
+  const targetCx0 = feetXs.reduce((sum, x) => sum + x, 0) / feetXs.length;
 
   // Vertical: park the ground line at GROUND_SCREEN_FRACTION of the viewport
   // height, unless keeping every body (feet to head) inside the frame pulls
@@ -192,15 +197,94 @@ export function planCameraTarget(players, vw, vh, opts = {}) {
 /**
  * Decide whether the local player needs the catch-up assist (TBD-1) and what
  * direction to nudge.  `viewLeft/viewRight` are world px of the visible
- * frame; returns `0` (no assist) or `1/-1` (push foreward/backward).
+ * frame; returns `0` (no assist) or `1/-1` (push forward/backward).
+ *
+ * Hysteresis: the assist starts once the player is `CATCHUP_MARGIN_PX`
+ * beyond an edge and only releases after the player is `CATCHUP_RELEASE_PX`
+ * inside the frame.  That stops the last-pixel oscillation on the edge.
+ * Downed/corpse bodies never boost.
  */
-export function catchUpDirection(playerPx, viewLeft, viewRight) {
-  if (!playerPx) return 0;
-  if (playerPx < viewLeft - CATCHUP_MARGIN_PX) return 1;
-  if (playerPx > viewRight + CATCHUP_MARGIN_PX) return -1;
-  if (playerPx < viewLeft) return 1;             // just off, nudge in
-  if (playerPx > viewRight) return -1;
+export function catchUpDirection(playerPx, viewLeft, viewRight, opts = {}) {
+  if (playerPx == null) return 0;
+  const state = opts.state;
+  if (state === STATE_DOWNED || state === STATE_CORPSE) return 0;
+  const activeDir = opts.activeDir ?? 0;
+  // Start only once the player is beyond the follow margin of an edge.  A
+  // player just outside the frame is not yet armed, so the assist cannot
+  // chatter at the edge.
+  if (playerPx <= viewLeft - CATCHUP_MARGIN_PX) return 1;
+  if (playerPx >= viewRight + CATCHUP_MARGIN_PX) return -1;
+  // Once active it keeps pushing until the player is RELEASE px inside the
+  // frame (hysteresis).
+  if (activeDir > 0) {
+    return playerPx >= viewLeft + CATCHUP_RELEASE_PX ? 0 : 1;
+  }
+  if (activeDir < 0) {
+    return playerPx <= viewRight - CATCHUP_RELEASE_PX ? 0 : -1;
+  }
   return 0;
+}
+
+/** A stuck player must not walk the assist into a wall forever. */
+export const CATCHUP_STALL_TICKS = 45;
+export const CATCHUP_COOLDOWN_TICKS = 30;
+
+/**
+ * Stateful TBD-1 assist for the local player.  Combines the start/release
+ * hysteresis above with a stall guard: if the player is pressing toward the
+ * frame but makes no horizontal progress for `CATCHUP_STALL_TICKS` (blocked
+ * by a wall), the assist rests for `CATCHUP_COOLDOWN_TICKS` instead of
+ * holding into the wall forever.
+ */
+export class CatchUpAssist {
+  constructor(opts = {}) {
+    this.stallTicks = opts.stallTicks ?? CATCHUP_STALL_TICKS;
+    this.cooldownTicks = opts.cooldownTicks ?? CATCHUP_COOLDOWN_TICKS;
+    this.dir = 0;
+    this.lastPx = null;
+    this.stalledTicks = 0;
+    this.cooldownLeft = 0;
+  }
+
+  reset() {
+    this.dir = 0;
+    this.lastPx = null;
+    this.stalledTicks = 0;
+    this.cooldownLeft = 0;
+  }
+
+  update(playerPx, viewLeft, viewRight, opts = {}) {
+    const state = opts.state;
+    if (playerPx == null || state === STATE_DOWNED || state === STATE_CORPSE) {
+      this.reset();
+      return 0;
+    }
+    if (this.cooldownLeft > 0) {
+      this.cooldownLeft--;
+      this.lastPx = playerPx;
+      this.dir = 0;
+      return 0;
+    }
+    if (this.dir !== 0 && this.lastPx != null
+        && Math.abs(playerPx - this.lastPx) < 0.5) {
+      if (++this.stalledTicks >= this.stallTicks) {
+        this.dir = 0;
+        this.stalledTicks = 0;
+        this.lastPx = playerPx;
+        // The trigger tick is the first resting tick of the cooldown.
+        this.cooldownLeft = Math.max(0, this.cooldownTicks - 1);
+        return 0;
+      }
+    } else {
+      this.stalledTicks = 0;
+    }
+    this.lastPx = playerPx;
+    this.dir = catchUpDirection(playerPx, viewLeft, viewRight, {
+      state,
+      activeDir: this.dir,
+    });
+    return this.dir;
+  }
 }
 
 /** World bounds helpers for the HUD minimap & sanity checks. */
@@ -218,4 +302,4 @@ export function worldMaxXForSection(last) {
 
 export { TILE_SUB };
 
-export default { Camera, planCameraTarget, catchUpDirection };
+export default { Camera, planCameraTarget, catchUpDirection, CatchUpAssist };

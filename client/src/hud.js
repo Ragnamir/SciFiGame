@@ -8,7 +8,7 @@
  * so being outside the view is never hidden.
  */
 
-import { MAX_PLAYERS } from './constants.js';
+import { MAX_PLAYERS, TICK_HZ } from './constants.js';
 
 export const EVENT_NAMES = {
   1: 'player joined',
@@ -38,7 +38,8 @@ export class Hud {
     this.toastId = 0;
     this.maxToasts = opts.maxToasts ?? 4;
     this.toastLifetimeMs = opts.toastLifetimeMs ?? 5000;
-    this.offscreenTtlMs = opts.offscreenTtlMs ?? 4000;
+    // Server tick rate, used to turn the wire's reload-ticks into seconds.
+    this.tickHz = opts.tickHz ?? TICK_HZ;
     this.selfPlayerId = null;
     this.now = opts.now ?? Date.now;
     /**
@@ -73,6 +74,7 @@ export class Hud {
       } else if (!downed) {
         this.downedSince.delete(playerId);
       }
+      const maxHealth = e.maxHealth > 0 ? e.maxHealth : this.baseHealth;
       const downedMs = downed ? nowMs - (this.downedSince.get(playerId) ?? nowMs) : 0;
       const row = {
         index: idx,
@@ -80,12 +82,12 @@ export class Hud {
         isMe,
         name: e.name || `P${playerId}`,
         health: e.health ?? 0,
-        maxHealth: this.baseHealth,
+        maxHealth,
         state: e.state, // alive/vault/downed/corpse enum
         dead: e.state === 3,
         downed: e.state === 2,
         downedMs, // elapsed since first sight of DOWNED (medic-timer prep)
-        healing: e.health > 0 && e.health < this.baseHealth,
+        healing: e.health > 0 && e.health < maxHealth,
       };
       rows.push(row);
     }
@@ -96,7 +98,8 @@ export class Hud {
   selfHealth(state) {
     const me = state.selfEntity();
     if (!me) return 1;
-    return Math.max(0, Math.min(1, (me.health ?? 0) / this.baseHealth));
+    const maxHealth = me.maxHealth > 0 ? me.maxHealth : this.baseHealth;
+    return Math.max(0, Math.min(1, (me.health ?? 0) / maxHealth));
   }
 
   /**
@@ -112,32 +115,47 @@ export class Hud {
         name: w.displayName,
         twoHanded: !!w.twoHanded,
         auto: !!w.autoFire,
+        // Static magazine shape from CharacterConfig.WeaponSlot; 0 = none.
+        capacity: w.magazineSize ?? 0,
+        reloadTicks: w.reloadTicks ?? 0,
       }));
   }
 
   /**
-   * Magazine readout for the self (Stage 9 "own magazine" display).  The
-   * server exposes no ammo counter (weapons are delivery-type based and
-   * unlimited refired on cooldown), so the HUD shows the equipped weapon
-   * names plus their fire pattern — the part of the "magazine" the client
-   * can truthfully render without inventing server values.
+   * Magazine readout for the self (Stage 9 "own magazine" display).
+   * `config` is the decoded CharacterConfig, `entity` the self player's
+   * EntityState (its primaryMag / primaryMagReload / secondary* fields are the
+   * simulation's live numbers).  Every entry keeps the plain `label`; `text`
+   * is what the HUD prints, and falls back to the label when the channel has
+   * no magazine (melee, shield) or the entity has not arrived yet.
    */
-  magazine(config) {
-    return this.weapons(config).map((w) => ({
-      name: w.name,
-      auto: w.auto,
-      twoHanded: w.twoHanded,
-      label: `${w.name}${w.auto ? ' (auto)' : ''}`,
-    }));
-  }
-
-  /** Seconds a player has been downed (medic-timer prep), or 0 when up. */
-  downedElapsed(state, playerId, nowMs = this.now()) {
-    const e = state.players.has(playerId) ? state.entities.get(state.players.get(playerId)) : null;
-    if (!e || e.state !== 2) return 0;
-    const since = this.downedSince.get(playerId) ?? nowMs;
-    this.downedSince.set(playerId, since);
-    return Math.max(0, nowMs - since) / 1000;
+  magazine(config, entity) {
+    const channels = ['primary', 'secondary'];
+    return this.weapons(config).map((w, i) => {
+      const ch = channels[i];
+      const label = `${w.name}${w.auto ? ' (auto)' : ''}`;
+      const mag = entity?.[`${ch}Mag`];
+      const reloadTicks = entity?.[`${ch}MagReload`] ?? 0;
+      const hasMagazine = w.capacity > 0 && mag != null;
+      const reloading = hasMagazine && reloadTicks > 0;
+      let text = label;
+      if (hasMagazine) {
+        text = reloading
+          ? `${w.name} reload ${(reloadTicks / this.tickHz).toFixed(1)}s`
+          : `${w.name} ${mag}/${w.capacity}`;
+      }
+      return {
+        name: w.name,
+        auto: w.auto,
+        twoHanded: w.twoHanded,
+        label,
+        text,
+        capacity: w.capacity,
+        mag: hasMagazine ? mag : null,
+        reloadTicks: hasMagazine ? reloadTicks : 0,
+        reloading,
+      };
+    });
   }
 
   /**

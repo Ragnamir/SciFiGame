@@ -5,6 +5,7 @@ import com.coop.platformer.proto.GameProto;
 import com.coop.platformer.sim.CharacterConfig;
 import com.coop.platformer.sim.Platform;
 import com.coop.platformer.sim.Section;
+import com.coop.platformer.sim.WeaponProfile;
 import com.coop.platformer.sim.World;
 
 /**
@@ -68,13 +69,18 @@ public final class ProtoMapper {
     }
 
     private static GameProto.WeaponSlot weapon(CharacterConfig.Weapon weapon) {
-        return GameProto.WeaponSlot.newBuilder()
+        GameProto.WeaponSlot.Builder builder = GameProto.WeaponSlot.newBuilder()
                 .setWeaponId(weapon.id())
                 .setDisplayName(weapon.displayName())
                 .setTwoHanded(weapon.twoHanded())
                 .setAutoFire(weapon.autoFire())
                 .setDamagePermille(weapon.damagePermille())
-                .setRatePermille(weapon.ratePermille())
-                .build();
+                .setRatePermille(weapon.ratePermille());
+        int magazine = WeaponProfile.magazineCapacity(weapon.id());
+        if (magazine > 0) {
+            builder.setMagazineSize(magazine)
+                    .setReloadTicks(WeaponProfile.reloadTicks(weapon.id()));
+        }
+        return builder.build();
     }
 }

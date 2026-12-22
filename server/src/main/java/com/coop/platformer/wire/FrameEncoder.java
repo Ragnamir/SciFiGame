@@ -8,6 +8,7 @@ import com.coop.platformer.sim.PlayerState;
 import com.coop.platformer.sim.Projectile;
 import com.coop.platformer.sim.Section;
 import com.coop.platformer.sim.Simulation;
+import com.coop.platformer.sim.WeaponProfile;
 import com.coop.platformer.sim.World;
 import java.nio.charset.StandardCharsets;
 
@@ -50,6 +51,11 @@ public final class FrameEncoder {
     private static final int ENTITY_CORPSE_FADING = 14;
     private static final int ENTITY_CORPSE_FALLING = 15;
     private static final int ENTITY_PARTICLE_TYPE = 16;
+    private static final int ENTITY_PRIMARY_MAG = 17;
+    private static final int ENTITY_PRIMARY_MAG_RELOAD = 18;
+    private static final int ENTITY_SECONDARY_MAG = 19;
+    private static final int ENTITY_SECONDARY_MAG_RELOAD = 20;
+    private static final int ENTITY_MAX_HEALTH = 21;
 
     /**
      * Precomputed UTF-8 of the race/role ids: the tick writes them with
@@ -207,10 +213,24 @@ public final class FrameEncoder {
         sink.uint32(ENTITY_STATE, player.state);
         sink.sint32(ENTITY_FACING, player.facing);
         sink.sint32(ENTITY_HEALTH, player.health);
+        sink.sint32(ENTITY_MAX_HEALTH, player.maxHealth);
         sink.uint32(ENTITY_PLAYER, player.playerId);
         sink.uint32(ENTITY_INPUT_SEQ, player.lastInputSeq);
         if (player.crouching) {
             sink.bool(ENTITY_CROUCH, true);
+        }
+        // Live magazine state.  Both numbers are always written for a channel
+        // that has a magazine: "0 rounds" during a reload and "0 ticks left"
+        // are real values, and the client merges deltas, so an omitted field
+        // would leave a stale counter on screen.  Melee/shield channels write
+        // nothing.
+        if (WeaponProfile.magazineCapacity(player.primaryId) > 0) {
+            sink.uint32(ENTITY_PRIMARY_MAG, player.primaryMag);
+            sink.uint32(ENTITY_PRIMARY_MAG_RELOAD, player.primaryReload);
+        }
+        if (player.hasSecondary && WeaponProfile.magazineCapacity(player.secondaryId) > 0) {
+            sink.uint32(ENTITY_SECONDARY_MAG, player.secondaryMag);
+            sink.uint32(ENTITY_SECONDARY_MAG_RELOAD, player.secondaryReload);
         }
         sink.endNested(entity);
     }
@@ -345,6 +365,13 @@ public final class FrameEncoder {
         sink.sint32(5, weapon.ratePermille());
         if (weapon.autoFire()) {
             sink.bool(6, true);
+        }
+        // Static magazine shape so the HUD can print "rounds / capacity" and a
+        // reload countdown without duplicating the server's weapon table.
+        int mag = WeaponProfile.magazineCapacity(weapon.id());
+        if (mag > 0) {
+            sink.uint32(7, mag);
+            sink.uint32(8, WeaponProfile.reloadTicks(weapon.id()));
         }
     }
 

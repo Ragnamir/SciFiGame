@@ -87,6 +87,11 @@ message WeaponSlot {
   // True when the firing pattern is hold-to-fire (auto).  The pattern is a
   // weapon property, never a client flag.
   bool auto_fire = 6;
+  // Shots a full magazine holds (0 = no magazine, unlimited refire on
+  // cooldown).  Static per weapon, so it rides the config, not the entity.
+  uint32 magazine_size = 7;
+  // Ticks a reload takes to refill the magazine (0 = none).
+  uint32 reload_ticks = 8;
 }
 
 message StatBlock {
@@ -170,6 +175,19 @@ message EntityState {
   // Present only for KIND_PARTICLE: the particle kind (0 blood, 1 spark,
   // 2 debris) so the client can pick a small primitive per family.
   uint32 particle_type = 16;
+  // Present only for KIND_PLAYER (Stage 9 HUD): live magazine state.  Both
+  // fields of an equipped magazine channel are always written (a zero is a
+  // real value — empty magazine, reload finished), so the client's entity
+  // merge never keeps a stale counter.  Channels without a magazine write
+  // nothing.  Capacity and reload length are static and ride the config.
+  uint32 primary_mag = 17;
+  uint32 primary_mag_reload = 18;
+  uint32 secondary_mag = 19;
+  uint32 secondary_mag_reload = 20;
+  // Present only for KIND_PLAYER: the player's maximum health.  Archetype
+  // health is jittered (+/-30%) and the terminator pool is larger, so the
+  // HUD cannot scale bars from a single client-side constant.
+  sint32 max_health = 21;
 }
 
 message Snapshot {

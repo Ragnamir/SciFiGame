@@ -15,7 +15,7 @@ import { Application, Text, TextureSource } from 'pixi.js';
 import { NetClient } from './network.js';
 import { InputSampler } from './input.js';
 import { GameState } from './state.js';
-import { Camera, planCameraTarget, catchUpDirection, subToPx } from './camera.js';
+import { Camera, planCameraTarget, CatchUpAssist, subToPx } from './camera.js';
 import { SceneRenderer } from './renderer.js';
 import { Hud } from './hud.js';
 import { HudView } from './hudview.js';
@@ -43,6 +43,7 @@ export class Stage9Boot {
     this.httpBase = opts.httpBase || '/';
     this.net = new NetClient({ httpBase: this.httpBase });
     this.input = new InputSampler();
+    this.catchUp = new CatchUpAssist();
     this.state = new GameState();
     this.hud = new Hud({});
     this.audio = new AudioBus();
@@ -242,7 +243,9 @@ export class Stage9Boot {
     if (me && this.camera) {
       const view = this.camera.viewWorld();
       const px = subToPx(me.pos.x);
-      const dir = catchUpDirection(px, this.camera.cx - view.w / 2, this.camera.cx + view.w / 2);
+      const dir = this.catchUp.update(px,
+        this.camera.cx - view.w / 2, this.camera.cx + view.w / 2,
+        { state: me.state });
       sample = this.input.withDirection(sample, dir);
     }
     if (this.net.isOpen() && this.state.self) {
