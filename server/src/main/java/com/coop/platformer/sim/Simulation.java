@@ -212,9 +212,10 @@ public final class Simulation {
             if (!p.vaulting()) {
                 p.velY -= GameConstants.GRAVITY_SUB_PER_TICK2;
             }
-            // The burst only pushes while airborne; a grounded body keeps its
+            // The burst only pushes while airborne and the jump button is held:
+            // a released button stops the burn, and a grounded body keeps its
             // fuel full and must not hover off the deck on a held button.
-            if (p.jetFuel > 0 && !p.grounded) {
+            if (p.jetFuel > 0 && !p.grounded && jumpPressed) {
                 p.velY += GameConstants.JET_THRUST_SUB_PER_TICK2;
                 if (p.velY > GameConstants.JET_MAX_VEL_SUB_PER_TICK) {
                     p.velY = GameConstants.JET_MAX_VEL_SUB_PER_TICK;

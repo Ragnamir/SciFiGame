@@ -116,6 +116,39 @@ class Stage4MechanicsTest {
         return peak;
     }
 
+    /**
+     * Regression: a jetpack must not keep burning after the jump button is
+     * released.  Tapping jump once used to leave the fuel at full, so the
+     * thrust gate (fuel &gt; 0 &amp;&amp; airborne) held forever and the body
+     * climbed out of the world at the jet speed clamp.
+     */
+    @Test
+    void releasedJumpButtonStopsTheJetAndTheBodyLandsBack() {
+        Simulation sim = new Simulation(World.generate(12));
+        sim.spawn(0, 1, rancevik());
+        PlayerState p = sim.player(0);
+        assertTrue(p.hasJet);
+
+        // One tick of jump: the rising edge starts the leap, then release.
+        sim.applyInput(0, 1, 0, 0, Simulation.Buttons.JUMP);
+        sim.step();
+        int fuelAfterTap = p.jetFuel;
+        int peak = p.posY;
+        for (int i = 0; i < 90; i++) {
+            sim.applyInput(0, 2 + i, 0, 0, 0);
+            sim.step();
+            peak = Math.max(peak, p.posY);
+            if (!p.grounded) {
+                assertEquals(fuelAfterTap, p.jetFuel,
+                        "a released button must not burn fuel tick " + i);
+            }
+        }
+        assertTrue(p.grounded, "the body lands back once the button is released");
+        assertTrue(peak < GameConstants.JUMP_HEAVY_PX * GameConstants.SUBPIXELS_PER_PIXEL,
+                "a released jet cannot climb into jet range, got "
+                        + (peak / GameConstants.SUBPIXELS_PER_PIXEL) + " px");
+    }
+
     @Test
     void vaultClimbsATileHighCurbAndLandsOnTop() {
         World world = World.generate(16);
