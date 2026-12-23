@@ -1,0 +1,146 @@
+{
+  "race": "undying",
+  "role": "shield",
+  "style_reference": "/mnt/f/AI-stuff/Sci-Fi_Game/project/refs/style origins/undead.jpg",
+  "style_name": "undead",
+  "example_sheet": "/mnt/f/AI-stuff/Sci-Fi_Game/project/refs/rebels/shield_sheet.jpg",
+  "target_size": [
+    1024,
+    1024
+  ],
+  "layout": {
+    "rows": [
+      {
+        "y": [
+          0.0,
+          0.3
+        ],
+        "slots": [
+          {
+            "id": "run_1",
+            "class": "body"
+          },
+          {
+            "id": "run_2",
+            "class": "body"
+          },
+          {
+            "id": "idle",
+            "class": "body"
+          }
+        ]
+      },
+      {
+        "y": [
+          0.3,
+          0.55
+        ],
+        "slots": [
+          {
+            "id": "attack_lunge",
+            "class": "body"
+          },
+          {
+            "id": "dead",
+            "class": "corpse"
+          }
+        ]
+      },
+      {
+        "y": [
+          0.548,
+          0.72
+        ],
+        "slots": [
+          {
+            "id": "helmet_1",
+            "class": "helmet"
+          },
+          {
+            "id": "helmet_2",
+            "class": "helmet"
+          },
+          {
+            "id": "helmet_3",
+            "class": "helmet"
+          }
+        ]
+      },
+      {
+        "y": [
+          0.72,
+          1.01
+        ],
+        "slots": [
+          {
+            "id": "shield_1",
+            "class": "item"
+          },
+          {
+            "id": "shield_2",
+            "class": "item"
+          },
+          {
+            "id": "shield_3",
+            "class": "item"
+          }
+        ]
+      }
+    ],
+    "canvas": {
+      "body": [
+        48,
+        64
+      ],
+      "dead": [
+        64,
+        48
+      ],
+      "bottom_body": 60,
+      "bottom_dead": 44,
+      "margin": 4
+    },
+    "frames": [
+      "run_1",
+      "run_2",
+      "idle",
+      "attack_lunge",
+      "dead"
+    ],
+    "equipment": "helmet+item",
+    "combos": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "requirements": [
+    "flat uniform neutral-grey background (#272727, luminance ~39), clearly lighter than the near-black ink and measurably separated from it; no gradient, vignette, texture, seam or cast shadow",
+    "one isolated figure per cell, no touching neighbours, no shared outlines",
+    "no cast shadows under the figures; keep the ground clean",
+    "side view, a single pose per cell, figure fully inside its cell",
+    "hard 1px outline, clean posterised flat tones, no anti-aliasing",
+    "limited palette, roughly 5 dominant tones; no photographic detail",
+    "BODY and CORPSE cells show the figure bare-headed with EMPTY hands: draw NO weapon and NO helmet on the body. The weapon is drawn ONLY in its own item cell and the helmet ONLY in its own helmet cell; they are composited onto the body later, so a weapon or helmet baked into a body cell is a defect. Pose the empty hand as if gripping, but leave it empty.",
+    "Arms and empty hands are posed as if gripping an axe haft: two closed fists held close together in front of the torso at chest height, one hand above the other as on a haft, elbows bent. The axe itself is NOT drawn.",
+    "Leg shape is consistent in every standing body frame: the same leg count (two legs for a biped, four for a quadruped), the same joints (hip, knee, ankle, foot) and the same silhouette in every frame; the number of legs and joints must never change between frames; no extra, missing, fused or duplicated limbs."
+  ],
+  "brief": "A gaunt, hunched undying figure with a long spine, narrow waist, heavy shoulders and elongated limbs, its silhouette broken by bone spurs along the back and forearms. The palette is bone white, ash grey, deep charcoal, moss green and a muted olive, with near-black ink for the outline and recesses. The surface reads as dry, cracked bone and shrivelled hide, with green growth creeping over the ribs, shoulder and shins; the mood is patient, brittle and hostile.\n\nFrom the side the standing figure reads as a tall, forward-leaning column at 48x64px, while the corpse reads as a low, wide heap at 64x48px, wider than tall.\n\n- run_1 <body>: mid-stride with the torso pitched forward, one leg driving back and the other reaching ahead, the empty hand trailing low behind the hip with fingers spread; bare-headed, no weapon, no markings on the skull.\n- run_2 <body>: the opposite stride, front knee lifted and rear foot pushing off, the empty hand swung forward at waist height with the palm open; bare-headed, no weapon, no markings on the skull.\n- idle <body>: upright but stooped, weight settled on both feet, shoulders rounded, the empty hand hanging loose at the thigh with curled fingers; bare-headed, no weapon, no markings on the skull.\n- attack_lunge <body>: deep forward lunge with the rear leg extended, torso twisted and the empty hand thrust out ahead at chest height, fingers splayed; bare-headed, no weapon, no markings on the skull.\n- dead <corpse>: collapsed on its side in a low, wide heap, legs folded, one arm flung out and the empty hand open on the ground; bare-headed, no weapon, no markings on the skull.\n- helmet_1 <helmet>: a low, rounded bone-coloured cap with a short brow ridge and a narrow eye slit, seen at three-quarter angle; plain surface, no crest.\n- helmet_2 <helmet>: a taller domed helm with a raised central ridge and cheek guards, tilted slightly; a single moss-green band across the crown.\n- helmet_3 <helmet>: a squat, angular helm with a flared neck guard and a jagged brow, seen from the side; a dark charcoal stripe down the centre.\n- shield_1 <item>: a round bone-white shield with a raised central boss and a chipped rim, angled three-quarter; a single moss-green diagonal band across the face.\n- shield_2 <item>: a round shield ringed with short bone spikes, face-on; a dark charcoal diagonal band and a plain boss.\n- shield_3 <item>: a rectangular slab shield of stacked grey plates with a notched edge, tilted; a muted olive diagonal band across the plates.\n\nEach figure sits alone on a flat neutral-grey field, clearly lighter than the near-black ink, with no gradient, texture, seam or cast shadow, and no neighbouring figure touching it. The rendering is a hard 1px outline with posterised flat tones in about five colours, no anti-aliasing and no text."
+}
