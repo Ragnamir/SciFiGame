@@ -107,10 +107,12 @@ export class Stage9Boot {
     window.addEventListener('resize', () => this._onResize());
 
     // Aim: track the pointer in screen px; the sampler keeps its own aim.
-    this.app.stage.eventMode = 'static';
-    this.app.stage.on('pointermove', (ev) => {
-      this.pointerScreen = { x: ev.global.x, y: ev.global.y };
-    });
+    // A window-level listener is used instead of Pixi stage events because
+    // the stage has no hit area, so `pointermove` on it never fires.
+    this._onPointerMove = (e) => {
+      this.pointerScreen = { x: e.clientX, y: e.clientY };
+    };
+    window.addEventListener('pointermove', this._onPointerMove);
     this.pointerScreen = { x: this.vw / 2, y: this.vh / 2 };
 
     if (this.wsUrl) {
@@ -340,6 +342,7 @@ export class Stage9Boot {
     if (this._timeSyncTimer) clearInterval(this._timeSyncTimer);
     if (this._onContextMenu) window.removeEventListener('contextmenu', this._onContextMenu);
     if (this._onKeyDown) window.removeEventListener('keydown', this._onKeyDown);
+    if (this._onPointerMove) window.removeEventListener('pointermove', this._onPointerMove);
     this.input.detach(window);
     this.net.close();
     this.audio.destroy();

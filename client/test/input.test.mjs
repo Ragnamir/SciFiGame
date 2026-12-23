@@ -82,6 +82,25 @@ test('blur clears all held keys', () => {
   assert.equal(sample.buttons, 0);
 });
 
+test('mouse buttons drive the fire channels', () => {
+  const s = new InputSampler();
+  s._pointerDown({ button: 0, preventDefault() {} });
+  assert.equal(s.sample(0, 0).buttons, BUTTON_FIRE);
+  s._pointerDown({ button: 2, preventDefault() {} });
+  assert.equal(s.sample(0, 0).buttons, BUTTON_FIRE | BUTTON_ALT_FIRE);
+  s._pointerUp({ button: 0 });
+  assert.equal(s.sample(0, 0).buttons, BUTTON_ALT_FIRE);
+  s._pointerUp({ button: 2 });
+  assert.equal(s.sample(0, 0).buttons, 0);
+});
+
+test('blur clears held mouse buttons', () => {
+  const s = new InputSampler();
+  s._pointerDown({ button: 0, preventDefault() {} });
+  s._onBlur();
+  assert.equal(s.sample(0, 0).buttons, 0);
+});
+
 test('KEYMAP covers the documented buttons', () => {
   assert.equal(KEYMAP.Space.button, BUTTON_JUMP);
   assert.equal(KEYMAP.KeyK.button, BUTTON_FIRE);

@@ -31,15 +31,27 @@ export const KEYMAP = {
   KeyE: { button: 16 }, // USE
 };
 
+/** Mouse button -> button bit.  LMB is the primary channel, RMB the alt. */
+export const POINTER_BUTTONS = {
+  0: BUTTON_FIRE,
+  2: BUTTON_ALT_FIRE,
+};
+
 export class InputSampler {
   constructor() {
     this.seq = 0;
     this.keys = new Set();       // currently held keydown codes
+    this.pointerButtons = new Set(); // currently held mouse buttons (0=left, 2=right)
     this.enabled = true;
     this.lastSample = { moveX: 0, moveY: 0, buttons: 0, aimX: 0, aimY: 0 };
     this._onDown = this._keyDown.bind(this);
     this._onUp = this._keyUp.bind(this);
-    this._onBlur = () => this.keys.clear();
+    this._onBlur = () => {
+      this.keys.clear();
+      this.pointerButtons.clear();
+    };
+    this._onPointerDown = this._pointerDown.bind(this);
+    this._onPointerUp = this._pointerUp.bind(this);
   }
 
   _keyDown(e) {
@@ -55,12 +67,25 @@ export class InputSampler {
     this.keys.delete(e.code);
   }
 
+  _pointerDown(e) {
+    if (!(e.button in POINTER_BUTTONS)) return;
+    this.pointerButtons.add(e.button);
+    e.preventDefault?.();
+  }
+
+  _pointerUp(e) {
+    this.pointerButtons.delete(e.button);
+  }
+
   /** Attach to a DOM element (window/document). No-op in Node. */
   attach(win = globalThis.window) {
     if (!win) return;
     win.addEventListener('keydown', this._onDown);
     win.addEventListener('keyup', this._onUp);
     win.addEventListener('blur', this._onBlur);
+    win.addEventListener('pointerdown', this._onPointerDown);
+    win.addEventListener('pointerup', this._onPointerUp);
+    win.addEventListener('pointercancel', this._onPointerUp);
   }
 
   detach(win = globalThis.window) {
@@ -68,6 +93,9 @@ export class InputSampler {
     win.removeEventListener('keydown', this._onDown);
     win.removeEventListener('keyup', this._onUp);
     win.removeEventListener('blur', this._onBlur);
+    win.removeEventListener('pointerdown', this._onPointerDown);
+    win.removeEventListener('pointerup', this._onPointerUp);
+    win.removeEventListener('pointercancel', this._onPointerUp);
   }
 
   press(e) { this._keyDown(e); }
@@ -88,6 +116,9 @@ export class InputSampler {
       if (k.moveX) moveX += k.moveX;
       if (k.moveY) moveY += k.moveY;
       if (k.button) buttons |= k.button;
+    }
+    for (const b of this.pointerButtons) {
+      buttons |= POINTER_BUTTONS[b];
     }
     moveX = Math.max(-1, Math.min(1, moveX));
     moveY = Math.max(-1, Math.min(1, moveY));
