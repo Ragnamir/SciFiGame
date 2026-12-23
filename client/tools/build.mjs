@@ -7,7 +7,7 @@
  */
 
 import { build } from 'esbuild';
-import { mkdir, copyFile, rm } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -30,6 +30,10 @@ await build({
   },
 });
 
-await copyFile(path.join(root, 'index.html'), path.join(outDir, 'index.html'));
+const html = await readFile(path.join(root, 'index.html'), 'utf8');
+await writeFile(
+  path.join(outDir, 'index.html'),
+  html.replace('src="/src/main.js"', 'src="./main.js"'),
+);
 // eslint-disable-next-line no-console
 console.log('build ->', path.relative(root, outDir));
