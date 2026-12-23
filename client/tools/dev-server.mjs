@@ -9,6 +9,7 @@
  *   PORT        the port the client is served on    (default 5173)
  *   BACKEND     the game server origin              (default http://localhost:8080)
  *   OPEN        launch the default browser when ready (default 1)
+ *   DIST        serve the built bundle in dist/ instead of src (default 0)
  */
 
 import { createServer } from 'node:http';
@@ -22,7 +23,8 @@ const PORT = Number(process.env.PORT ?? 5173);
 const BACKEND = process.env.BACKEND ?? 'http://localhost:8080';
 const OPEN = (process.env.OPEN ?? '1') !== '0';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
+const DIST = process.env.DIST === '1';
+const root = fileURLToPath(new URL(DIST ? '../dist' : '..', import.meta.url));
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
