@@ -59,7 +59,8 @@ export class Stage9Boot {
 
   /** Build the Pixi app, camera, renderer and HUD view (browser only). */
   async initApp() {
-    this.app = new Application({
+    this.app = new Application();
+    await this.app.init({
       width: this.vw,
       height: this.vh,
       backgroundColor: 0x0d1117,
@@ -74,6 +75,7 @@ export class Stage9Boot {
     this.canvas.style.width = '100vw';
     this.canvas.style.height = '100vh';
     this.canvas.style.zIndex = '0';
+    document.body.appendChild(this.canvas);
     // Stage 9: disable the right-click context menu over the game so a
     // misclick never pops the browser menu out of the play area.
     this._onContextMenu = (e) => e.preventDefault();

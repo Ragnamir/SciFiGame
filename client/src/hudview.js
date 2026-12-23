@@ -105,7 +105,7 @@ export class HudView {
       drawables.push(bg, fg);
       // label
       const label = this.textFactory(`${row.isMe ? '▸' : ' '}${row.name}`, {});
-      label.setPosition(140, y + 5);
+      label.position.set(140, y + 5);
       this._addStatic(label);
       drawables.push(label);
       this.rosterRows.push({ ...row, drawables });
@@ -120,7 +120,7 @@ export class HudView {
     fgSelf.roundRect(14, this.height - 36, Math.max(2, (BAR_WIDTH - 8) * sf), 16, 4)
       .fill({ color: BAR_FG });
     const hpText = this.textFactory(`${Math.round(sf * 100)}%`, {});
-    hpText.setPosition(18, this.height - 31);
+    hpText.position.set(18, this.height - 31);
     this._addStatic(bgSelf);
     this._addStatic(fgSelf);
     this._addStatic(hpText);
@@ -133,7 +133,7 @@ export class HudView {
     for (const w of mag) {
       const color = w.reloading ? 0xffc540 : (w.mag === 0 ? 0xff6b6b : 0x8aafc8);
       const lab = this.textFactory(w.text, { fill: color, fontSize: 10 });
-      lab.setPosition(14, magY);
+      lab.position.set(14, magY);
       this._addStatic(lab);
       magY -= 14;
     }
@@ -170,7 +170,7 @@ export class HudView {
       if (row.downed && row.playerId !== this.hud.selfPlayerId) {
         const secs = Math.floor(row.downedMs / 1000);
         const tm = this.textFactory(`⏱ ${secs}s`, { fill: 0xffc540, fontSize: 10 });
-        tm.setPosition(240, 12 + (row.index - 1) * 30 + 8);
+        tm.position.set(240, 12 + (row.index - 1) * 30 + 8);
         this.downedLayer.addChild(tm);
       }
     }
@@ -201,7 +201,7 @@ export class HudView {
       }
       mk.label.text = e?.name || `P${playerId}`;
       mk.label.visible = true;
-      mk.label.setPosition(pos.x * vw, pos.y * vh);
+      mk.label.position.set(pos.x * vw, pos.y * vh);
       mk.g.rotation = pos.angle + Math.PI / 4;
       mk.g.position.set(pos.x * vw, pos.y * vh);
       mk.g.visible = true;
@@ -225,7 +225,7 @@ export class HudView {
       const g = new Graphics();
       g.roundRect(0, 0, 240, 26, 6).fill({ color: 0x123, alpha: 0.7 });
       const label = this.textFactory(t.text, {});
-      label.setPosition(12, 5);
+      label.position.set(12, 5);
       const row = new Container();
       row.addChild(g);
       row.addChild(label);
@@ -262,7 +262,7 @@ class TextBlock extends Container {
   get text() { return this._text; }
   set style(v) { this._style = v; }
   get style() { return this._style; }
-  setPosition(x, y) { this.position.set(x, y); }
+
 }
 
 // Default headless text block: no canvas needed, satisfies the factory shape.
