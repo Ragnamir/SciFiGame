@@ -1,0 +1,79 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,10,PASS,
+shadow,"(86,30)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(486,71)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(46,404)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(522,512)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(634,706)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(460,727)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(276,737)",shadow fully removed,"rows 814-814 cut (grey fill, 1 rows, 6 px wide); new bottom row 813",PASS,
+shadow,"(143,855)",shadow fully removed,"rows 988-988 cut (grey fill, 1 rows, 3 px wide); new bottom row 987",PASS,
+shadow,"(399,885)",shadow fully removed,"rows 952-952 cut (grey fill, 1 rows, 15 px wide); new bottom row 951",PASS,
+shadow,"(701,901)",shadow fully removed,"rows 947-947 cut (grey fill, 1 rows, 34 px wide); new bottom row 946",PASS,
+scale,sheet,body scale,0.1199,PASS,"canvas 64x64, floor row 60"
+scale,sheet,corpse scale,0.1270,PASS,
+scale,sheet,helmet scale,0.1583,PASS,own factor: the sheet draws helmets at a larger zoom than bodies
+scale,sheet,item scale,0.1286,PASS,own factor: items are drawn at a larger zoom than bodies
+scale,fly_1,enclosed transparency,18 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,fly_1,downscale,314x339 -> 38x40 (0.1199),PASS,
+scale,fly_2,enclosed transparency,18 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,fly_2,downscale,467x272 -> 56x33 (0.1199),PASS,
+scale,attack_dive,enclosed transparency,22 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,attack_dive,downscale,415x267 -> 50x32 (0.1199),PASS,
+scale,dead,corpse orientation,head already on the left,PASS,
+scale,dead,enclosed transparency,23 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,dead,downscale,441x154 -> 56x20 (0.1270),PASS,
+scale,helmet_1,enclosed transparency,4 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_1,downscale,88x77 -> 14x12 (0.1583),PASS,
+scale,helmet_2,enclosed transparency,10 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_2,downscale,99x108 -> 16x17 (0.1583),PASS,
+scale,helmet_3,enclosed transparency,10 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_3,downscale,104x134 -> 16x21 (0.1583),PASS,
+scale,chain,downscale,170x133 -> 22x17 (0.1286),PASS,
+scale,flame_sword,downscale,226x67 -> 29x9 (0.1286),PASS,
+scale,energy_sword,downscale,180x46 -> 23x6 (0.1286),PASS,
+weapon,chain,kept its shape after downscale,108% of ~108 px,PASS,
+weapon,flame_sword,kept its shape after downscale,103% of ~123 px,PASS,
+weapon,energy_sword,kept its shape after downscale,106% of ~92 px,PASS,
+palette,role,accent fallback,no red cluster,WARN,no cluster inside the allowed accent spectrum; the most saturated mid colour is used instead
+palette,role,5 distinct colours,5,PASS,
+palette,role,darkening control,101.4%,PASS,
+palette,role,light zone kept,97.4%,PASS,
+parts,body_00,saved,38x40,PASS,
+parts,body_01,saved,56x33,PASS,
+parts,body_02,saved,50x32,PASS,
+parts,body_03,saved,56x20,PASS,
+parts,helmet_00,saved,14x12,PASS,
+parts,helmet_01,saved,16x17,PASS,
+parts,helmet_02,saved,16x21,PASS,
+parts,item_00,saved,22x17,PASS,
+parts,item_01,saved,23x6,PASS,
+parts,item_02,saved,29x9,PASS,
+assembly,fly_1,helmet inside canvas,"(48, 34)",PASS,
+assembly,fly_1,helmet covers the head,50% of 8 rows,WARN,шлем не закрывает голову
+assembly,fly_1,helmet seam,"0% joined, 5 px max hole",WARN,разрыв по границе шлема
+assembly,fly_1,item inside canvas,"(63,56) 21x26",PASS,
+assembly,fly_1,item on the hand,0.0 px,PASS,
+assembly,fly_1,grip zone overlaps the hand,14 px,PASS,
+assembly,fly_1,contour is outline,100% of 269 px,PASS,
+assembly,fly_1,no colour outside the palette,5 colours,PASS,
+assembly,fly_2,helmet inside canvas,"(48, 41)",PASS,
+assembly,fly_2,helmet covers the head,57% of 7 rows,WARN,шлем не закрывает голову
+assembly,fly_2,helmet seam,"43% joined, 2 px max hole",WARN,разрыв по границе шлема
+assembly,fly_2,item inside canvas,"(72,59) 21x26",PASS,
+assembly,fly_2,item on the hand,0.0 px,PASS,
+assembly,fly_2,grip zone overlaps the hand,14 px,PASS,
+assembly,fly_2,contour is outline,100% of 277 px,PASS,
+assembly,fly_2,no colour outside the palette,5 colours,PASS,
+assembly,attack_dive,helmet inside canvas,"(42, 42)",PASS,
+assembly,attack_dive,helmet covers the head,57% of 7 rows,WARN,шлем не закрывает голову
+assembly,attack_dive,helmet seam,"0% joined, 5 px max hole",WARN,разрыв по границе шлема
+assembly,attack_dive,item inside canvas,"(72,61) 21x26",PASS,
+assembly,attack_dive,item on the hand,0.0 px,PASS,
+assembly,attack_dive,grip zone overlaps the hand,12 px,PASS,
+assembly,attack_dive,contour is outline,100% of 258 px,PASS,
+assembly,attack_dive,no colour outside the palette,5 colours,PASS,
+assembly,dead,helmet on the ground beside the head,"(10,74)",PASS,
+assembly,dead,item inside canvas,none by design,PASS,corpse carries no dropped item
+assembly,dead,contour is outline,100% of 172 px,PASS,
+assembly,dead,no colour outside the palette,5 colours,PASS,

@@ -175,3 +175,45 @@ owner supplies `NanoBanana_API_KEY` and opts in.
 Result: the complete, reviewed-by-construction request set for all six undead
 roles is on disk and the pipeline is proven ready to spend credits the moment the
 image-model key is provided.
+
+## 9. Live execution, root-cause fix and re-run (2026-12-23, continued)
+
+After the image-model key was supplied and `provider.toml` flipped to
+`allow_live = true`, `undying/runner` was generated three times. Every attempt
+failed review; the failures were identical:
+
+- **Symptom**: `style_score` ~0.60–0.66, vision counts PASS 8 / WARN 4 / FAIL 1
+  / TODO 5, structural FAIL, verdict FAIL on all three attempts.
+- **Root cause**: the image model painted the layout guide's **cell borders and
+  slot labels** into the sheet. A pixel scan found full-width horizontal rules
+  at y = 153/154, 408/409, 450/451, 746/747 spanning the whole 1024 px width.
+  Those rules merge every figure into one object, so segmentation binds nothing
+  and every required part reads as TODO.
+- **Why the prompt allowed it**: `REQUIREMENTS` / `_requirements()` never told
+  the model to omit the guide's frames/labels — the layout image was described
+  as a position map but nothing forbade copying its furniture.
+
+### Fix
+
+1. `ai_sprite_flow.py` — `REQUIREMENTS` gains an explicit rule: *draw NO cell
+   borders, frames, grid lines, dividers, slot labels or text from the layout
+   guide; the layout image is only a position map, the sheet itself is figure
+   art on a seamless background.* This flows into every prompt via
+   `_requirements()`.
+2. `ai_sprite_flow.py` — new `_guide_frame_rows(sheet)` detector (rows that are
+   near-full-width rules in the non-background mask) plus a structural FAIL note
+   `"guide frames copied"` in `cmd_review` when ≥ 3 such rules exist. Real gold
+   sheets return none; the failed attempts return 8. The note names the defect
+   and tells the model exactly what to draw instead, so the retry correction
+   targets it.
+3. `test_ai_sprite_flow.py` — `GuideFrameRuleCase`: the requirements forbid
+   guide frames; a gold sheet has no frame rules; the failed attempt is
+   detected.
+
+### Re-run
+
+- `runner` was at the attempt cap (3/3) → reset to a fresh round and regenerate.
+- The other five roles (melee, shield, shooter, heavy, flyer) were at attempt
+  1/3 with no response yet → generated fresh with the corrected prompt.
+- Each role runs the normal loop: generate → structural+vision review → on
+  non-PASS fold the correction note back and retry up to cap 3.

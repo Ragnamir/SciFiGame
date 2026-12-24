@@ -20,7 +20,7 @@ canvas:
 rows:
 - y:
   - 0.05
-  - 0.34
+  - 0.43
   slots:
   - id: attack_overhead
     class: body

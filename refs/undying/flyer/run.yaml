@@ -20,24 +20,28 @@ canvas:
   margin: 4
 rows:
 - y:
-  - 0.03
-  - 0.42
+  - 0.02
+  - 0.39
   slots:
   - id: fly_1
     class: body
   - id: fly_2
     class: body
 - y:
-  - 0.42
-  - 0.71
+  - 0.39
+  - 0.49
   slots:
   - id: attack_dive
     class: body
+- y:
+  - 0.49
+  - 0.66
+  slots:
   - id: dead
     class: corpse
 - y:
-  - 0.71
-  - 0.84
+  - 0.66
+  - 0.82
   slots:
   - id: helmet_1
     class: helmet
@@ -46,8 +50,8 @@ rows:
   - id: helmet_3
     class: helmet
 - y:
-  - 0.84
-  - 0.93
+  - 0.82
+  - 1.0
   slots:
   - id: chain
     class: item

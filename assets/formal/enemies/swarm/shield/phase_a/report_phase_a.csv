@@ -1,0 +1,81 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,12,PASS,
+shadow,sheet,stage skipped,hand_edited: true,PASS,the sheet was edited by hand; no cast shadow is expected
+segment,sheet,band composition,"y[0.3, 0.55]: 3 objects for 2 slots",WARN,"positional binding uses the objects found; a missing slot is a TODO, an extra object is left unbound"
+segment,sheet,unbound objects,1,WARN,"313x139 at (696,394)"
+scale,sheet,body scale,0.1365,PASS,"canvas 48x64, floor row 60"
+scale,sheet,corpse scale,0.1783,PASS,
+scale,sheet,helmet scale,0.1583,PASS,own factor: the sheet draws helmets at a larger zoom than bodies
+scale,sheet,item scale,0.1077,PASS,own factor: items are drawn at a larger zoom than bodies
+scale,run_1,enclosed transparency,4 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_1,downscale,293x197 -> 40x27 (0.1365),PASS,
+scale,run_2,enclosed transparency,14 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_2,downscale,262x197 -> 36x27 (0.1365),PASS,
+scale,idle,enclosed transparency,6 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,idle,downscale,282x164 -> 38x22 (0.1365),PASS,
+scale,attack_lunge,enclosed transparency,3 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,attack_lunge,downscale,252x196 -> 34x27 (0.1365),PASS,
+scale,dead,corpse orientation,"head was on the right, mirrored",PASS,"the head ends on the left, as the role contract asks"
+scale,dead,enclosed transparency,23 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,dead,downscale,314x200 -> 55x36 (0.1783),PASS,
+scale,helmet_1,enclosed transparency,5 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_1,downscale,144x103 -> 23x16 (0.1583),PASS,
+scale,helmet_2,enclosed transparency,1 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_2,downscale,124x108 -> 20x17 (0.1583),PASS,
+scale,helmet_3,enclosed transparency,6 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_3,downscale,139x113 -> 22x18 (0.1583),PASS,
+scale,shield_1,enclosed transparency,3 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,shield_1,downscale,128x180 -> 14x19 (0.1077),PASS,
+scale,shield_2,enclosed transparency,1 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,shield_2,downscale,134x170 -> 14x18 (0.1077),PASS,
+scale,shield_3,downscale,145x175 -> 16x19 (0.1077),PASS,
+weapon,shield_1,kept its shape after downscale,104% of ~240 px,PASS,
+weapon,shield_2,kept its shape after downscale,101% of ~201 px,PASS,
+weapon,shield_3,kept its shape after downscale,107% of ~161 px,PASS,
+palette,role,accent fallback,no red cluster,WARN,no cluster inside the allowed accent spectrum; the most saturated mid colour is used instead
+palette,role,5 distinct colours,5,PASS,
+palette,role,darkening control,99.6%,PASS,
+palette,role,light zone kept,99.7%,PASS,
+parts,body_00,saved,40x27,PASS,
+parts,body_01,saved,36x27,PASS,
+parts,body_02,saved,38x22,PASS,
+parts,body_03,saved,34x27,PASS,
+parts,body_04,saved,55x36,PASS,
+parts,helmet_00,saved,23x16,PASS,
+parts,helmet_01,saved,20x17,PASS,
+parts,helmet_02,saved,22x18,PASS,
+parts,item_00,saved,14x19,PASS,
+parts,item_01,saved,14x18,PASS,
+parts,item_02,saved,16x19,PASS,
+assembly,run_1,helmet inside canvas,"(42, 40)",PASS,
+assembly,run_1,helmet covers the head,60% of 5 rows,PASS,
+assembly,run_1,helmet seam,"100% joined, 0 px max hole",PASS,
+assembly,run_1,item inside canvas,"(56,52)",PASS,
+assembly,run_1,shield covers the forearm,100% of 15 px,PASS,
+assembly,run_1,contour is outline,100% of 189 px,PASS,
+assembly,run_1,no colour outside the palette,5 colours,PASS,
+assembly,run_2,helmet inside canvas,"(43, 40)",PASS,
+assembly,run_2,helmet covers the head,60% of 5 rows,PASS,
+assembly,run_2,helmet seam,"100% joined, 0 px max hole",PASS,
+assembly,run_2,item inside canvas,"(58,51)",PASS,
+assembly,run_2,shield covers the forearm,100% of 15 px,PASS,
+assembly,run_2,contour is outline,100% of 155 px,PASS,
+assembly,run_2,no colour outside the palette,5 colours,PASS,
+assembly,idle,helmet inside canvas,"(42, 44)",PASS,
+assembly,idle,helmet covers the head,50% of 4 rows,WARN,шлем не закрывает голову
+assembly,idle,helmet seam,"100% joined, 0 px max hole",PASS,
+assembly,idle,item inside canvas,"(58,56)",PASS,
+assembly,idle,shield covers the forearm,100% of 15 px,PASS,
+assembly,idle,contour is outline,100% of 171 px,PASS,
+assembly,idle,no colour outside the palette,5 colours,PASS,
+assembly,attack_lunge,helmet inside canvas,"(42, 40)",PASS,
+assembly,attack_lunge,helmet covers the head,60% of 5 rows,PASS,
+assembly,attack_lunge,helmet seam,"100% joined, 0 px max hole",PASS,
+assembly,attack_lunge,item inside canvas,"(60,55)",PASS,
+assembly,attack_lunge,shield covers the forearm,100% of 10 px,PASS,
+assembly,attack_lunge,contour is outline,100% of 183 px,PASS,
+assembly,attack_lunge,no colour outside the palette,5 colours,PASS,
+assembly,dead,helmet on the ground beside the head,"(1,68)",PASS,
+assembly,dead,item inside canvas,none by design,PASS,corpse carries no dropped item
+assembly,dead,contour is outline,100% of 232 px,PASS,
+assembly,dead,no colour outside the palette,5 colours,PASS,

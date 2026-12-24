@@ -201,6 +201,9 @@ REQUIREMENTS = [
     "side view, a single pose per cell, figure fully inside its cell",
     "hard 1px outline, clean posterised flat tones, no anti-aliasing",
     "limited palette, roughly 5 dominant tones; no photographic detail",
+    "draw NO cell borders, frames, grid lines, dividers, slot labels or text "
+    "from the layout guide: the layout image is only a position map, the "
+    "sheet itself is figure art on a seamless background",
 ]
 
 # Only for roles that carry equipment: body/corpse must stay weapon- and
@@ -1718,6 +1721,26 @@ def _vision_tokens(vis):
     }
 
 
+def _guide_frame_rows(sheet):
+    """Rows of a sheet that are unbroken horizontal rules.
+
+    A sheet that copies the layout guide's cell borders has rows spanning
+    almost the full width in the non-background mask.  Real figure art leaves
+    such rows empty (figures are isolated objects), so 3+ consecutive-ish
+    full-width rules are a decisive "guide frames copied" signal.
+    """
+    try:
+        im = np.asarray(Image.open(sheet).convert("RGB"), dtype=np.int32)
+    except Exception:
+        return []
+    if im.ndim != 3 or im.shape[0] < 8 or im.shape[1] < 8:
+        return []
+    h, w, _ = im.shape
+    bg = np.median(im.reshape(-1, 3)[::97], axis=0)
+    rows = (np.abs(im - bg).sum(axis=2) > 60).sum(axis=1)
+    return [int(y) for y in range(h) if rows[y] > 0.75 * w]
+
+
 def cmd_review(root, race, role, sheet_arg=None, vision=True,
                vision_on_fail=False):
     # Review is only meaningful with a model that can see the pixels; stop
@@ -1751,6 +1774,16 @@ def cmd_review(root, race, role, sheet_arg=None, vision=True,
               "structural_cached": structural_cached}
     tokens = {}
     llm_calls = 0
+    frame_rows = _guide_frame_rows(sheet)
+    if len(frame_rows) >= 3:
+        sp.note(rep, "segment", role, "guide frames copied",
+                f"{len(frame_rows)} full-width rules at y={frame_rows[:6]}",
+                "FAIL",
+                "the model painted the layout guide's cell borders/labels "
+                "into the sheet; the border rows merge every figure into one "
+                "object, so nothing can be segmented. Ask for figure art only "
+                "on a seamless background, with no cell borders, frames, grid "
+                "lines, dividers or text.")
     c = sp.counts(rep)
     style = style_score(cand_fp, ref_fp, prof) if ref_fp else 0.0
     sp.note(rep, "style", role, "composite style score",

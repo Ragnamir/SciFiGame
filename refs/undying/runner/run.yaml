@@ -19,8 +19,8 @@ canvas:
   margin: 4
 rows:
 - y:
-  - 0.15
-  - 0.4
+  - 0.03
+  - 0.5
   slots:
   - id: run_1
     class: body
@@ -29,14 +29,14 @@ rows:
   - id: idle
     class: body
 - y:
-  - 0.44
-  - 0.56
+  - 0.52
+  - 0.66
   slots:
   - id: attack_lunge
     class: body
 - y:
-  - 0.56
-  - 0.73
+  - 0.66
+  - 0.95
   slots:
   - id: dead
     class: corpse

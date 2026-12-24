@@ -1,0 +1,39 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,5,PASS,
+shadow,"(56,81)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(747,85)",shadow fully removed,"rows 471-471 cut (grey fill, 1 rows, 5 px wide); new bottom row 470",PASS,
+shadow,"(394,107)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(61,557)",shadow fully removed,"rows 927-927 cut (grey fill, 1 rows, 7 px wide); new bottom row 926",PASS,
+shadow,"(522,706)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+scale,sheet,body scale,0.0855,PASS,"canvas 56x40, floor row 36"
+scale,sheet,corpse scale,0.1199,PASS,
+scale,run_1,enclosed transparency,1 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_1,downscale,292x385 -> 25x33 (0.0855),PASS,
+scale,run_2,enclosed transparency,15 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_2,downscale,324x364 -> 28x31 (0.0855),PASS,
+scale,idle,enclosed transparency,9 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,idle,downscale,216x386 -> 18x32 (0.0855),PASS,
+scale,attack_lunge,enclosed transparency,2 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,attack_lunge,downscale,512x370 -> 43x31 (0.0855),PASS,
+scale,dead,corpse orientation,head already on the left,PASS,
+scale,dead,enclosed transparency,27 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,dead,downscale,467x226 -> 56x27 (0.1199),PASS,
+palette,role,accent fallback,no red cluster,WARN,no cluster inside the allowed accent spectrum; the most saturated mid colour is used instead
+palette,role,5 distinct colours,5,PASS,
+palette,role,darkening control,99.9%,PASS,
+palette,role,light zone kept,100.6%,PASS,
+parts,body_00,saved,25x33,PASS,
+parts,body_01,saved,28x31,PASS,
+parts,body_02,saved,18x32,PASS,
+parts,body_03,saved,43x31,PASS,
+parts,body_04,saved,56x27,PASS,
+assembly,run_1,contour is outline,100% of 175 px,PASS,
+assembly,run_1,no colour outside the palette,5 colours,PASS,
+assembly,run_2,contour is outline,100% of 143 px,PASS,
+assembly,run_2,no colour outside the palette,5 colours,PASS,
+assembly,idle,contour is outline,100% of 138 px,PASS,
+assembly,idle,no colour outside the palette,5 colours,PASS,
+assembly,attack_lunge,contour is outline,100% of 189 px,PASS,
+assembly,attack_lunge,no colour outside the palette,5 colours,PASS,
+assembly,dead,contour is outline,100% of 143 px,PASS,
+assembly,dead,no colour outside the palette,5 colours,PASS,

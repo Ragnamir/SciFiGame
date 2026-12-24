@@ -557,6 +557,26 @@ class VisionLadderCase(unittest.TestCase):
 
 
 
+class GuideFrameRuleCase(unittest.TestCase):
+    def test_requirements_forbid_guide_frames(self) -> None:
+        run = sp.load_run(ROOT, "undying", "runner")
+        reqs = " ".join(flow._requirements(run)).lower()
+        self.assertIn("no cell borders", reqs)
+        self.assertIn("frames", reqs)
+        self.assertIn("labels", reqs)
+
+    def test_gold_sheet_has_no_frame_rules(self) -> None:
+        gold = ROOT / "refs" / "rebels" / "melee_sheet.jpg"
+        self.assertEqual(flow._guide_frame_rows(gold), [])
+
+    def test_copied_layout_frames_are_detected(self) -> None:
+        failed = (ROOT / "refs" / "incoming" / "undying" / "runner"
+                  / "attempts" / "attempt_03.png")
+        if not failed.is_file():
+            self.skipTest("no failed attempt on disk")
+        self.assertGreaterEqual(len(flow._guide_frame_rows(failed)), 3)
+
+
 class BatchCliCase(unittest.TestCase):
     def test_bad_pair_is_rejected(self) -> None:
         with self.assertRaises(SystemExit):

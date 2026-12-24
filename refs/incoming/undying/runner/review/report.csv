@@ -1,0 +1,18 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,5,PASS,
+shadow,"(765,55)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(406,57)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(46,84)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(128,443)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(445,799)",shadow fully removed,"rows 998-998 cut (grey fill, 1 rows, 1 px wide); new bottom row 997",PASS,
+segment,sheet,band composition,"y[0.15, 0.4]: 0 objects for 3 slots",WARN,"positional binding uses the objects found; a missing slot is a TODO, an extra object is left unbound"
+segment,sheet,band composition,"y[0.44, 0.56]: 0 objects for 1 slots",WARN,"positional binding uses the objects found; a missing slot is a TODO, an extra object is left unbound"
+segment,sheet,band composition,"y[0.56, 0.73]: 0 objects for 1 slots",WARN,"positional binding uses the objects found; a missing slot is a TODO, an extra object is left unbound"
+segment,sheet,unbound objects,5,WARN,"205x353 at (765,55), 265x350 at (406,57), 279x326 at (46,84), 558x305 at (128,443)"
+segment,run_1,expected frame,absent from sheet,TODO,
+segment,run_2,expected frame,absent from sheet,TODO,
+segment,idle,expected frame,absent from sheet,TODO,
+segment,attack_lunge,expected frame,absent from sheet,TODO,
+segment,dead,expected frame,absent from sheet,TODO,
+scale,sheet,body parts,none bound,FAIL,no body frames bound to the sheet; the output is not a grid the pipeline can consume
+style,runner,composite style score,0.70,PASS,vs undead

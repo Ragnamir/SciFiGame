@@ -1,0 +1,93 @@
+stage,object,check,value,verdict,note
+segment,sheet,objects,12,PASS,
+shadow,"(102,102)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(409,102)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(702,102)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(102,312)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(82,425)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(558,553)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(266,721)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(435,742)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(635,763)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(404,870)",shadow fully removed,"rows 993-993 cut (grey fill, 1 rows, 7 px wide); new bottom row 992",PASS,
+shadow,"(701,885)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+shadow,"(133,900)",ground shadow,none,PASS,bottom rows are neither a flat grey band nor a black slab wider than the ink above them
+segment,"(102,102)",split pose rejoined,"+(102,312)",WARN,"a detached foot was a second component; the gap is the cast shadow, not a new pose"
+scale,sheet,body scale,0.1538,PASS,"canvas 64x80, floor row 76"
+scale,sheet,corpse scale,0.2579,PASS,
+scale,sheet,helmet scale,0.1947,PASS,own factor: the sheet draws helmets at a larger zoom than bodies
+scale,sheet,item scale,0.1410,PASS,own factor: items are drawn at a larger zoom than bodies
+scale,run_1,enclosed transparency,31 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_1,downscale,230x272 -> 35x42 (0.1538),PASS,
+scale,run_2,enclosed transparency,10 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,run_2,downscale,227x272 -> 35x42 (0.1538),PASS,
+scale,idle,enclosed transparency,22 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,idle,downscale,226x273 -> 35x42 (0.1538),PASS,
+scale,attack,enclosed transparency,9 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,attack,downscale,364x282 -> 56x43 (0.1538),PASS,
+scale,dead,corpse orientation,"head was on the right, mirrored",PASS,"the head ends on the left, as the role contract asks"
+scale,dead,enclosed transparency,53 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,dead,downscale,323x159 -> 83x41 (0.2579),PASS,
+scale,helmet_1,enclosed transparency,6 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_1,downscale,93x129 -> 18x25 (0.1947),PASS,
+scale,helmet_2,enclosed transparency,4 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_2,downscale,113x98 -> 22x19 (0.1947),PASS,
+scale,helmet_3,enclosed transparency,2 px filled,PASS,block-majority dropped interior pixels; repainted with the boundary colour so the silhouette has no holes
+scale,helmet_3,downscale,77x72 -> 15x14 (0.1947),PASS,
+scale,chainsaw,downscale,180x58 -> 24x8 (0.1410),PASS,
+scale,pickaxe,downscale,217x123 -> 31x17 (0.1410),PASS,
+scale,sledge,downscale,227x89 -> 32x13 (0.1410),PASS,
+weapon,chainsaw,kept its shape after downscale,97% of ~114 px,PASS,
+weapon,pickaxe,kept its shape after downscale,105% of ~134 px,PASS,
+weapon,sledge,kept its shape after downscale,107% of ~148 px,PASS,
+palette,role,accent fallback,no red cluster,WARN,no cluster inside the allowed accent spectrum; the most saturated mid colour is used instead
+palette,role,5 distinct colours,5,PASS,
+palette,role,darkening control,96.9%,PASS,
+palette,role,light zone kept,96.6%,PASS,
+parts,body_00,saved,35x42,PASS,
+parts,body_01,saved,35x42,PASS,
+parts,body_02,saved,35x42,PASS,
+parts,body_03,saved,56x43,PASS,
+parts,body_04,saved,83x41,PASS,
+parts,helmet_00,saved,18x25,PASS,
+parts,helmet_01,saved,22x19,PASS,
+parts,helmet_02,saved,15x14,PASS,
+parts,item_00,saved,24x8,PASS,
+parts,item_01,saved,31x17,PASS,
+parts,item_02,saved,32x13,PASS,
+assembly,run_1,helmet inside canvas,"(52, 50)",PASS,
+assembly,run_1,helmet covers the head,56% of 9 rows,WARN,шлем не закрывает голову
+assembly,run_1,helmet seam,"100% joined, 0 px max hole",PASS,
+assembly,run_1,item inside canvas,"(69,84) 12x28",PASS,
+assembly,run_1,item on the hand,0.0 px,PASS,
+assembly,run_1,grip zone overlaps the hand,12 px,PASS,
+assembly,run_1,contour is outline,100% of 272 px,PASS,
+assembly,run_1,no colour outside the palette,5 colours,PASS,
+assembly,run_2,helmet inside canvas,"(52, 50)",PASS,
+assembly,run_2,helmet covers the head,56% of 9 rows,WARN,шлем не закрывает голову
+assembly,run_2,helmet seam,"100% joined, 0 px max hole",PASS,
+assembly,run_2,item inside canvas,"(71,84) 12x28",PASS,
+assembly,run_2,item on the hand,0.0 px,PASS,
+assembly,run_2,grip zone overlaps the hand,12 px,PASS,
+assembly,run_2,contour is outline,100% of 243 px,PASS,
+assembly,run_2,no colour outside the palette,5 colours,PASS,
+assembly,idle,helmet inside canvas,"(52, 50)",PASS,
+assembly,idle,helmet covers the head,56% of 9 rows,WARN,шлем не закрывает голову
+assembly,idle,helmet seam,"100% joined, 0 px max hole",PASS,
+assembly,idle,item inside canvas,"(71,84) 12x28",PASS,
+assembly,idle,item on the hand,0.0 px,PASS,
+assembly,idle,grip zone overlaps the hand,12 px,PASS,
+assembly,idle,contour is outline,100% of 268 px,PASS,
+assembly,idle,no colour outside the palette,5 colours,PASS,
+assembly,attack,helmet inside canvas,"(59, 52)",PASS,
+assembly,attack,helmet covers the head,57% of 14 rows,WARN,шлем не закрывает голову
+assembly,attack,helmet seam,"100% joined, 0 px max hole",PASS,
+assembly,attack,item inside canvas,"(85,76) 28x12",PASS,
+assembly,attack,item on the hand,0.0 px,PASS,
+assembly,attack,grip zone overlaps the hand,8 px,PASS,
+assembly,attack,contour is outline,100% of 293 px,PASS,
+assembly,attack,no colour outside the palette,5 colours,PASS,
+assembly,dead,helmet on the ground beside the head,"(32,91)",PASS,
+assembly,dead,item inside canvas,"(138,108)",PASS,
+assembly,dead,contour is outline,100% of 357 px,PASS,
+assembly,dead,no colour outside the palette,5 colours,PASS,

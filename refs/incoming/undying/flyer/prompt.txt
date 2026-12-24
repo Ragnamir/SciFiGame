@@ -36,6 +36,7 @@ Hard requirements:
   - side view, a single pose per cell, figure fully inside its cell
   - hard 1px outline, clean posterised flat tones, no anti-aliasing
   - limited palette, roughly 5 dominant tones; no photographic detail
+  - draw NO cell borders, frames, grid lines, dividers, slot labels or text from the layout guide: the layout image is only a position map, the sheet itself is figure art on a seamless background
   - BODY and CORPSE cells show the figure bare-headed with EMPTY hands: draw NO weapon and NO helmet on the body. The weapon is drawn ONLY in its own item cell and the helmet ONLY in its own helmet cell; they are composited onto the body later, so a weapon or helmet baked into a body cell is a defect. Pose the empty hand as if gripping, but leave it empty.
   - Arms and empty hands are posed as if gripping an axe haft: two closed fists held close together in front of the torso at chest height, one hand above the other as on a haft, elbows bent. The axe itself is NOT drawn.
   - Leg shape is consistent in every standing body frame: the same leg count (two legs for a biped, four for a quadruped), the same joints (hip, knee, ankle, foot) and the same silhouette in every frame; the number of legs and joints must never change between frames; no extra, missing, fused or duplicated limbs.

@@ -1,0 +1,98 @@
+{
+  "race": "hive",
+  "role": "shield",
+  "sheet": "shield_sheet.png",
+  "source": "proposal",
+  "frames": {
+    "run_1": {
+      "head": [
+        22.5,
+        35.0
+      ],
+      "item_anchor": [
+        34.0,
+        45.0
+      ]
+    },
+    "run_2": {
+      "head": [
+        24.0,
+        35.0
+      ],
+      "item_anchor": [
+        35.0,
+        45.0
+      ]
+    },
+    "idle": {
+      "head": [
+        23.5,
+        39.5
+      ],
+      "item_anchor": [
+        33.0,
+        47.0
+      ]
+    },
+    "attack_lunge": {
+      "head": [
+        23.0,
+        35.0
+      ],
+      "item_anchor": [
+        40.0,
+        44.0
+      ]
+    },
+    "dead": {
+      "head": [
+        9.94,
+        25.5
+      ],
+      "item_anchor": [
+        60.0,
+        43.0
+      ]
+    }
+  },
+  "weapons": {
+    "item_00": {
+      "grip": [
+        8.5,
+        11.0
+      ]
+    },
+    "item_01": {
+      "grip": [
+        8.5,
+        10.5
+      ]
+    },
+    "item_02": {
+      "grip": [
+        9.5,
+        11.0
+      ]
+    }
+  },
+  "helmets": {
+    "helmet_00": {
+      "head": [
+        13.0,
+        17.0
+      ]
+    },
+    "helmet_01": {
+      "head": [
+        11.5,
+        18.0
+      ]
+    },
+    "helmet_02": {
+      "head": [
+        12.5,
+        19.0
+      ]
+    }
+  }
+}

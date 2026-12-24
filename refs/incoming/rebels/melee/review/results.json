@@ -137,10 +137,10 @@
   },
   "suggestions": [],
   "timing": {
-    "profile": 0.02,
-    "structural": 0.02,
+    "profile": 0.01,
+    "structural": 0.01,
     "structural_cached": true,
-    "total": 0.09
+    "total": 0.16
   },
   "tokens": {},
   "llm_calls": 0

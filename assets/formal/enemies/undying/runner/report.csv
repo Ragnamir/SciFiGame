@@ -1,0 +1,29 @@
+stage,object,check,value,verdict,note
+finalize,run_1,off-palette colours,0,PASS,
+finalize,run_2,off-palette colours,0,PASS,
+finalize,idle,off-palette colours,0,PASS,
+finalize,attack_lunge,off-palette colours,0,PASS,
+finalize,dead,off-palette colours,0,PASS,
+finalize,parts,renamed from the proposal,5,PASS,
+finalize,anchors,human edits recorded,0,PASS,
+assembly,v1_run_1,contour is outline,100% of 175 px,PASS,
+assembly,v1_run_1,no colour outside the palette,5 colours,PASS,
+audit,v1_run_1,on-disk palette,5 colours,PASS,
+assembly,v1_run_2,contour is outline,100% of 143 px,PASS,
+assembly,v1_run_2,no colour outside the palette,5 colours,PASS,
+audit,v1_run_2,on-disk palette,5 colours,PASS,
+assembly,v1_idle,contour is outline,100% of 138 px,PASS,
+assembly,v1_idle,no colour outside the palette,5 colours,PASS,
+audit,v1_idle,on-disk palette,5 colours,PASS,
+assembly,v1_attack_lunge,contour is outline,100% of 189 px,PASS,
+assembly,v1_attack_lunge,no colour outside the palette,5 colours,PASS,
+audit,v1_attack_lunge,on-disk palette,5 colours,PASS,
+assembly,v1_dead,contour is outline,100% of 143 px,PASS,
+assembly,v1_dead,no colour outside the palette,5 colours,PASS,
+audit,v1_dead,on-disk palette,5 colours,PASS,
+validate,run_1,body canvas,56x40,PASS,run.yaml asks 56x40
+validate,run_2,body canvas,56x40,PASS,run.yaml asks 56x40
+validate,idle,body canvas,56x40,PASS,run.yaml asks 56x40
+validate,attack_lunge,body canvas,56x40,PASS,run.yaml asks 56x40
+validate,dead,corpse wider than tall,56x27,PASS,
+validate,role,one 5-colour palette in every file,5 colours / 10 files,PASS,
