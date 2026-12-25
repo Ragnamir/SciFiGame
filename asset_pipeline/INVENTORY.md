@@ -14,25 +14,20 @@ inputs already have material and where the current data disagrees with itself.
 
 ## 2. Style examples
 
-| race | style image | description |
-|---|---|---|
-| rebels | `refs/style origins/rebel.jpg` | none (only a line in `IMAGE_MODEL_FLOW.md`) |
-| hive | `refs/style origins/hive.jpg` | none |
-| undying | `refs/style origins/undead.jpg` | partial prose in `PLAN_UNDEAD_AI_ASSETS.md` |
-| xenos | `refs/style origins/alien.jpg` | none |
-| mech | `refs/style origins/robot.jpg` | none |
-
-`refs/style_analysis.md` has measured numbers (palette luminance, saturation)
-but not a written style description.
+The style origins were reorganized into `refs/style origins/races/<race>/`
+(`style.jpg` + `style.txt`, five races: `hive`, `mech`, `rebels`, `undying`,
+`xenos`; the old single-file `refs/style origins/{rebel,hive,undead,alien,robot}.jpg`
+images are removed). `refs/style_analysis.md` has measured numbers (palette
+luminance, saturation) but not a written style description. The old
+`PLAN_UNDEAD_AI_ASSETS.md` prose is superseded by `races/undying/style.txt`.
 
 ## 3. Role examples
 
 `refs/rebels/source_sheets/` holds raw uploaded sheets (Flyer.jpg, Heavy.jpg,
 media-*.jpg). Per-role run contracts exist under `refs/<race>/<role>/run.yaml`
 for rebels, hive, mech (runner only), xenos (runner/shooter), undying. Role
-descriptions as such do not exist; `refs/incoming/<race>/<role>/brief.md` is
-the closest — it is a per-role description written by the old flow, but it
-describes the sheet being requested, not the role in general.
+descriptions now live at `refs/style origins/roles/<role>/description.txt`
+(one per role: `flyer`, `heavy`, `melee`, `runner`, `shield`, `shooter`).
 
 Role list (from `protocol/game_constants.json`): `runner`, `melee`, `shooter`,
 `flyer`, `shield`, `heavy`.

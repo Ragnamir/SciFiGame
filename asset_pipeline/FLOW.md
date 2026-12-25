@@ -18,7 +18,7 @@ Current state of this tree (checked):
 | hive | ok | ok |
 | mech | ok | ok |
 | rebels | ok | ok |
-| undead | ok | ok |
+| undying | ok | ok |
 | xenos | ok | ok |
 
 | role | description.txt |
@@ -28,7 +28,10 @@ Current state of this tree (checked):
 | melee | ok |
 | runner | ok |
 | shield | ok |
-| shooter | **empty directory — missing** |
+| shooter | ok |
+
+The race folder was renamed `undead` → `undying` to match the game content,
+`assets/formal/enemies/undying/` and `refs/undying/`.
 
 ## 2. Decisions that override the old pipeline
 
@@ -37,10 +40,14 @@ Current state of this tree (checked):
 - **No crouch for enemies, in any role.**
 - **No fixed grid.** No `run.yaml` band rows. The sheet layout and every cut
   rectangle come from the vision LLM's verdict.
-- **Heads are separate for enemies.** Body frames are headless. A helmet, where
-  the race has one, is drawn **together with the head** — one `head`/`helmet`
-  asset, not a separate helmet overlay.
-- **A weapon includes its hands.**
+- **Heads are separate for enemies.** Body frames are headless. The head
+  asset is whatever the race wears — a bare head or a helmet — three visually
+  distinct variants, drawn together, never a helmet layer over a head.
+- **A weapon includes its hand**, not the forearm. Body frames show no hands.
+- **Exception: `runner`** has no separate parts at all — its body frames are
+  complete, with head and hands.
+- **No two-handed melee for enemies.** A carbine is the only two-handed item,
+  one item asset per carbine, grip on the handle and forend.
 
 ## 3. Generation
 
@@ -54,10 +61,12 @@ Rules the prompt must carry and review must enforce:
 
 1. **Step phase.** `run_1` and `run_2` legs clearly different — contact pose vs
    passing/reach pose, opposite leg forward. Near-identical legs = fail.
-2. **Heads separate.** Enemy body frames are headless; head/helmet is its own
-   asset. A head drawn on a body = fail.
-3. **Weapons carry hands.** A weapon is drawn together with the hands holding
-   it, as one part. Body hands are empty. A floating weapon = fail.
+2. **Heads separate.** Enemy body frames are headless; the head/helmet asset is
+   drawn on its own. A head on a body = fail (except `runner`).
+3. **Weapons carry hands.** A weapon is drawn together with the gripping hand
+   as one item. A floating weapon or a handless body (non-runner) = fail.
+4. **No crouch, no extra frames.** Only the frames the role description lists
+   are drawn; the sheet may not add or drop poses.
 
 ## 4. Vision review — deterministic, coordinate-bearing answer
 
@@ -77,6 +86,14 @@ On `pass`, a plain script crops the sheet using the verdict coordinates, with
 **no LLM calls and no heuristic branching**, and produces the asset set
 (parts, palette, anchors, manifest) plus a test assembly/preview.
 
+## 6. No retries, one pass per request
+
+One sheet per requested (race, role) pair, reviewed once. On `fail` the verdict
+and the image are saved, the pair is marked failed, and the pipeline continues
+with the remaining requested pairs. No re-prompt loop, no retry budget. The
+user names the pairs to regenerate; the pipeline picks up the current texts for
+those pairs.
+
 ## Scope note
 
 These are docs-only decisions for now. `refs/*/run.yaml` still contain
@@ -86,16 +103,21 @@ game content is changed by this document.
 
 ## Open questions
 
-1. **`roles/shooter/description.txt` is missing.** What frames does the
-   shooter need (step 1/2, idle, attack, dead, 3 heads, 3 weapons?) — the
-   description should be written before the shooter can be generated.
-2. **Who authors/owns edits to descriptions?** Human-authored and frozen, or
-   LLM one-time? (Still open.)
-3. **Head/helmet mechanics:** the head asset includes the helmet. How many
-   head variants does a role with no helmet but with 3 heads get, and does a
-   race without helmets (hive humanoid? xenos, mech) still have 3 heads? The
-   role files say "3 head variants" uniformly — confirm this is right for all
-   races.
-4. **Weapons with hands:** does the item asset include the forearm, or just
-   hand+wrist? And may one item cover a two-handed grip?
-5. **Retry policy on fail:** same budget/re-prompt loop as the old flow?
+1. **Anchors on a headless body.** The vision verdict reports `head` and
+   `item_anchor` per frame. With headless body frames, the `head` anchor is a
+   point the vision model has to estimate (the neck socket). Is a free
+   vision-reported coordinate acceptable, or should the head anchor be derived
+   from the role's proportions rule?
+2. **Step frame naming.** Roles name the frames in Russian (`Шаг 1`, `Шаг 2`).
+   The old assets use `run_1` / `run_2`. Keep those ids as the canonical frame
+   ids for generation output?
+3. **Corpse class.** `dead` is a body-class frame with head drawn? (The runner
+   is complete; do other roles' `dead` frames include head/weapon, or is the
+   corpse the same headless body class?)
+4. **Shooter items.** The shooter description lists 3 carbines + 3 heads; no
+   melee weapons. Confirm the shooter carries no other item.
+5. **One-handed melee items for shield role.** `shield` lists 3 shields as the
+   item class; confirm the shield is held with the hand included the same way a
+   weapon is.
+6. **Anchor set for item assets.** Which anchors does the vision verdict report
+   for an item (grip point only, or grip + muzzle/tip)?

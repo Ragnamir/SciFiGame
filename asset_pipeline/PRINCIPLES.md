@@ -43,10 +43,16 @@ Neither description is rewritten per run from whatever the generator produced.
 Additional drawing rules that the prompt carries and review enforces:
 
 - the two step frames must show clearly different leg phases;
-- enemy bodies are headless — the head is a separate asset; a helmet, when the
-  race has one, is drawn together with the head, never as its own part;
-- a weapon is drawn together with the hands that hold it, never pasted on top
-  of a body.
+- enemy body frames never include the head. The head asset is drawn per race:
+  a bare head or a helmet (human-style races) — whatever the race wears, three
+  visually distinct variants, never a helmet layer pasted over a head;
+- the hand is drawn **only** together with the weapon (hand + weapon is one
+  item asset); body frames have no hands and no head. The exception is the
+  `runner` role, which has no separate parts at all — its body frames are
+  complete with head and hands;
+- no two-handed melee weapons for enemies. Carbines are the only two-handed
+  item: one item asset per carbine, grip on the handle + forend;
+- a weapon is never pasted on top of a body.
 
 ### Removed concepts
 
@@ -61,7 +67,7 @@ Additional drawing rules that the prompt carries and review enforces:
 ## 3. The frame list is known before generation
 
 For every (race, role) pair the pipeline needs a declared list of animation
-frames: names, classes (body / corpse / helmet / item), and what each frame
+frames: names, classes (body / corpse / head / item), and what each frame
 shows. This list is the contract that:
 
 - the generator prompt is built from,
@@ -80,5 +86,12 @@ The vision LLM receives the real raster (never an ASCII/text stand-in) and
 answers deterministically: `pass` or `fail`, and on a pass the cut rectangles
 for every frame plus the anchor coordinates. On a pass, an ordinary script
 crops the image with those coordinates and builds the asset set and a test
-assembly, with no LLM calls and no heuristic branching. On a fail nothing is
-cut; the prompt is revised and the image regenerated.
+assembly, with no LLM calls and no heuristic branching.
+
+## 5. No retries, no prompt loops
+
+The pipeline generates one sheet per requested (race, role) pair, reviews it
+once, and moves on. A fail does not stop the run and does not trigger a
+re-prompt: the verdict, the image and the failed checks are saved, and the next
+pair proceeds. The user lists the pairs to regenerate and the pipeline picks up
+the current descriptions for those pairs.
