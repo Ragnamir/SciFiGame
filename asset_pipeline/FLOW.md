@@ -56,23 +56,28 @@ The race folder was renamed `undead` → `undying` to match the game content,
 - **Frame ids are English** in the prompt, the verdict and the output assets
   (mapping in §1a).
 
-### 1a. Frame id mapping (Russian description → canonical id)
+### 1a. Frame ids (canonical, taken from `game/content`)
 
-| description name | id | class |
+Ids are English in the prompt, the verdict and the output assets. The attack
+id is per-role, as the game content already names it:
+
+| description name | role | id |
 |---|---|---|
-| Шаг 1 / Шаг 2 | `run_1` / `run_2` | body |
-| Спокойная стойка | `idle` | body |
-| Удар вперёд | `attack` | body |
-| Удар щитом вперёд | `attack_shield` | body |
-| Изготовка к стрельбе | `aim` | body |
-| Полёт 1 / Полёт 2 | `fly_1` / `fly_2` | body |
-| Атака вниз | `attack_down` | body |
-| Мёртв | `dead` | corpse (body class) |
-| 3 варианта головы | `head_1..3` | head |
-| 3 варианта оружия / щита / карабина | `item_1..3` | item |
+| Шаг 1 / Шаг 2 | all | `run_1` / `run_2` |
+| Спокойная стойка | all but flyer | `idle` |
+| Удар вперёд | melee | `attack_overhead` / `attack_thrust` (see open question 4) |
+| Удар вперёд | heavy | `attack_slam` |
+| Удар вперёд | runner | `attack_lunge` |
+| Удар щитом вперёд | shield | `attack_lunge` |
+| Изготовка к стрельбе | shooter | `attack` |
+| Полёт 1 / Полёт 2 | flyer | `fly_1` / `fly_2` |
+| Атака вниз | flyer | `attack_dive` |
+| Мёртв | all | `dead` |
+| 3 варианта головы | all but runner | `helmet_1..3` |
+| 3 варианта оружия / щита / карабина | item roles | `carbine_1..3`, `shield_1..3`, or the item names (`cleaver`, `mace`, `pipe`, …) |
 
-The item names may stay descriptive per role (`cleaver`, `mace`, `pipe` for
-melee) — the ids must match the game's content file.
+Head ids keep the `helmet_N` naming used by `game/content` (`combos` refer to
+`helmet: helmet_N`), even for races whose head is not a helmet.
 
 ## 2. Generation
 
@@ -157,12 +162,20 @@ game content is changed by this document.
 
 ## Open questions
 
-1. **Item asset names.** `game/content` refers to specific item names
-   (`cleaver`, `mace`, `pipe`) while the role texts say "3 варианта оружия".
-   Keep those descriptive names, or switch to `item_1..3`?
-2. **Corpse as a class.** Should the manifest still group `dead` under `body`
-   (it is cut from the same canvas band) or under its own class? Its anchors
-   are `head`-only (plus none for items, since it carries no weapon).
-3. **Anchor for `head` on the corpse.** An (empty) head anchor on the corpse
-   is meaningless for composition; does the game ever need it? If not, the
-   corpse reports no anchors.
+1. **Corpse as a class.** Should the manifest group `dead` under `body` (it is
+   cut from the same canvas band and needs the same `head` anchor), or as its
+   own class? The corpse carries no weapon, so only `head` applies.
+2. **`aim` vs `attack` for the shooter.** `game/content/races/rebels/shooter.yaml`
+   lists `attack` (and a `crouch` that is now dropped). The role text says
+   "Изготовка к стрельбе" (aiming, not firing). Keep `attack` for compatibility
+   or name it `aim`?
+3. **`helmet_N` naming for non-helmet heads.** Content combos use
+   `helmet: helmet_N` for every race, including hive/xenos/mech whose heads are
+   not helmets. Keep `helmet_N` as the generic head item id, or rename the
+   content key to `head`?
+4. **Melee attack frames.** Content lists `attack_overhead` + `attack_thrust`
+   for rebels melee; the role text lists one "Удар вперёд". Does the new flow
+   keep one attack frame per role (renaming content), or keep both?
+5. **`flyer` has no `idle`.** The role text lists `fly_1`, `fly_2`,
+   `attack_down`, `dead`; content lists `idle` for flyer. Confirm flyer has no
+   standing frame.
