@@ -1,0 +1,27 @@
+{
+  "race": "hive",
+  "role": "shooter",
+  "model": "nano-banana-2.1",
+  "base_url": "https://plusvibeapi.ru",
+  "opts": {
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "job_id": "cmy326ulv0owwzy01pqfjbf2w",
+  "quote": {
+    "ok": true,
+    "priceRub": 2.71,
+    "isEstimate": false,
+    "chargeBasis": "quote",
+    "quoteId": "mq_dc050cba8ede8f6326ca8ea3",
+    "expiresAt": "2026-12-25T14:16:26.683Z",
+    "quoteTtlSeconds": 900
+  },
+  "cost_rub": "2.71",
+  "result_url": "https://plusvibeapi.ru/api/media/file/cmy326ulv0owwzy01pqfjbf2w/0?sig=1798812141.af1a6db714a70c8c58caa2ad58daf305",
+  "refs": [],
+  "prompt_file": "prompt.txt",
+  "sheet_file": "sheet.png",
+  "elapsed_s": 55.2
+}

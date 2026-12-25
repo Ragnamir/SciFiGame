@@ -1,0 +1,243 @@
+{
+  "verdict": "fail",
+  "style_match": 0.78,
+  "checks": [
+    {
+      "id": "frame_list",
+      "ok": true,
+      "note": "11 frames present: 4 body frames, 1 dead corpse, 3 heads, 3 carbines; no extra frames."
+    },
+    {
+      "id": "no_crouch",
+      "ok": true,
+      "note": "No crouch frame; attack is a standing aiming pose."
+    },
+    {
+      "id": "body_headless",
+      "ok": true,
+      "note": "All four body frames have an open neck hole and no head."
+    },
+    {
+      "id": "body_no_hands",
+      "ok": false,
+      "note": "Body frames show hand-like ends/fingers on the arms; arms do not end cleanly at wrists."
+    },
+    {
+      "id": "dead_clean",
+      "ok": true,
+      "note": "Dead frame is headless with an open neck hole and has no weapon."
+    },
+    {
+      "id": "heads_distinct",
+      "ok": false,
+      "note": "head_1..3 are near-identical in shell shape, eyes, mandibles, and antennae; not clearly distinct variants."
+    },
+    {
+      "id": "carbines_with_hands",
+      "ok": true,
+      "note": "Each carbine includes two gripping hands: rear hand on handle, forward hand under forend."
+    },
+    {
+      "id": "carbines_distinct",
+      "ok": true,
+      "note": "Three carbines differ in stock/loop shape, body contour, yellow dot placement, and barrel."
+    },
+    {
+      "id": "step_phases",
+      "ok": false,
+      "note": "run_1 and run_2 show the same leg phase (back leg bent, front leg straight); no opposite leg forward."
+    },
+    {
+      "id": "style_match",
+      "ok": true,
+      "note": "Palette, dark outlines, yellow glow, and pixel hatching broadly match image 2; body frames are slightly smoother/less densely hatched."
+    },
+    {
+      "id": "background",
+      "ok": true,
+      "note": "Flat uniform dark grey background (~#464646), no gradient, vignette, seam, or cast shadow."
+    },
+    {
+      "id": "safe_separation",
+      "ok": true,
+      "note": "All figures are isolated with clear gaps; no touching neighbours."
+    }
+  ],
+  "failed_checks": [
+    "body_no_hands",
+    "heads_distinct",
+    "step_phases"
+  ],
+  "frames": [
+    {
+      "id": "run_1",
+      "class": "body",
+      "rect": [
+        15,
+        65,
+        260,
+        365
+      ],
+      "anchor": {
+        "head": [
+          160,
+          105
+        ]
+      }
+    },
+    {
+      "id": "run_2",
+      "class": "body",
+      "rect": [
+        280,
+        65,
+        525,
+        365
+      ],
+      "anchor": {
+        "head": [
+          420,
+          105
+        ]
+      }
+    },
+    {
+      "id": "idle",
+      "class": "body",
+      "rect": [
+        550,
+        65,
+        765,
+        365
+      ],
+      "anchor": {
+        "head": [
+          680,
+          105
+        ]
+      }
+    },
+    {
+      "id": "attack",
+      "class": "body",
+      "rect": [
+        780,
+        65,
+        1005,
+        365
+      ],
+      "anchor": {
+        "head": [
+          900,
+          105
+        ]
+      }
+    },
+    {
+      "id": "dead",
+      "class": "corpse",
+      "rect": [
+        25,
+        475,
+        415,
+        655
+      ],
+      "anchor": {
+        "head": [
+          330,
+          570
+        ]
+      }
+    },
+    {
+      "id": "head_1",
+      "class": "head",
+      "rect": [
+        425,
+        475,
+        605,
+        625
+      ]
+    },
+    {
+      "id": "head_2",
+      "class": "head",
+      "rect": [
+        615,
+        475,
+        795,
+        625
+      ]
+    },
+    {
+      "id": "head_3",
+      "class": "head",
+      "rect": [
+        805,
+        475,
+        995,
+        625
+      ]
+    },
+    {
+      "id": "carbine_1",
+      "class": "item",
+      "rect": [
+        25,
+        775,
+        345,
+        935
+      ],
+      "anchor": {
+        "grip": [
+          150,
+          870
+        ],
+        "muzzle": [
+          335,
+          830
+        ]
+      }
+    },
+    {
+      "id": "carbine_2",
+      "class": "item",
+      "rect": [
+        355,
+        775,
+        675,
+        935
+      ],
+      "anchor": {
+        "grip": [
+          480,
+          870
+        ],
+        "muzzle": [
+          665,
+          830
+        ]
+      }
+    },
+    {
+      "id": "carbine_3",
+      "class": "item",
+      "rect": [
+        685,
+        775,
+        1005,
+        935
+      ],
+      "anchor": {
+        "grip": [
+          810,
+          870
+        ],
+        "muzzle": [
+          995,
+          830
+        ]
+      }
+    }
+  ]
+}

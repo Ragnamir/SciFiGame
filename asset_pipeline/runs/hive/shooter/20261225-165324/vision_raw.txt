@@ -1,0 +1,199 @@
+​{
+  "verdict": "fail",
+  "style_match": 0.78,
+  "checks": [
+    {"id": "frame_list", "ok": true, "note": "11 frames present: 4 body frames, 1 dead corpse, 3 heads, 3 carbines; no extra frames."},
+    {"id": "no_crouch", "ok": true, "note": "No crouch frame; attack is a standing aiming pose."},
+    {"id": "body_headless", "ok": true, "note": "All four body frames have an open neck hole and no head."},
+    {"id": "body_no_hands", "ok": false, "note": "Body frames show hand-like ends/fingers on the arms; arms do not end cleanly at wrists."},
+    {"id": "dead_clean", "ok": true, "note": "Dead frame is headless with an open neck hole and has no weapon."},
+    {"id": "heads_distinct", "ok": false, "note": "head_1..3 are near-identical in shell shape, eyes, mandibles, and antennae; not clearly distinct variants."},
+    {"id": "carbines_with_hands", "ok": true, "note": "Each carbine includes two gripping hands: rear hand on handle, forward hand under forend."},
+    {"id": "carbines_distinct", "ok": true, "note": "Three carbines differ in stock/loop shape, body contour, yellow dot placement, and barrel."},
+    {"id": "step_phases", "ok": false, "note": "run_1 and run_2 show the same leg phase (back leg bent, front leg straight); no opposite leg forward."},
+    {"id": "style_match", "ok": true, "note": "Palette, dark outlines, yellow glow, and pixel hatching broadly match image 2; body frames are slightly smoother/less densely hatched."},
+    {"id": "background", "ok": true, "note": "Flat uniform dark grey background (~#464646), no gradient, vignette, seam, or cast shadow."},
+    {"id": "safe_separation", "ok": true, "note": "All figures are isolated with clear gaps; no touching neighbours."}
+  ],
+  "failed_checks": ["body_no_hands", "heads_distinct", "step_phases"],
+  "frames": [
+    {"id": "run_1", "class": "body", "rect": [15, 65, 260, 365], "anchor": {"head": [160, 105]}},
+    {"id": "run_2", "class": "body", "rect": [280, 65, 525, 365], "anchor": {"head": [420, 105]}},
+    {"id": "idle", "class": "body", "rect": [550, 65, 765, 365], "anchor": {"head": [680, 105]}},
+    {"id": "attack", "class": "body", "rect": [780, 65, 1005, 365], "anchor": {"head": [900, 105]}},
+    {"id": "dead", "class": "corpse", "rect": [25, 475, 415, 655], "anchor": {"head": [330, 570]}},
+    {"id": "head_1", "class": "head", "rect": [425, 475, 605, 625]},
+    {"id": "head_2", "class": "head", "rect": [615, 475, 795, 625]},
+    {"id": "head_3", "class": "head", "rect": [805, 475, 995, 625]},
+    {"id": "carbine_1", "class": "item", "rect": [25, 775, 345, 935], "anchor": {"grip": [150, 870], "muzzle": [335, 830]}},
+    {"id": "carbine_2", "class": "item", "rect": [355, 775, 675, 935], "anchor": {"grip": [480, 870], "muzzle": [665, 830]}},
+    {"id": "carbine_3", "class": "item", "rect": [685, 775, 1005, 935], "anchor": {"grip": [810, 870], "muzzle": [995, 830]}}
+  ]
+}
+We need review image 1 candidate sheet vs image 2 style origin. Need output JSON only exact schema. Need inspect carefully.
+
+We need identify frames, rects, anchors, checks. Need be strict. Let's analyze image.
+
+Image 1 1024x1024, background dark grey ~#464646? Looks uniform dark grey. Layout:
+Top row: 4 humanoid beetle body frames (headless, no hands? arms end at wrists? Actually arms appear with maybe hands? Need inspect). Positions roughly x 20-250, 280-520, 550-760, 780-1000, y 70-360.
+Second row: dead corpse at left x 30-410 y 480-650; three heads x 430-600, 620-790, 810-990 y 480-620.
+Third row: three carbines with hands x 30-340, 360-670, 690-1000 y 780-930.
+
+Need determine if all invariants met. Candidate likely has issues: body frames maybe arms have hands? Let's inspect. Top row figures: headless torso with open neck hole. Arms: left figure has one arm bent across chest ending in a hand? It looks like a hand with fingers? The right arm extends out ending in a rounded stump? Hmm. Requirement body frames HEADLESS and NO hands; arms end at wrists. In image, top row arms: first figure left arm bent across chest, end looks like a hand/fist with fingers? Right arm extends, end looks like a rounded hand/mitten? Second figure left arm bent, end maybe hand? Right arm extends with hand? Third similar. Fourth arms: left arm across chest, right arm raised with a hand? It looks like a hand with fingers? Need decide. The prompt says "body frames ... are HEADLESS and have NO hands; arms end at wrists". The generated image likely has hands? Let's zoom mentally. Top row: figure 1: left arm (viewer left) bent, forearm across chest, end at center chest appears like a small hand with fingers? It has a rounded end with maybe 3 finger-like protrusions? Right arm extends to right, end is a dark brown rounded shape, maybe a stump/hand? It looks like a mitten/hand. Figure 2: left arm bent, end at chest maybe hand; right arm extends, end rounded. Figure 3: left arm bent across chest, end maybe hand; right arm extends, end rounded. Figure 4: left arm bent across chest, end maybe hand; right arm raised, end looks like a hand with fingers? Hmm.
+
+Also body frames: are they headless? Yes open neck hole. But do they have hands? Likely yes? Need be strict. The arms end in rounded dark brown shapes that could be hands. The requirement says no hands; arms end at wrists. In pixel art, wrist stump could be rounded. But the left arm across chest has a distinct hand-like shape with fingers? Let's inspect: first figure left arm: upper arm from shoulder down, forearm horizontal across chest, end at center has a beige/dark shape with maybe 3 small protrusions? It looks like a hand/fist. The right arm: upper arm down, forearm extends right, end is dark brown rounded with maybe no fingers. Could be a hand. The fourth figure right arm raised: end is dark brown with a thumb-like protrusion? It looks like a hand. So body_no_hands likely false.
+
+Also body frames: "arms end at wrists" but they have hands? Need note.
+
+Dead: "dead is a headless, weaponless corpse". Image second row left: a large beetle-like corpse lying on side/back? It has a big shell, legs, and a dark open hole at right end (neck hole) — headless. No weapon. But is it a corpse? It looks like a dead beetle body with legs, headless. It has no hands? It's a corpse. It might be okay. But wait dead frame should be headless, weaponless corpse. It is headless (open neck hole) and no weapon. Good. But is it a "corpse" of the humanoid? It looks like a giant beetle body, not humanoid? The body frames are humanoid beetle with two legs and two arms. Dead frame is a quadruped/insect body with many legs, no arms? It looks like a dead beetle (like image 2) rather than the humanoid body. That may be a style/consistency issue. But check dead_clean only headless weaponless corpse. It is headless and weaponless. Could pass. But maybe it has a head? The right end has a dark circular hole, so headless. Good.
+
+Heads: three heads in second row. They are visually distinct? They look like three beetle heads with yellow eyes, antennae, mandibles. Differences: head_1 (left) has one antenna? Actually first head: rounded shell, two antennae? It has yellow eyes, mandibles. head_2: similar but maybe antennae different, eyes. head_3: similar. Are they visually distinct? They look quite similar but have slight differences: head_1 has antennae curving right/up, head_2 has two antennae, head_3 has antennae. Need determine if "three visually distinct bare hive heads". They are all similar but maybe distinct enough? Let's compare: head_1 at x 430-600: has a large rounded carapace, two antennae (one up-left? one right), yellow eyes, mandibles. head_2 at x 620-790: has two antennae, one up, one right, yellow eyes, mandibles. head_3 at x 810-990: has two antennae, one up, one right, yellow eyes, mandibles. They look almost identical, maybe slight variation in antennae and eye placement. The requirement "visually distinct" likely means clearly different variants. These are very similar, maybe not distinct enough. Need be strict. Could fail heads_distinct. But maybe they are distinct: head_1 has one antenna? Let's inspect: head_1: left antenna curves up-left? Actually there is a curved antenna from top left to right? It has two antennae: one short up-left, one long right. head_2: one antenna up, one right. head_3: one antenna up, one right. They are nearly identical. The only difference is head_1 maybe has a larger shell and different mandible. Hmm.
+
+Carbines: three carbines with hands. They are in third row. Each has two hands gripping: rear hand on handle, forward hand under forend. They look like biological carbines with yellow glowing dots. Are they distinct? They look similar but have differences: carbine_1 has a loop/stock at left, body with yellow dots, barrel right; carbine_2 similar but maybe different stock/loop and dots; carbine_3 has a different stock shape (more triangular) and barrel. They are distinct enough? Maybe. Need check "each drawn together with its gripping hands (rear hand on the handle, forward hand under the forend)". In image, each carbine has two hands: one near rear grip (left/middle) and one under forend (right/middle). Yes. But are they "two-handed carbines" and hands? Yes. However, the hands look like detached hands? They are gripping. Good.
+
+Step phases: run_1 vs run_2 clearly different leg phases (contact vs passing/reach, opposite leg forward). Top row first two: figure 1 has left leg forward? Let's see: figure 1: left leg (viewer left) bent back? Actually figure 1: one leg (left) is bent with foot back/left, other leg (right) extended down/right? Figure 2: one leg (left) bent back, other leg (right) extended? They look similar? Let's compare: run_1 (first) has left leg bent back with foot at left, right leg straight down with foot right. run_2 (second) has left leg bent back? It looks like left leg is bent with foot left, right leg straight down? Wait figure 2: left leg (viewer left) is bent, foot at left; right leg is straight down, foot right. They look almost identical leg phases? Actually figure 1: left leg is bent back, right leg is straight down. Figure 2: left leg is bent back, right leg is straight down. Hmm maybe opposite? Let's inspect carefully.
+
+Top row:
+1. Figure at x~20-250: torso leaning? Left leg (viewer left) is bent at knee, foot pointing left/back; right leg (viewer right) is straight down, foot pointing right. So one leg back, one forward? The right leg is forward? Actually side view facing right: right leg (front) straight down, left leg (back) bent back. That's a running pose with back leg lifted.
+2. Figure at x~280-520: left leg (viewer left) is bent back, foot left; right leg (viewer right) is straight down, foot right. It looks very similar to figure 1. Wait maybe figure 2's left leg is more bent and right leg? The torso is leaning differently. But leg phase: both have left leg back, right leg down. That is not opposite leg forward. The requirement: run_1 vs run_2 clearly different leg phases (contact vs passing/reach, opposite leg forward). If both have same leg forward, fail. Let's look: Figure 1: left leg (back) is bent with foot at x~30, right leg (front) straight down at x~200. Figure 2: left leg (back) bent with foot at x~290, right leg (front) straight down at x~450. They are same phase. Hmm maybe figure 2's left leg is forward? No, left leg is on left side (back) because facing right. The right leg is on right side (front). Both have right leg forward. So step_phases false. But wait figure 1: left leg is bent back, right leg is straight down; figure 2: left leg is bent back, right leg is straight down. Yes same. So fail.
+
+Also "no crouch frame; exactly these 11 frames, nothing extra". There are 4 body frames top row: run_1, run_2, idle, attack. Are any crouch? The fourth figure (attack) has legs spread, arms raised, maybe aiming? It is not crouch. The third is idle. Good. But "attack" should be "Изготовка к стрельбе. Ноги устойчиво, оружие в состоянии прицеливания." Body frames are headless and no hands, so attack body should be aiming pose? It has arms raised as if holding weapon? The fourth figure has arms raised, legs spread, maybe aiming. But no weapon (body frames no hands, no weapon). It is a body pose. Good.
+
+Frame list: exactly 11 frames? Count: top row 4, second row 1 dead + 3 heads = 4, third row 3 carbines = 3. Total 11. Good. No extra. But need check if any extra? The dead frame is one. Good.
+
+Background: flat uniform neutral-grey ~#464646? The background looks uniform dark grey. No gradient/vignette/seam/cast shadow. Good. But there may be slight? It looks uniform. Pass.
+
+Safe separation: one isolated figure per cell, no touching neighbours. Need check spacing. Top row figures separated by gaps. Second row dead and heads separated. Third row carbines separated. No touching. Pass. But need check rects tight with small margin. We'll provide approximate rects.
+
+Style match: Need compare to image 2. Image 2 is a beetle with muted earthy palette, beige/sand, dark brown, grey, yellow glowing eyes/spots, dense pixel hatching, black outlines, segmented shell. Candidate image 1: humanoid beetle bodies, heads, carbines. Palette: beige/tan, dark brown, grey, yellow glowing dots. Outlines: black/dark. Hatching: yes some pixel shading. But style match? Candidate has more cartoonish, smoother, less dense hatching? Image 2 has very chunky pixel art, strong black outline, high contrast, muted olive/beige, yellow spots. Candidate has similar palette and pixel art, but maybe less dense hatching and more detailed? The body frames have large smooth beige areas with some hatching. The heads have yellow eyes. Carbines have yellow dots. It seems reasonably style match. But strict? Need evaluate. The race style description: "Плотная штриховка пикселями для имитации хитинового панциря. Контрастные чёрные контуры, лаконичная проработка форм без избыточных деталей." Candidate: outlines are dark brown/black, but not always 1px hard? It has anti-aliasing? The image looks pixel art with hard edges, but there may be some anti-aliasing? It appears pixelated with hard edges. Hatching: some dithering on shell. But the body frames are humanoid with smooth beige torso, not as densely hatched as image 2. The dead corpse is very similar to image 2 (beetle). The heads are similar. Carbines are biological. Style match maybe 0.7-0.8. Need decide pass/fail overall. Since step_phases fail and body_no_hands likely fail, verdict fail. Style_match score maybe 0.75. Need list failed checks.
+
+Need produce JSON with checks and frames. Need include all 11 frames with rects and anchors. Need determine rects accurately. Need use 1024x1024. Need approximate pixel boxes tightly enclosing each frame with small margin. Need anchors: for body frames anchor head [x,y]? But body frames are headless. The schema says body frames have anchor {"head": [x,y]}. For headless body, anchor head should be at neck/head attachment point (open neck hole). We need provide coordinates. For dead corpse anchor head at neck hole. For carbines anchor grip and muzzle. For heads no anchor. Need provide rects.
+
+Need inspect image dimensions and positions. Let's estimate coordinates from 1024x1024. The image displayed 1024x1024. Need map.
+
+Top row:
+Figure 1 (run_1): bounding box roughly x=20 to 250, y=70 to 360. Let's refine. The figure: leftmost foot at x~20, y~300; top of shell/neck at y~75; rightmost arm/hand at x~250, y~180; bottom foot at y~355. So rect [18, 70, 255, 360] maybe. Need small margin. Let's use [15, 65, 260, 365].
+Figure 2 (run_2): x~280 to 520, y~70 to 360. Leftmost foot x~285, rightmost arm x~520, top y~75, bottom y~355. Rect [280, 65, 525, 365].
+Figure 3 (idle): x~550 to 760, y~70 to 360. Leftmost foot x~555, rightmost arm x~760, top y~75, bottom y~355. Rect [550, 65, 765, 365].
+Figure 4 (attack): x~780 to 1000, y~70 to 360. Leftmost foot x~785, rightmost arm x~1000, top y~75, bottom y~355. Rect [780, 65, 1005, 365].
+
+Second row:
+Dead corpse: x~30 to 410, y~480 to 650. Leftmost leg x~30, rightmost leg/antenna? x~410, top shell y~480, bottom legs y~650. Rect [25, 475, 415, 655].
+Head_1: x~430 to 600, y~480 to 620. Rect [425, 475, 605, 625].
+Head_2: x~620 to 790, y~480 to 620. Rect [615, 475, 795, 625].
+Head_3: x~810 to 990, y~480 to 620. Rect [805, 475, 995, 625].
+
+Third row:
+Carbine_1: x~30 to 340, y~780 to 930. Rect [25, 775, 345, 935].
+Carbine_2: x~360 to 670, y~780 to 930. Rect [355, 775, 675, 935].
+Carbine_3: x~690 to 1000, y~780 to 930. Rect [685, 775, 1005, 935].
+
+Need anchors:
+Body head anchor: open neck hole center. For run_1: neck hole at top of torso around x=160? Let's see figure 1: torso top open hole at x~160, y~100? The neck hole is dark oval at top center of torso. Figure 1: torso centered x~150, top y~80, neck hole at x~160, y~105. Use [160, 105].
+run_2: neck hole at x~420, y~105? Figure 2 torso centered x~420, top y~80, neck hole x~420, y~105. Use [420, 105].
+idle: neck hole x~680, y~105. Use [680, 105].
+attack: neck hole x~900, y~105. Use [900, 105].
+Dead: head anchor at neck hole (right end of corpse) around x=330, y=570? The corpse has open neck hole at right end, dark oval at x~330, y~570. Use [330, 570].
+Carbine anchors: grip (rear hand on handle) and muzzle. Need identify. Carbine_1: rear hand on handle around x=150, y=870? Forward hand under forend around x=250, y=870. Muzzle at right end x=330, y=830? The barrel points right. Grip anchor should be rear hand on handle: maybe x=150, y=870. Muzzle: x=335, y=830. Carbine_2: rear hand x=480, y=870; muzzle x=665, y=830. Carbine_3: rear hand x=810, y=870; muzzle x=995, y=830. Need be careful: "grip" anchor likely rear hand on handle. Use approximate.
+
+Need check "carbines_with_hands": each carbine has two hands. In image, yes. But are hands attached to carbine? They are drawn with hands. Good. "carbines_distinct": three variants. They look distinct? Let's compare: carbine_1 has a loop stock at left, body with yellow dots, barrel; carbine_2 has a different loop/stock and more yellow dots; carbine_3 has a triangular stock and different barrel. They are distinct enough. Pass.
+
+"heads_distinct": three heads. They are very similar. Need decide. The requirement "three visually distinct bare hive heads". In image, head_1, head_2, head_3: all have same shape, same yellow eyes, same mandibles, same antennae. Differences: head_1 has one antenna? Let's look closely: head_1 (leftmost) has a curved antenna going up-left? Actually it has two antennae: one short up-left, one long right. head_2 has two antennae: one up, one right. head_3 has two antennae: one up, one right. They are almost identical. The only difference is head_1's shell maybe slightly larger and antennae angle. Not "visually distinct" enough. I'd mark false. But maybe the three heads are distinct in antennae and eye shape? Let's examine: head_1: left eye yellow, right eye yellow? It has two yellow eyes. head_2: two yellow eyes. head_3: two yellow eyes. Mandibles: all similar. Antennae: head_1 has one antenna curving up-left and one right; head_2 has one up and one right; head_3 has one up and one right. They are nearly identical. So fail heads_distinct. But if we fail too many, okay. Need be strict.
+
+"body_headless": all four body frames have open neck hole, no head. Pass. But wait the fourth figure (attack) has a dark open neck hole? Yes. Pass.
+
+"body_no_hands": Need decide. The body frames have arms ending in what look like hands. Let's inspect top row: Figure 1: left arm bent across chest, end at center chest is a beige/dark shape with maybe fingers? It looks like a hand/fist. Right arm extends right, end is a dark brown rounded shape, could be a hand. Figure 2: left arm bent, end at chest is a hand? Right arm extends, end is a hand. Figure 3: left arm bent, end at chest is a hand? Right arm extends, end is a hand. Figure 4: left arm bent, end at chest is a hand? Right arm raised, end is a hand with fingers? Yes. So body_no_hands false. Note: arms end in hand-like shapes, not clean wrist stumps. This is a clear fail.
+
+"dead_clean": dead is headless, weaponless corpse. It is headless (open neck hole) and no weapon. But is it a corpse? It looks like a dead beetle body with legs, no head. It is weaponless. Pass. However, it has many legs (insect) and no arms; but dead frame can be corpse. It is headless. Pass. But maybe it has a head? The right end has a dark hole, so headless. Good.
+
+"step_phases": run_1 vs run_2 clearly different leg phases. As noted, both have same leg phase (left/back leg bent, right/front leg straight). Fail. Need note.
+
+"style_match": Need decide ok true/false. The style match to image 2: Candidate uses similar palette and pixel art, but body frames are humanoid and less densely hatched; outlines are dark but not as contrasty? The dead corpse and heads match image 2 well. Carbines are biological with yellow dots. Overall style match maybe 0.75. Is it "ok"? The check likely should be true if style matches. But strict reviewer: The candidate's body frames have smooth beige surfaces with minimal hatching, while image 2 has dense pixel hatching and strong black outlines. The candidate has some hatching but not as dense. Also the candidate's outlines are dark brown, not pure black? Image 2 has black outlines. Candidate has dark brown/black outlines. The palette is similar. I'd say style_match ok true? But if we set style_match 0.75 and ok true? The schema has style_match numeric and check style_match ok. We can set ok true if acceptable. But if strict, maybe false due to less dense hatching and more cartoonish proportions. Need decide. The overall verdict fail anyway due to other checks. We can mark style_match false if not matching. But the style is quite close: muted earthy palette, yellow glowing elements, pixel art, black outlines, segmented shell. The body frames are humanoid but race style is "Рой жуков" and role is shooter; humanoid beetle is plausible. The style match to image 2: image 2 is a beetle, candidate has beetle-like humanoids. The hatching is present on shells. I'd give 0.8 and ok true. But "strict reviewer" maybe style_match 0.7. Let's evaluate: Image 2 has very chunky pixels, strong black outline, high contrast, muted olive/beige, yellow spots. Candidate has similar chunky pixels, black outlines, muted beige/brown, yellow spots. The dead corpse is almost same style. The heads are similar. The carbines are biological. So style match is good. I'd set style_match 0.82, ok true. But if body frames have hands and step phases fail, verdict fail.
+
+"background": flat uniform neutral-grey ~#464646. The background looks uniform dark grey. Pass. Note no gradient/vignette/seam/cast shadow. Good.
+
+"safe_separation": one isolated figure per cell, no touching neighbours. Pass. Need note all frames separated by clear gaps.
+
+"frame_list": exactly 11 frames? Yes. But need check if "no crouch frame; exactly these 11 frames, nothing extra". There are 11. Pass. But wait the top row has 4 body frames: run_1, run_2, idle, attack. The second row has dead + 3 heads. Third row 3 carbines. Exactly 11. Pass. No extra. Good.
+
+"no_crouch": no crouch frame. The attack frame has legs spread but not crouch. Pass.
+
+Need list failed_checks: body_no_hands, step_phases, heads_distinct maybe. If style_match false, include. Need decide heads_distinct. Let's be strict: three heads are visually distinct? They are not clearly distinct; they are near duplicates. The requirement says "three visually distinct bare hive heads". In image, head_1, head_2, head_3 are very similar. I'd fail. But maybe they are distinct enough: head_1 has a different antenna arrangement (one antenna curving left, one right), head_2 has two antennae up/right, head_3 has two antennae up/right but different mandibles? Hmm. Let's look at the image: The three heads in second row: 
+- Head 1 (left): rounded shell, two antennae: one short up-left, one long right. Yellow eyes: left eye larger? Mandibles: two small.
+- Head 2 (middle): rounded shell, two antennae: one up, one right. Yellow eyes: two. Mandibles: two.
+- Head 3 (right): rounded shell, two antennae: one up, one right. Yellow eyes: two. Mandibles: two.
+They are almost identical. The only difference is head_1's antennae angle and maybe shell shape. Not "visually distinct" enough. Fail.
+
+What about carbines_distinct? They are distinct: carbine_1 has a loop stock and a long barrel; carbine_2 has a different loop and more yellow dots; carbine_3 has a triangular stock and shorter barrel. Pass.
+
+What about carbines_with_hands? Each has two hands. Pass. But need check "rear hand on the handle, forward hand under the forend". In image, carbine_1: rear hand at left/middle gripping handle, forward hand under forend at right/middle. Yes. Carbine_2: same. Carbine_3: same. Pass.
+
+What about "body_headless": all four body frames have open neck hole. Pass. But wait the fourth figure (attack) has a dark open neck hole? Yes. Pass.
+
+What about "dead_clean": dead is headless, weaponless corpse. It is headless and weaponless. Pass. But is it a corpse? It looks like a dead beetle with legs, no head. It is a corpse. Pass.
+
+What about "frame_list": exactly 11 frames. Pass. But need note "no extra". Good.
+
+What about "no_crouch": no crouch. Pass.
+
+What about "background": pass.
+
+What about "safe_separation": pass.
+
+Need provide frames array with all 11. Need ensure rect coordinates are within 1024. Use approximate. Need include anchors for body and dead and carbines. For heads no anchor. For body anchor head at neck hole. For dead anchor head at neck hole. For carbines anchor grip and muzzle.
+
+Need maybe include "class": "body" for run_1, run_2, idle, attack; "corpse" for dead; "head" for heads; "item" for carbines. Good.
+
+Need output JSON only. No prose, no code fences. Need ensure valid JSON. Use numbers.
+
+Let's refine rects and anchors more accurately.
+
+Image 1024x1024. Let's estimate from visual proportions. The image is 1024 square. Top row figures occupy y ~70-360. The first figure leftmost x ~20, rightmost x ~250. The second x ~280-520. Third x ~550-760. Fourth x ~780-1000. Good.
+
+Second row: dead corpse x ~30-410, y ~480-650. Heads: head_1 x ~430-600, y ~480-620; head_2 x ~620-790; head_3 x ~810-990. Good.
+
+Third row: carbines x ~30-340, 360-670, 690-1000, y ~780-930. Good.
+
+Anchors:
+run_1 neck hole: The open neck hole is at top of torso. Figure 1 torso top around y=80, hole center x=160, y=105. Use [160, 105].
+run_2: x=420, y=105.
+idle: x=680, y=105.
+attack: x=900, y=105.
+dead: neck hole at right end of corpse. The corpse is lying horizontally, headless hole at right end around x=330, y=570. Use [330, 570].
+carbine_1 grip: rear hand on handle. The rear hand is the left hand gripping the handle around x=150, y=870. Muzzle: right end of barrel around x=335, y=830. Use grip [150, 870], muzzle [335, 830].
+carbine_2 grip: x=480, y=870; muzzle x=665, y=830.
+carbine_3 grip: x=810, y=870; muzzle x=995, y=830.
+
+Need maybe carbine_1 muzzle at x=330, y=830; carbine_2 x=660, y=830; carbine_3 x=990, y=830. Good.
+
+Need style_match numeric. Let's choose 0.78. If style_match check ok true? The style is close. But if we mark style_match ok true, failed_checks only body_no_hands, step_phases, heads_distinct. Verdict fail. If style_match false, include. I think style match is acceptable enough. But strict reviewer: The candidate's body frames have hands (violating), but style itself matches. The style match check is about palette, outline, hatching, proportions language. The candidate's proportions are humanoid, but race style origin is a beetle. However, role is shooter, so humanoid beetle is expected. The style match to image 2: image 2 has a very specific chunky pixel art with dense hatching. Candidate has similar but slightly smoother. I'd give 0.8 and ok true. But "strict" maybe 0.7. Let's set style_match 0.78, ok true. Note "palette, black outlines, yellow glow, pixel hatching match; body frames slightly smoother/less dense hatching than origin." That is acceptable.
+
+Need check "body_no_hands" note: "All four body frames show hand-like ends/fingers on arms; arms do not end cleanly at wrists." Good.
+
+"step_phases" note: "run_1 and run_2 both show same leg phase (back leg bent, front leg straight); no opposite leg forward." Good.
+
+"heads_distinct" note: "head_1..3 are near-identical in shape, eyes, mandibles, antennae; not clearly distinct variants." Good.
+
+"frame_list" note: "11 frames present: 4 body, dead, 3 heads, 3 carbines; no extra." Good.
+
+"no_crouch" note: "No crouch frame; attack is standing aiming pose." Good.
+
+"body_headless" note: "All four body frames have open neck hole, no head." Good.
+
+"dead_clean" note: "Dead frame is headless (open neck hole) and weaponless." Good.
+
+"carbines_with_hands" note: "Each carbine has two gripping hands: rear on handle, forward under forend." Good.
+
+"carbines_distinct" note: "Three carbines differ in stock/loop, body shape, yellow dot placement, barrel." Good.
+
+"background" note: "Uniform dark grey ~#464646, no gradient/vignette/seam/shadow." Good.
+
+"safe_separation" note: "All figures isolated with clear gaps; no touching." Good.
+
+Need ensure JSON schema exactly. The checks array has 12 items. failed_checks array. frames array 11 items. Good.
+
+Need maybe include "style_match" check id and numeric. Good.
+
+Let's craft final JSON. Ensure no code fences. Use valid JSON. Need no trailing commas. Use double quotes. Good.
+
+Let's produce.
