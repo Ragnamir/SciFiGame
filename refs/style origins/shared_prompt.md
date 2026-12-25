@@ -22,20 +22,42 @@ Art style
 Assembly rules (the game composites the parts later)
 - Frames classed as body show the figure WITHOUT head and WITHOUT hands, except
   the runner role, whose frames are complete (head, hands and all).
+- Body-frame arms end at the wrist joint: the arm stops in a clean wrist end.
+  Never draw a hand, fingers, a mitten, a claw or a paw at the end of a body
+  arm.
 - The corpse frame (dead) has NO head and NO weapon, except the runner role,
   where the corpse is complete.
-- A weapon, shield or carbine is drawn together with the gripping hand as one
-  separate item. For a carbine one item covers both grip points: the hand on
-  the handle and the hand on the forend.
+- A weapon, shield or carbine is drawn together with ONLY the hands that grip
+  it, as one separate item. Cut at the wrist: draw the hand and the wrist, NEVER
+  the forearm or any part of the arm above the wrist.
+- Hands on an item are always closed in a firm grip on the item: for a carbine
+  the rear hand is closed around the handle and the forward hand is closed
+  under the forend; the two hands are held on the weapon in a shooting grip,
+  never open, flat or relaxed. For a one-handed weapon, shield or shield-like
+  item: one closed hand on the grip.
 - The head asset is drawn separately, one asset per race: a bare head or a
-  helmet, whatever the race wears.
+  helmet, whatever the race wears. The three head variants are three clearly
+  different heads — each variant carries its own unique, race-appropriate
+  defining detail (for example a protruding horn, or huge open mandibles, or a
+  second pair of eyes with segmented antennae), and no two variants share that
+  detail.
+- The three item variants (weapons, shields, carbines) are three clearly
+  different objects — each variant carries its own unique, race-appropriate
+  defining detail (for example a longer barrel, a sight, an oversized magazine,
+  a glowing yellow outgrowth, a bony ridge), and no two variants share that
+  detail.
 - Do NOT paint a head, hand or weapon into a body frame, and do NOT paste a
   weapon onto a body.
 
 Frame rules
 - Same figure, same proportions, same limb count in every body frame.
-- Step frames: the two step frames (run_1, run_2) must show clearly different
-  leg phases — contact pose vs. passing/reach pose, opposite leg forward.
+- Step frames: run_1 and run_2 form a true walk cycle. In run_1 one leg is
+  stretched forward in a contact pose while the other is back and bent; in
+  run_2 the legs swap — the opposite leg is forward and the first leg is back
+  or passing under the body. The thigh and shin angles must visibly mirror, not
+  just the feet; the figure keeps the same facing direction and body height.
+  Near-identical legs in the two step frames = fail. This applies to every
+  role that has step frames.
 - No crouch frame for any role.
 - Draw exactly the frames listed for the role, no more and no fewer.
 ```

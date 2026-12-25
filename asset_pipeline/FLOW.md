@@ -141,15 +141,25 @@ directory. The saved prompt is enough to reproduce the run by hand.
 ### 2b. Rules the prompt must carry and review must enforce
 
 1. **Step phase.** `run_1` and `run_2` legs clearly different — contact pose vs
-   passing/reach pose, opposite leg forward. Near-identical legs = fail.
+   passing/reach pose, opposite leg forward (thigh and shin angles visibly
+   mirrored, not just the feet). Near-identical legs = fail. Applies to every
+   role with step frames.
 2. **Heads separate.** Enemy body frames are headless; the head asset is drawn
    on its own. A head on a body = fail (except `runner`).
 3. **Corpse clean.** `dead` has no head and no weapon (except `runner`).
-4. **Weapons carry hands.** A weapon is drawn together with the gripping hand
-   as one item; the shield likewise. A floating weapon or a handless body
-   (non-runner) = fail.
+4. **Weapons carry hands only.** A weapon, shield or carbine is drawn together
+   with ONLY the hands that grip it, cut at the wrist; no forearm or arm above
+   the wrist. Hands are always closed in a firm grip on the item (for a carbine:
+   rear hand closed on the handle, forward hand closed under the forend, a
+   shooting grip). A floating weapon, a forearm, an open/relaxed hand, or a
+   handless body (non-runner) = fail.
 5. **No crouch, no extra frames.** Only the frames the role description lists
    are drawn; the sheet may not add or drop poses.
+6. **Distinct variants.** The three head variants and the three item variants
+   must each carry their own race-appropriate defining detail (for example a
+   horn, oversized mandibles, extra eyes, a longer barrel, a sight, an oversized
+   magazine, a glowing growth, a bony ridge); no two variants share the detail.
+   Near-identical variants = fail.
 
 ## 3. Vision review — deterministic, coordinate-bearing answer
 
