@@ -25,3 +25,13 @@ on pass, a deterministic script cuts the sheet and builds the asset set.**
 - `FLOW.md` — the agreed flow, the known generation errors, the review and
   cut contract, and the open questions.
 - `INVENTORY.md` — what exists in the repo today against the inputs.
+
+## Style inputs
+
+All prompt inputs live under `refs/style origins/`:
+
+- `shared_prompt.md` — the invariant first layer of every prompt;
+- `races/<race>/style.txt` + `style.jpg` — what the race looks like;
+- `roles/<role>/description.txt` — what the role does and which frames it has.
+
+Every run saves the exact prompt sent to the image model as `prompt.txt`.

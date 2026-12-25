@@ -65,19 +65,28 @@ id is per-role, as the game content already names it:
 |---|---|---|
 | Шаг 1 / Шаг 2 | all | `run_1` / `run_2` |
 | Спокойная стойка | all but flyer | `idle` |
-| Удар вперёд | melee | `attack_overhead` / `attack_thrust` (see open question 4) |
+| Удар вперёд | melee | `attack` (one frame per role) |
 | Удар вперёд | heavy | `attack_slam` |
 | Удар вперёд | runner | `attack_lunge` |
 | Удар щитом вперёд | shield | `attack_lunge` |
-| Изготовка к стрельбе | shooter | `attack` |
+| Изготовка к стрельбе | shooter | `attack` (shooting is what this frame is; the name stays `attack`) |
 | Полёт 1 / Полёт 2 | flyer | `fly_1` / `fly_2` |
 | Атака вниз | flyer | `attack_dive` |
 | Мёртв | all | `dead` |
-| 3 варианта головы | all but runner | `helmet_1..3` |
+| 3 варианта головы | all but runner | `head_1..3` |
 | 3 варианта оружия / щита / карабина | item roles | `carbine_1..3`, `shield_1..3`, or the item names (`cleaver`, `mace`, `pipe`, …) |
 
-Head ids keep the `helmet_N` naming used by `game/content` (`combos` refer to
-`helmet: helmet_N`), even for races whose head is not a helmet.
+Head ids are `head_1..3` and the content key changes from `helmet:` to
+`head:` for every race. A `helmet_N` name makes the model draw a helmet on
+races that have no helmet; the head asset is the race's head, helmet included
+when the race wears one. Content is not changed by this document (§Scope note);
+this is the naming the new pipeline will emit.
+
+`flyer` has no `idle` frame: a flyer is in flight even when it stays in place —
+wings beat, the jetpack plume vents. Its only body frames are `fly_1`, `fly_2`,
+`attack_dive` and `dead`.
+
+`dead` stays a `body`-class frame (same canvas band, same `head` anchor).
 
 ## 2. Generation
 
@@ -89,22 +98,45 @@ Head ids keep the `helmet_N` naming used by `game/content` (`combos` refer to
 
 ### 2a. Prompt layers
 
-The prompt is layered, in this order; the text LLM fills layers 2–4, layer 1
-is a fixed template that is never rewritten per run:
+The prompt is layered, in this order. Layer 1 is a file on disk and is never
+rewritten per run; the text LLM fills layers 2–4:
 
-1. **Shared invariant block** — the same for every (race, role): side view,
-   every figure faces right, pixel art, one figure per cell, no touching
-   neighbours, flat uniform neutral-grey background, no shadows/vignette/
-   seams, hard 1px outline, posterised flat tones, no anti-aliasing, no
-   text or labels, plus the separation rules (body frames headless and
-   handless, corpse headless and weaponless, a weapon is drawn with its hand,
-   no crouch, no frames beyond the list).
-2. **Race description** — `style.txt` (content, palette, proportions).
-3. **Role description** — `description.txt` (behaviour, frames, relative size).
+1. **Shared invariant block** — `refs/style origins/shared_prompt.md`, the same
+   for every (race, role): side view, every figure faces right, pixel art, one
+   figure per cell, no touching neighbours, flat uniform neutral-grey
+   background, no shadows/vignette/seams, hard 1px outline, posterised flat
+   tones, no anti-aliasing, no text or labels, plus the separation rules (body
+   frames headless and handless, corpse headless and weaponless, a weapon is
+   drawn with its hand, no crouch, no frames beyond the list).
+2. **Race description** — `races/<race>/style.txt` (content, palette,
+   proportions).
+3. **Role description** — `roles/<role>/description.txt` (behaviour, frames,
+   relative size).
 4. **Artistic part** — composed by the text LLM for the (race, role) pair: the
    concrete look of the figure, its silhouette, stance details, how the race's
-   materials read in this role. Free-form, but it **must not** contradict the
-   race/role descriptions, the frame list, or any invariant rule.
+   materials read in this role (hive shield = chitin plates over grown body,
+   mech flyer = jetpack). Free-form, one short paragraph, but it **must not**
+   contradict the race/role descriptions, the frame list, or any invariant
+   rule; it is the only layer the text LLM writes.
+
+The layer-4 text is part of the prompt that goes to the image model, so it is
+reviewed with the rest. The **prompt that was actually sent to the image model
+is saved verbatim** for every run, together with the sheet and the verdict.
+
+### 2c. Saved run outputs
+
+For every (race, role) run the pipeline saves under the run's output directory:
+
+- `prompt.txt` — the exact prompt sent to the image model (all four layers;
+  the shared block is copied in, not referenced, so the file is self-contained);
+- `sheet.png` — the generated sheet;
+- `verdict.json` — the vision verdict (pass/fail, failed checks, cut
+  rectangles, anchors);
+- on pass, the cut assets (parts, palette, anchors, manifest) and the test
+  assembly/preview.
+
+Nothing is overwritten silently: a re-run writes a new timestamped run
+directory. The saved prompt is enough to reproduce the run by hand.
 
 ### 2b. Rules the prompt must carry and review must enforce
 
@@ -157,25 +189,24 @@ those pairs.
 
 These are docs-only decisions for now. `refs/*/run.yaml` still contain
 `absent_by_design`, `crouch` rows, and band grids; `game/content` still lists
-`crouch` for shooters and `attack` variants. No asset generator, run config or
-game content is changed by this document.
+`crouch`, `attack_overhead`/`attack_thrust` for melee and `helmet:` as the
+combos key. No asset generator, run config or game content is changed by this
+document. Content updates implied by the new flow: `head:` instead of
+`helmet:`, melee `attack` as one frame, no `crouch`, shooter attack frame is
+`attack`, flyer has no `idle`.
 
 ## Open questions
 
-1. **Corpse as a class.** Should the manifest group `dead` under `body` (it is
-   cut from the same canvas band and needs the same `head` anchor), or as its
-   own class? The corpse carries no weapon, so only `head` applies.
-2. **`aim` vs `attack` for the shooter.** `game/content/races/rebels/shooter.yaml`
-   lists `attack` (and a `crouch` that is now dropped). The role text says
-   "Изготовка к стрельбе" (aiming, not firing). Keep `attack` for compatibility
-   or name it `aim`?
-3. **`helmet_N` naming for non-helmet heads.** Content combos use
-   `helmet: helmet_N` for every race, including hive/xenos/mech whose heads are
-   not helmets. Keep `helmet_N` as the generic head item id, or rename the
-   content key to `head`?
-4. **Melee attack frames.** Content lists `attack_overhead` + `attack_thrust`
-   for rebels melee; the role text lists one "Удар вперёд". Does the new flow
-   keep one attack frame per role (renaming content), or keep both?
-5. **`flyer` has no `idle`.** The role text lists `fly_1`, `fly_2`,
-   `attack_down`, `dead`; content lists `idle` for flyer. Confirm flyer has no
-   standing frame.
+1. **Shooter art has a muzzle anchor**, and the shooting frame is `attack`:
+   the gun is held horizontally while aiming. Where does the muzzle point at
+   the moment of the shot — is the muzzle anchor reported per frame
+   (`attack` only) or once per carbine item? Currently the doc says per item
+   (single `muzzle` anchor); confirm the projectile spawns from that static
+   item anchor.
+2. **`head_1..3` id and content key.** This changes `game/content`
+   (`combos`: `helmet:` → `head:`). Ok to make this a code change when
+   implementation starts, or does the pipeline keep emitting `helmet_N` and
+   the rename is separate?
+3. **Shared block is copied into `prompt.txt`.** The saved prompt thus
+   duplicates `shared_prompt.md` content. Fine, or should `prompt.txt` store
+   a hash of the shared block instead?

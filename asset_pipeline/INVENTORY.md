@@ -21,6 +21,11 @@ images are removed). `refs/style_analysis.md` has measured numbers (palette
 luminance, saturation) but not a written style description. The old
 `PLAN_UNDEAD_AI_ASSETS.md` prose is superseded by `races/undying/style.txt`.
 
+`refs/style origins/shared_prompt.md` is the shared invariant block, the first
+layer of every generation prompt. It lives with the style inputs so a style
+change is one file edit, and it is copied verbatim into each run's saved
+`prompt.txt`.
+
 ## 3. Role examples
 
 `refs/rebels/source_sheets/` holds raw uploaded sheets (Flyer.jpg, Heavy.jpg,

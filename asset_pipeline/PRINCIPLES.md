@@ -79,21 +79,27 @@ Anchors reported by the vision verdict:
 
 The generation prompt is layered, in this order:
 
-1. **Shared invariant block** — same for every (race, role): side view, all
-   figures look right, pixel-art style, flat uniform background with no
-   shadow/vignette, one figure per cell, hard outline and posterised flat
-   tones, no anti-aliasing, no text/labels, the frame separation rules
-   (headless and handless bodies, weapon with its hand, no crouch, no extra
-   frames).
+1. **Shared invariant block** — `refs/style origins/shared_prompt.md`, the same
+   for every (race, role): side view, all figures look right, pixel-art style,
+   flat uniform background with no shadow/vignette, one figure per cell, hard
+   outline and posterised flat tones, no anti-aliasing, no text/labels, the
+   frame separation rules (headless and handless bodies, weapon with its hand,
+   no crouch, no extra frames). It belongs to the style inputs and lives next
+   to `races/` and `roles/`.
 2. **Race description** — `style.txt` (content and palette).
 3. **Role description** — `description.txt` (frames, behaviour, relative size).
 4. **Artistic part** — composed by the text LLM from the (race, role) pair:
    the concrete look of the figure, its proportions, stance details, how the
-   race's materials translate into this role's silhouette. Free-form, but it
-   **must not** contradict the race/role descriptions, the frame list, or any
-   invariant rule above.
+   race's materials translate into this role's silhouette. Free-form, one short
+   paragraph, but it **must not** contradict the race/role descriptions, the
+   frame list, or any invariant rule above. It is the only layer the text LLM
+   writes.
 
 The invariant block is not rewritten by the text LLM per run.
+
+**The prompt that was sent to the image model is always saved verbatim** with
+the sheet and the verdict (`prompt.txt` in the run directory), so any result
+can be reproduced and the exact wording audited.
 
 ### Removed concepts
 
