@@ -50,9 +50,50 @@ Additional drawing rules that the prompt carries and review enforces:
   item asset); body frames have no hands and no head. The exception is the
   `runner` role, which has no separate parts at all — its body frames are
   complete with head and hands;
+- the `dead` frame of every role except `runner` is a corpse with **no head
+  and no weapon**; head and weapon are assembled from their separate assets;
 - no two-handed melee weapons for enemies. Carbines are the only two-handed
   item: one item asset per carbine, grip on the handle + forend;
 - a weapon is never pasted on top of a body.
+
+Roles that carry items:
+
+| role | items | parts |
+|---|---|---|
+| melee | 3 one-handed melee weapons | 3 heads |
+| heavy | 3 heavy melee weapons | 3 heads |
+| flyer | 3 melee weapons | 3 heads |
+| shield | 3 shields (shield + hand) | 3 heads |
+| shooter | 3 carbines (grip + forend hand, muzzle) | 3 heads |
+| runner | none | none (complete bodies) |
+
+Anchors reported by the vision verdict:
+
+- `head` — where the head attaches: the neck socket / the logical place the
+  head goes. The vision model estimates it on the headless body.
+- melee weapon: **grip only**;
+- carbine: grip (hand on the handle) + muzzle (where the shot is drawn);
+- shield: grip.
+
+## 2a. Prompt composition
+
+The generation prompt is layered, in this order:
+
+1. **Shared invariant block** — same for every (race, role): side view, all
+   figures look right, pixel-art style, flat uniform background with no
+   shadow/vignette, one figure per cell, hard outline and posterised flat
+   tones, no anti-aliasing, no text/labels, the frame separation rules
+   (headless and handless bodies, weapon with its hand, no crouch, no extra
+   frames).
+2. **Race description** — `style.txt` (content and palette).
+3. **Role description** — `description.txt` (frames, behaviour, relative size).
+4. **Artistic part** — composed by the text LLM from the (race, role) pair:
+   the concrete look of the figure, its proportions, stance details, how the
+   race's materials translate into this role's silhouette. Free-form, but it
+   **must not** contradict the race/role descriptions, the frame list, or any
+   invariant rule above.
+
+The invariant block is not rewritten by the text LLM per run.
 
 ### Removed concepts
 
