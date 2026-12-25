@@ -1,35 +1,27 @@
 # New asset pipeline — vision-first sprite generation
 
-Status: **design draft, no code yet.** This folder collects the specification of
-the replacement asset pipeline before anything is implemented. The legacy
-`ai_sprite_flow.py` flow stays untouched until the design is agreed.
+Status: **decisions recorded, no code yet.** This folder holds the
+specification of the replacement asset pipeline. The legacy
+`ai_sprite_flow.py` flow stays untouched until implementation starts.
 
-## The three fixed decisions
+## The agreed model
 
-1. **The pipeline depends on an LLM that can see.** Vision is the core of the
-   flow, not an optional reviewer. If the configured model cannot read images,
-   the pipeline stops hard before doing any work — there is no text-only
-   fallback path.
-2. **Style examples and role examples each carry a written description.** The
-   images under `refs/style origins/` and the role reference sheets are not
-   enough on their own; every one of them has to be described in words and the
-   description is part of the pipeline input.
-3. **The frame list for a race/role is declared up front.** Before any image
-   is generated, it must be known exactly which frames a role needs for its
-   animations (loops, attacks, death, crouch, absent-by-design frames). The
-   list is a reviewable contract, not something derived afterwards from
-   whatever a generator happened to draw.
+The single source of truth is **two separate written descriptions**:
 
-## Files
+- **race description** — what the race looks like (content);
+- **role description** — what the role does and which frames it needs (shape).
 
-- `PRINCIPLES.md` — the three decisions expanded, with what "hard stop" means.
-- `FLOW.md` — the proposed flow (stages, gates, inputs/outputs) and the open
-  questions to settle before writing code.
-- `INVENTORY.md` — what already exists in the repo for each of the three
-  inputs, and where today's data contradicts itself.
+They are kept apart and **combined at generation time** into one prompt: the
+role decides which frames we need, the race decides what is drawn in them.
 
-## Non-goals (for now)
+Then: **text LLM writes the prompt -> image model renders one sheet -> vision
+LLM inspects it and returns a deterministic, coordinate-bearing verdict ->
+on pass, a deterministic script cuts the sheet and builds the asset set.**
 
-- No generator, schema or CLI is fixed in this draft.
-- No decision yet on whether generation produces one sheet per role or one
-  image per frame (see `FLOW.md`, Open questions).
+## Documents
+
+- `PRINCIPLES.md` — the three standing rules (vision is a hard gate, examples
+  carry descriptions, the frame list is declared up front).
+- `FLOW.md` — the agreed flow, the known generation errors, the review and
+  cut contract, and the open questions.
+- `INVENTORY.md` — what exists in the repo today against the inputs.
