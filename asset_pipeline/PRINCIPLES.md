@@ -29,10 +29,11 @@ There are two kinds of descriptions, **kept separate** and combined only when
 generating:
 
 - **Race description** — what the race looks like (content): palette, outline
-  width, shading model, proportions, surface, background, canvas rules. Derived
-  from the style image under `refs/style origins/`.
+  width, shading model, proportions, surface, background, canvas rules. Lives
+  at `refs/style origins/races/<race>/style.txt` next to `style.jpg`.
 - **Role description** — what the role does and which frames it needs (shape):
-  movement, attacks, equipment, the frame list, and what is absent-by-design.
+  movement, attacks, equipment, the frame list. Lives at
+  `refs/style origins/roles/<role>/description.txt`.
 
 The role decides the frames; the race decides what is drawn inside them. The
 text LLM composes the generation prompt from the two descriptions. The vision
@@ -42,9 +43,20 @@ Neither description is rewritten per run from whatever the generator produced.
 Additional drawing rules that the prompt carries and review enforces:
 
 - the two step frames must show clearly different leg phases;
-- body frames are headless — heads/helmets are separate assets;
+- enemy bodies are headless — the head is a separate asset; a helmet, when the
+  race has one, is drawn together with the head, never as its own part;
 - a weapon is drawn together with the hands that hold it, never pasted on top
   of a body.
+
+### Removed concepts
+
+- **No absent-by-design.** A role's frame list is exactly the list in its role
+  description. Nothing is recorded as "absent"; a frame that the role does not
+  list simply does not exist for that role.
+- **No crouch for enemies.** No enemy role has a crouch frame, anywhere.
+- **No fixed grid.** `run.yaml` band rows are not part of the new flow. The
+  layout of the generated sheet and the cut rectangles are reported by the
+  vision LLM in its verdict.
 
 ## 3. The frame list is known before generation
 
@@ -57,12 +69,10 @@ shows. This list is the contract that:
   the right pose?"),
 - the deterministic asset pipeline consumes afterwards.
 
-Frames that a role deliberately does not have (a quadruped has no crouch, a
-flyer has no idle) are recorded as absent-by-design with a reason, so their
-absence is never treated as a missing frame.
-
-The list lives with the role description and is reviewed before art is
-generated. Generation does not get to add or drop poses.
+The list lives inside the role description and is reviewed before art is
+generated. Generation does not get to add or drop poses. There is no separate
+absence record: what the role description does not list, the role does not
+have.
 
 ## 4. Vision review returns coordinates; the cut is a plain script
 
