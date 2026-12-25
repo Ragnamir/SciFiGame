@@ -4,6 +4,19 @@ Status: **decisions recorded, no code yet.** This folder holds the
 specification of the replacement asset pipeline. The legacy
 `ai_sprite_flow.py` flow stays untouched until implementation starts.
 
+## The three non-negotiables
+
+1. **Vision is the foundation.** The whole pipeline rests on a vision-capable
+   LLM. Without vision it is a hard stop — no text-only fallback, no degraded
+   mode.
+2. **Every example needs a description.** Race style examples and role
+   examples are not fed to the generator raw: each race has a written style
+   description and each role a written role description, and the prompt is
+   composed from those texts.
+3. **The frame list is fixed before generation.** For every race/role the list
+   of frames required for animation is declared up front (in the role
+   description), not discovered after the sheet is drawn.
+
 ## The agreed model
 
 The single source of truth is **two separate written descriptions**:
