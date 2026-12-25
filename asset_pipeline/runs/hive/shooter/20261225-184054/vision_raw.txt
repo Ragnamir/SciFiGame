@@ -1,0 +1,231 @@
+{
+  "verdict": "fail",
+  "style_match": 0.8,
+  "checks": [
+    {"id": "frame_list", "ok": false, "note": "12 figures: 4 bodies, dead, 3 heads, 4 carbines. Bottom-right carbine is extra; 11 required."},
+    {"id": "no_crouch", "ok": true, "note": "Bodies: walk, walk, upright idle, braced aim stance. Dead lies prone as required; no crouch."},
+    {"id": "body_headless", "ok": true, "note": "All four bodies show empty dark neck sockets on the carapace; no heads attached."},
+    {"id": "body_no_hands", "ok": true, "note": "Arms end in blunt wrist stumps; attack arm extended right without digits or claws."},
+    {"id": "dead_clean", "ok": true, "note": "Corpse has hollow neck socket, splayed insect legs, no head, no weapon."},
+    {"id": "heads_distinct", "ok": true, "note": "Crescent horn head; huge toothed mandibles with antennae; long-antenna skull with twin yellow eyes."},
+    {"id": "carbines_with_hands", "ok": true, "note": "Each shows only two wrist-cut gripping hands: rear closed on handle, forward under forend."},
+    {"id": "carbines_distinct", "ok": true, "note": "Long spined barrel, top glowing sac, pendant sac with spiked muzzle. Fourth duplicates pendant type."},
+    {"id": "step_phases", "ok": true, "note": "run_1 wide contact stride, right leg forward; run_2 bent passing leg phase; clearly different."},
+    {"id": "style_match", "ok": true, "note": "Earth palette, black outlines, hatching, yellow glow match origin; bodies more humanoid, pixels slightly finer."},
+    {"id": "background", "ok": true, "note": "Uniform flat dark grey (~#3e3e3e) throughout; no gradient, seam, vignette or cast shadow."},
+    {"id": "safe_separation", "ok": true, "note": "All twelve figures separated by wide grey gaps; none touch or overlap."}
+  ],
+  "failed_checks": ["frame_list"],
+  "frames": [
+    {"id": "run_1", "class": "body", "rect": [30, 40, 255, 315], "anchor": {"head": [172, 88]}},
+    {"id": "run_2", "class": "body", "rect": [285, 40, 500, 315], "anchor": {"head": [425, 90]}},
+    {"id": "idle", "class": "body", "rect": [525, 40, 725, 315], "anchor": {"head": [662, 95]}},
+    {"id": "attack", "class": "body", "rect": [750, 40, 995, 315], "anchor": {"head": [888, 80]}},
+    {"id": "dead", "class": "corpse", "rect": [55, 375, 360, 550], "anchor": {"head": [252, 458]}},
+    {"id": "head_1", "class": "head", "rect": [390, 370, 565, 545]},
+    {"id": "head_2", "class": "head", "rect": [590, 355, 775, 545]},
+    {"id": "head_3", "class": "head", "rect": [790, 355, 970, 550]},
+    {"id": "carbine_1", "class": "item", "rect": [25, 590, 495, 745], "anchor": {"grip": [135, 700], "muzzle": [482, 660]}},
+    {"id": "carbine_2", "class": "item", "rect": [555, 580, 980, 730], "anchor": {"grip": [682, 700], "muzzle": [970, 658]}},
+    {"id": "carbine_3", "class": "item", "rect": [50, 780, 475, 970], "anchor": {"grip": [225, 880], "muzzle": [460, 845]}}
+  ]
+}
+Let me analyze the image carefully.
+
+Image 1 (candidate sheet): 1024x1024, dark grey background (~#464646). Layout appears to be 4 rows.
+
+Row 1 (top): 4 humanoid/beetle-like figures walking/standing:
+- Figure 1 top-left: walking, facing right?, has hunched carapace over back, headless? Looking at it: there's a dark opening at top-front of the carapace (looks like a hollow socket where head would be). Arms end in stumps (no hands). Legs in walking stride. Facing right (toward right, arm extended right).
+- Figure 2: similar walking, different leg phase.
+- Figure 3: standing-ish, idle, legs slightly apart, arm stub.
+- Figure 4: attack/aiming pose — arm extended forward horizontally to the right, legs braced. But wait: in attack frame, arms should be headless and no hands; here one arm is extended forward like holding something, ending in a stump? It looks like a pointed stump/bone. No carbine visible in the body frames. Hmm — the specs say body frames are headless, no hands, arms end at wrist. The attack frame shows an arm extended forward (aiming) without weapon — probably acceptable since carbine is a separate item frame, and body frames should have no weapon? Actually the invariants don't say body frames are weaponless except dead. Attack pose "оружие в состоянии прицеливания" but since carbines are separate frames with hands, body frames can't hold weapon. The candidate's attack frame has extended arm stub pointing right — looks okay-ish.
+
+Row 2: 4 items: dead corpse (a dead beetle body, headless? It has a dark hollow at front where head was, legs splayed) + 3 heads:
+- Dead corpse on left: carapace body with hollow neck socket, legs splayed, headless. No weapon. Good.
+- Head 1: horned/crescent horn head with glowing yellow eye and small mandibles.
+- Head 2: big open mandibles with teeth, two antennae, yellow eye.
+- Head 3: skull-like with two long antennae, two yellow eyes, small mandibles.
+Three distinct heads. Good.
+
+Row 3: 2 carbines:
+- Carbine 1 (left): long barreled carbine with bony ridges on top, two hands gripping (rear hand on handle, forward hand under forend), yellow glowing dots, long barrel. Facing right.
+- Carbine 2 (right): carbine with large glowing yellow sac on top, curved horn-shaped buttstock?, hands gripping. Facing right.
+
+Row 4: 2 carbines:
+- Carbine 3 (left): carbine with big glowing yellow sac hanging below, bony forward spikes, hands gripping.
+- Carbine 4 (right): similar with yellow sac below and horned ridges at muzzle/forend.
+
+So carbines: 4 in total, not 3! Row 3 has 2, row 4 has 2. Total items: 4 + 4 (4 bodies) + 4 row 2 (dead + 3 heads) = 12 figures; required 11 frames. So there's an extra carbine (4 carbines instead of 3). That violates "exactly these 11 frames, nothing extra", and frame_list fails.
+
+Wait let me count carefully. Required: run_1, run_2, idle, attack (4 body), dead (1), head_1..3 (3), carbine_1..3 (3) = 11. Candidate: row1 = 4 bodies, row2 = dead + 3 heads = 4, row3 = 2 carbines, row4 = 2 carbines = 4 carbines. Total = 12. Extra carbine → fail frame_list.
+
+Hmm, but the reviewer needs to map frames to 11 required. With 4 carbines, we can't fully assign. failed_checks should include frame_list and possibly carbines_distinct? Actually carbines_distinct: the 4 carbines — are they distinct? Carbine 3 and 4 differ: 3 has flat top with small spikes toward front and buttstock horizontal; 4 has upright horn/spike at butt and spiky muzzle. They are somewhat distinct from each other, and from 1 (long barrel with dorsal spines) and 2 (glowing sac on top). But the count is wrong.
+
+Also check "carbines_with_hands": each carbine should include ONLY gripping hands cut at wrist (no forearms). Look at row 3 carbine 1: hands — rear hand at grip, forward hand under forend; there appear to be separate hand shapes, but is there a forearm? There's a brown limb-like piece under the rear of carbine 1 (looks like a hand/wrist stub). Carbine 2: hand under, another hand at grip; there is a curved horn buttstock. Seems okay.
+
+Wait — but "rear hand closed firmly on the handle, forward hand closed firmly under the forend". In these, hands look like blobs gripping. Let me evaluate: carbine 1: near left, a hand grip at trigger area, and forward hand under barrel. Looks fine. Carbine 2: hand at grip under and forward hand on forend. Carbine 3: hand at grip and forward hand under forend. Carbine 4: hands at grip and under forend. All appear to have two hands. Hmm, but in carbine 1, is the rear hand actually a hand or a forearm stub? There's a rounded brown shape at bottom-left below the carbine that reads as a wrist-cut hand. I'd say pass.
+
+Distinctness of carbines: 1 = long barrel + dorsal bony crest; 2 = large glowing sac on top; 3 = glowing sac below + blade-like muzzle; 4 = glowing sac below + horned both ends. 3 and 4 are very similar (both have pendant yellow sac below, similar overall silhouette and size), though 4 has spikes at both ends. Are they "clearly distinct variants"? Both share the pendant glowing sac; differences are modest. But with 4, the primary failure is extra frame. I could mark carbines_distinct false due to 3 and 4 being near duplicates? Let me look closer.
+
+Carbine 3 (row 4 left): body horizontal, rear buttstock is a tapered tube pointing left, top has small bump with yellow dots, muzzle has spiky fins extending right, large yellow oval sac below middle. Hands: rear hand at grip, forward hand under forend.
+
+Carbine 4 (row 4 right): rear end has a vertical flange/horn sticking up, top has bony spikes, front has spiky fins, large yellow oval sac below middle. Very similar to 3 in overall composition: both have pendant yellow sac, similar length, similar hands. The defining difference is rear stock shape and dorsal spikes. Hmm, arguably not "clearly distinct" but they do differ. Given the extra frame, the carbines_distinct check may still be marked... Let me think about what's most defensible. The instruction: "carbines_distinct: three clearly distinct variants, each with a unique defining detail". With 4 carbines present, strictly the requirement is violated (extra). But for the check itself, I'd evaluate the required three. If we take carbine_1 = row3 left (long barrel), carbine_2 = row3 right (sac on top), carbine_3 = row4... either left or right. The 3 selected would be distinct. But there's an extra unassigned carbine. The frame_list check catches it. I think carbines_distinct can be true if the variants are distinct, but with an extra duplicate-ish carbine... Hmm. The reviewer instruction says "Extra/missing/duplicated poses must be listed in failed_checks." So frame_list fails with note about 12 figures / 4 carbines. Also maybe carbines_distinct fails because there are 4 with two near-duplicates? To be safe and consistent: mark frame_list false (extra carbine), and carbines_distinct... Let me consider whether all 4 carbines are distinct: #1 long barrel with dorsal crest, #2 sac on top + hook stock, #3 pendant sac + tapered tube stock + dorsal nubs + spiky muzzle, #4 pendant sac + vertical rear flange + dorsal spikes + spiky muzzle. 3 and 4 share the pendant sac and overall silhouette; the differences are moderate (rear stock, dorsal spikes). I'd say they are similar — near-duplicate variants of the pendant-sac design. That makes "three clearly distinct variants" questionable? Actually we need three distinct: 1, 2, and either 3/4 are distinct from 1 and 2. So the three required would be satisfied if only three existed. The extra is the issue. I'll mark carbines_distinct true but note that 3 and 4 are near-twins? Hmm, if I note near-twins, then ok=true conflicts. Let me mark carbines_distinct as false arguing the pendant-sac pair are near-duplicates? That may be overly strict but the extra frame makes the sheet fail anyway. Let me judge visually: carbine 3 (bottom-left) vs carbine 4 (bottom-right): both arched backs, both have large yellow sac hanging under, both have spiky front, both have similar hands, similar length. Differences: 4 has vertical flange at rear and spiky dorsal ridge; 3 has smoother top with small bumps and tubular rear. I'd call them similar-but-not-identical. Given "clearly distinct variants, each with a unique defining detail": carbine 3's unique detail could be "tapered hollow stock/tube"; carbine 4's unique could be "rear upright horn/crest". They do have unique details. I'll mark ok=true but mention extra 4th.
+
+Hmm, but strictness... The prompt: "carbine_1..3 are three clearly distinct variants". With four carbines, ambiguity. I think the cleanest: frame_list fails (extra carbine = 4 carbines, 12 figures). carbines_distinct: ok false? Let me think about which checks graded. I'll go with ok=false for carbines_distinct? No... The 3 variants requirement: if we pick carbine_1 (long barrel), carbine_2 (top sac), carbine_3 (bottom sac with spike muzzle), they are clearly distinct. So the three are distinct. The extra carbine is a duplication issue under frame_list. I'll mark carbines_distinct true with a note that the fourth (bottom-right) closely resembles bottom-left.
+
+Now check body frames headless: Row 1 figures — each has a dark hollow opening at the top front of the carapace (where head attaches). Yes headless. Good.
+
+Body no hands: arms end at wrist stumps. Figure 1: arm stub pointing right with a rounded end (wrist), no fingers. Figure 4 (attack): arm extending right, ending in a pointed stub — looks like a bone spike but no fingers/claws. Good. Hmm, figure 4's arm: the extended limb has a pointed tip, could be read as a claw? It looks like a blunt severed wrist with slightly tapered shape. I'd say pass. Also figure 3 idle has arm stub.
+
+Dead clean: row 2 left: headless (dark hollow), weaponless, beetles legs splayed, carapace with yellow dots. Good.
+
+Step phases: run_1 vs run_2 — figure 1 vs figure 2. Figure 1: left leg forward extended, right leg back? In image, figure 1 legs: one leg forward (to right) planted, other leg back-left raised heel? Figure 2: legs in a different phase — one leg bent behind, other planted. Clearly different leg phases. Let me look: Figure 1: legs spread wide, front leg (right) extended forward with foot at right, back leg (left) extended back. Figure 2: legs closer, one bent behind. Yes different phases. Good.
+
+Style match: Compare with image 2 (the race origin): a beetle with olive/khaki carapace, dark outlines, yellow glowing eye and yellow dots on legs, grey-beige palette, pixel hatching. Candidate: similar palette (beige-sand, dark brown, grey), yellow glowing elements, black outlines, pixel hatching. Slight difference: image 2 has greenish-olive tint; candidate beige/tan. Overall close. Style match ~0.8. The candidate's body figures are humanoid shapes with hunched carapace which is plausible for "shooter" race adaptation. Outline: hard 1px black outline present. Posterised tones present. I'd say style_match true with ~0.8.
+
+Hmm, but are there anti-aliasing/gradients? The yellow sacs have soft glow gradient (in carbine 2 and 3, 4 the yellow sacs have shading with lighter yellow highlights — posterised steps rather than smooth gradient, looks acceptable pixel art). The background is uniform dark grey (~#3d3d3d). Actually background looks like #3d3d3d-ish. Fine.
+
+Anchors: body frames anchor {"head": [x,y]} - presumably where head attaches (neck socket). Dead anchor head = neck socket.
+
+Now coordinates. Need rects in 1024x1024 sheet. Let me estimate pixel positions from the image (displayed 1024x1024).
+
+Row 1 figures (bodies): y range roughly 40 to 315.
+Figure 1: x roughly 35 to 255. Let me estimate: leftmost foot at ~40, carapace left ~60, arm ends ~240. rect approx [30, 40, 250, 315]. Anchor head (neck socket): dark ring at approx (165, 90)? Looking at figure 1: the carapace top has a dark hollow at top right around x=155-190, y=60-115. Center ~ (170, 90).
+
+Figure 2: x from ~295 to ~490. Carapace left ~330, arm to ~490, foot left ~300. rect [290, 45, 500, 315]. Head anchor: dark socket ~ (420, 90).
+
+Figure 3: x ~540 to ~720. rect [535, 45, 725, 315]. Head anchor ~ (655, 90).
+
+Figure 4: x ~760 to ~990. rect [755, 45, 995, 315]. Head anchor ~ (885, 85).
+
+Row 2:
+Dead corpse: x ~65 to ~350, y ~385 to ~545. rect [55, 375, 360, 555]. Head anchor: dark neck socket at approx (255, 465). The dark hollow opening in corpse is at right side of carapace around (230-280, 430-490); center ~ (255, 460).
+
+Head 1: x ~395 to ~560, y ~375 to ~545. rect [390, 370, 565, 550]. The horned head with crescent horn and yellow glowing eye at ~ (455, 465).
+
+Head 2: x ~595 to ~770, y ~360 to ~545. rect [590, 355, 775, 550]. Big mandibles; eye at ~ (650, 450).
+
+Head 3: x ~795 to ~965, y ~360 to ~550. rect [790, 355, 970, 555]. Antennae; eyes at ~ (870, 495).
+
+Row 3:
+Carbine 1: x ~30 to ~490, y ~595 to ~740. rect [25, 590, 495, 745]. Anchor grip: rear hand at ~ (140, 690)? Let me see: rear hand grip around (135, 690); forward hand around (305, 675). The "grip" anchor presumably the rear hand grip. Muzzle: right end ~ (480, 660). rect right edge ~490.
+
+Carbine 2: x ~560 to ~975, y ~585 to ~725. rect [555, 580, 980, 730]. Grip: rear hand at ~ (690, 695); muzzle at ~ (970, 665).
+
+Row 4:
+Carbine 3: x ~55 to ~470, y ~785 to ~965. rect [50, 780, 475, 970]. Grip: rear hand at ~ (215, 865)? Hmm let me re-look. Bottom-left carbine: It spans from x~60 (tube stock) to x~465 (spiky muzzle). Rear hand: around (220, 870)? There's a hand under the middle at ~ (215, 865)? Actually the hand shapes: one near (215, 865) and one near (345, 860). The yellow sac hangs at ~ (310, 915). Grip anchor maybe (215, 870); muzzle at ~ (455, 850)... Actually the muzzle (spiky front) at right around (450, 845)? The top spikes at y~820. Let me set muzzle [450, 850].
+
+Carbine 4: x ~630 to ~985, y ~790 to ~960. rect [625, 785, 990, 965]. Grip: rear hand at ~ (755, 880)? In bottom-right carbine: rear vertical flange at x~640-680, hand at ~ (760, 880), forward hand at ~ (870, 870), yellow sac at ~ (830, 910), muzzle spikes at right ~ (960, 890). Hmm wait, the sac is below-middle at (830, 910). Grip anchor: rear hand ~ (765, 885). Muzzle ~ [950, 890].
+
+Hmm, let me reconsider bottom row coordinates more carefully by looking at the image proportions. The image is 1024. Row 3 carbines: left carbine spans roughly x 30–490, y 600–735. Right carbine spans x 560–975, y 585–725.
+
+Row 4: left carbine spans x 55–470, y 785–965. Right carbine spans x 630–985, y 790–960.
+
+For carbine 1 grip: the rear hand is the lower-left blob around (140, 700)? The carbine 1 has a dark hand at (130, 700) and forward hand at (300, 680). I'll use grip [135, 700], muzzle [480, 660].
+
+Carbine 2: rear hand at (680, 700)? There's hand shape at (680, 700) and (815, 685). Grip [680, 700], muzzle [968, 660].
+
+Wait, carbine 2's muzzle: right tip at ~ (970, 655). OK.
+
+Now which 11 frames to list? The schema requires exactly the 11 frames listed. I list the required 11 and note the extra in failed_checks. For carbine_3 choose one of row-4 carbines? Both are row 4. Since there are 4 carbines, I could assign carbine_1 = row3 left, carbine_2 = row3 right, carbine_3 = row4 left, and note row4 right is extra. Alternatively carbine 3 = row4 right. I'll pick row4 left as carbine_3 and note row4 right as an extra/unlisted duplicate.
+
+Hmm, actually which is more distinct as a third variant? Row4 left (3): tapered tube stock, small dorsal nubs, spiky muzzle, pendant sac. Row4 right (4): vertical rear flange, dorsal spikes, spiky muzzle, pendant sac. Both similar; pick left, mention right is extra.
+
+Now checks:
+
+frame_list: false — 12 figures: 4 bodies, dead, 3 heads, 4 carbines (extra).
+no_crouch: true — all bodies upright walking/standing/aiming; dead is prone corpse as required. Wait — is the dead corpse "crouch"? No, it's a required dead frame. no_crouch true.
+body_headless: true — all four bodies show empty neck sockets, no heads.
+body_no_hands: true — arms end in blunt wrist stumps, no digits.
+dead_clean: true — headless, weaponless carcass.
+heads_distinct: true — horned, huge open mandibles, long antennae with twin eyes.
+carbines_with_hands: true — two gripping hands cut at wrist on each.
+carbines_distinct: true? With four carbines, three selected distinct; but note the extra pair near-twins. Hmm. Let me decide. I think I'll mark ok=true with note "Long barrel, dorsal sac, pendant sac+spikes distinct; fourth extra near-duplicate of pendant-sac type." That's honest. Actually "three clearly distinct variants" — long barrel vs top sac vs bottom sac are clearly distinct. ok=true.
+
+step_phases: true — run_1 wide stride vs run_2 bent passing leg, opposite legs forward. Let me verify opposite leg forward: Figure 1: the forward (right) leg is the front leg extended to the right; the back leg is to the left. Which leg is which in a side view facing right? The near leg... Figure 1: legs form a wide stride, front leg (light) extended forward, back leg (dark?) behind. Figure 2: front leg bent at knee lifted, back leg planted. Hmm. "opposite leg forward" — in fig 1 the forward leg extended; fig 2 the forward leg is bent/lifted. The dark shaded leg in fig 1 is behind (left); in fig 2 the dark leg... Both figs show the same coloring (tan near leg, darker far leg?). Fig 1: front-right leg is tan and long, back-left leg is tan too. Fig 2: left leg planted forward-ish, right leg bent behind? Honestly they are clearly different phases. I'll mark true: "Wide contact stride vs bent passing phase; clearly different leg positions."
+
+Hmm, but wait: does fig 2 have the opposite leg forward? Fig 1: left leg extended back-left, right leg forward-right. Fig 2: left leg forward-ish bent?, right leg bent back. Looking at image: fig 2's legs: one leg forward-left? Let me look: Figure 2 (second in top row): left leg bent with foot at left (~350, 300)? and right leg bent with foot at ~ (460, 300)? It reads like a bent-knee passing pose where the rear leg is lifted. Close enough. true.
+
+style_match check: ok true with note palette/outline/hatching close to origin; minor: bodies more humanoid, origin more beetle; slight olive shift missing. Score maybe 0.78. Is that "ok"? Threshold unknown; I'll set ok true since palette, outline, yellow glow, pixel hatching all match. Hmm, origin image 2 has thicker chunky pixels (larger pixel scale ~ 8px blocks) while candidate has finer ~4px pixels. Still pixel art. Palette: origin is olive-khaki/grey; candidate is beige-tan. Reasonably close. I'll give 0.8 true.
+
+background: true — flat uniform dark grey (~#3e3e3e), no gradient/shadows.
+safe_separation: true — all figures separated with clear gaps; no touching. Check carbine 1 spans to x~490 and carbine 2 starts ~560 — gap fine. Row 3 and row 4 gap: carbine 3 top at ~785, carbine 1 bottom ~745 — gap fine.
+
+failed_checks: ["frame_list"].
+
+Verdict: fail.
+
+Wait — should I also fail carbines_distinct? Let me reconsider: with 4 carbines, strictly the sheet has extra. The check "carbines_distinct" is about the three variants being clearly distinct. The three chosen are distinct. I'll keep true but note extra.
+
+Hmm, but consider: might a strict reviewer also fail "carbines_with_hands" because carbine 2's rear hand... Looking at carbine 2 (row 3 right): hands at (680, 700) and (815, 685) — are those hands or forearms? They look like rounded mitten hands. There's a curved horn at left which is the buttstock (a hooked shape). The hands are cut at the wrist. ok.
+
+One more check on body_no_hands: Figure 4 attack frame's extended arm: it ends with a pointed tip at (975, 105)-ish; could be read as a blade/claw. Looking at the image: the arm extends right horizontally, ending in a tapered blunt tip. No fingers. The invariant says arms end cleanly at wrist (no fingers, claws, paws). A tapered stump might be borderline but there are no digits. I'll keep true and note "blunt wrist stumps; attack arm extended straight right".
+
+Also: attack frame — "оружие в состоянии прицеливания" but body frames have no weapon by design (weapon is separate carbine frame), so the aiming arm extension is the closest. Fine.
+
+Also check run_1/run_2 frames are bodies (headless) - yes.
+
+Coordinates for head anchors of bodies: These are the neck socket positions.
+Fig 1: socket ring at approx x 150-200, y 65-115 → center (172, 88).
+Fig 2: socket at ~ (405-450, 70-115) → center (425, 90).
+Fig 3: socket at ~ (640-690, 75-120) → center (662, 95).
+Fig 4: socket at ~ (865-915, 55-105) → center (888, 80).
+
+Dead anchor head: socket at ~ (250, 460).
+
+Let me double check the dead's socket: in row 2 left, the beetle corpse has a big black hollow on the right side of the body, roughly x 220-285, y 430-490. Center (252, 458).
+
+Rects refinement:
+
+Bodies row 1, y range: top of carapace ~ y=45; feet bottom ~ y=310. 
+Fig1: x 35–250 → rect [30, 40, 255, 315].
+Fig2: x 288–495 → rect [285, 40, 500, 315].
+Fig3: x 530–720 → rect [525, 40, 725, 315].
+Fig4: x 755–990 → rect [750, 40, 995, 315].
+
+Hmm fig 4's arm reaches ~985. Ok.
+
+Dead: [55, 375, 360, 550].
+Head1: [390, 370, 565, 545].
+Head2: [590, 355, 775, 545].
+Head3: [790, 355, 970, 550].
+
+Carbine1: [25, 590, 495, 745]; grip (135, 700), muzzle (482, 660).
+Carbine2: [555, 580, 980, 730]; grip (682, 700), muzzle (970, 658).
+Carbine3: [50, 780, 475, 970]; grip (215, 875), muzzle (455, 850).
+
+Let me reconsider carbine3 (row 4 left): the hands. The image shows: left tube stock extending to x~65 at y~860-885; a hand-like shape around (215, 870)-(245, 895); the trigger/grip area; forward hand around (345, 865); yellow sac at (280-345, 890-960); muzzle spikes to x~465 at y~830-870. So grip (225, 880), muzzle (460, 845).
+
+Carbine4 (row4 right): rear flange x 640-680 at y 815-880; hand at (755, 885); forward hand at (865, 875); sac at (775-845, 890-955); muzzle at (930-985, 855-895). Not listed (extra).
+
+Muzzle anchors: I'll use the tip of the barrel.
+
+Notes ≤40 words each. Let me draft.
+
+frame_list note: "12 figures present: 4 bodies, dead, 3 heads, 4 carbines. One carbine (bottom-right, pendant sac) is extra; only 11 required." (~22 words)
+
+no_crouch: "Bodies are walk, walk, upright idle, braced aim; dead lies prone as required. No crouch frame." (17)
+
+body_headless: "All four bodies have empty dark neck sockets on carapace; no heads attached." (13)
+
+body_no_hands: "Arms end in blunt wrist stumps on all bodies; attack arm extended right without digits." (15)
+
+dead_clean: "Corpse has hollow neck socket, splayed legs, no weapon, no head." (12)
+
+heads_distinct: "Horned crescent head, huge toothed mandibles with antennae, long-antenna skull with twin yellow eyes." (14)
+
+carbines_with_hands: "Each carbine shows only two wrist-cut gripping hands; rear on handle, forward under forend, closed." (16)
+
+carbines_distinct: "Long spined barrel, top glowing sac, pendant sac with spiked muzzle; bottom-right duplicates the pendant type." (17)
+
+step_phases: "run_1 wide contact stride, right leg forward; run_2 bent passing leg; clearly different phases." (15)
+
+style_match: "Earth palette, black outlines, pixel hatching, yellow glow match origin; bodies read more humanoid, slightly finer pixels." (18)
+
+background: "Uniform flat dark grey (#3e3e3e) across sheet; no gradient, seam or cast shadow." (13)
+
+safe_separation: "All twelve figures separated by wide grey gaps; none touch or overlap." (12)
+
+style_match score: 0.8.
+
+Verdict fail because frame_list fails.
