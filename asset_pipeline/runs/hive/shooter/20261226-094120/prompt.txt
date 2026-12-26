@@ -1,0 +1,140 @@
+Render a pixel-art enemy sprite sheet.
+
+View and reading
+- Side view. Every figure faces right.
+- One isolated figure per cell, fully inside its cell, not touching neighbours,
+  no shared outlines.
+- Flat, uniform, neutral-grey background (around #464646). No gradient,
+  vignette, texture, seams or cast shadows.
+
+Art style
+- Hard 1px outline, clean posterised flat tones, no anti-aliasing.
+- Limited palette, roughly 5 dominant tones. No photographic detail.
+- No text, labels, numbers, frames or guide lines.
+
+Assembly rules (the game composites the parts later)
+- Frames classed as body show the figure WITHOUT head and WITHOUT hands, except
+  the runner role, whose frames are complete (head, hands and all).
+- Body-frame arms end at the wrist joint: the arm stops in a clean wrist end.
+  Never draw a hand, fingers, a mitten, a claw or a paw at the end of a body
+  arm.
+- The corpse frame (dead) has NO head and NO weapon, except the runner role,
+  where the corpse is complete.
+- A weapon, shield or carbine is drawn together with ONLY the hands that grip
+  it, as one separate item. Cut at the wrist: draw the hand and the wrist, NEVER
+  the forearm or any part of the arm above the wrist.
+- Hands on an item are always closed in a firm grip on the item: for a carbine
+  the rear hand is closed around the handle and the forward hand is closed
+  under the forend; the two hands are held on the weapon in a shooting grip,
+  never open, flat or relaxed. For a one-handed weapon, shield or shield-like
+  item: one closed hand on the grip.
+- The head asset is drawn separately, one asset per race: a bare head or a
+  helmet, whatever the race wears. The three head variants are three clearly
+  different heads — each variant carries its own unique, race-appropriate
+  defining detail (for example a protruding horn, or huge open mandibles, or a
+  second pair of eyes with segmented antennae), and no two variants share that
+  detail.
+- The three item variants (weapons, shields, carbines) are three clearly
+  different objects — each variant carries its own unique, race-appropriate
+  defining detail (for example a longer barrel, a sight, an oversized magazine,
+  a glowing yellow outgrowth, a bony ridge), and no two variants share that
+  detail.
+- Do NOT paint a head, hand or weapon into a body frame, and do NOT paste a
+  weapon onto a body.
+
+Frame rules
+- Same figure, same proportions, same limb count in every body frame.
+- Step frames: run_1 and run_2 form a true walk cycle. In run_1 one leg is
+  stretched forward in a contact pose while the other is back and bent; in
+  run_2 the legs swap — the opposite leg is forward and the first leg is back
+  or passing under the body. The thigh and shin angles must visibly mirror, not
+  just the feet; the figure keeps the same facing direction and body height.
+  Near-identical legs in the two step frames = fail. This applies to every
+  role that has step frames.
+- No crouch frame for any role.
+- Draw exactly the frames listed for the role, no more and no fewer.
+
+Race description — hive (a swarm of beetles)
+
+Pixel art in a muted earthy palette: beige-sand, dark-brown and grey tones.
+Accent details are bright yellow glowing elements (eyes, leg segments). Dense
+pixel hatching suggests a chitin carapace. Contrasting black outlines, spare
+shape work without excessive detail.
+
+The carapace is segmented into large plates; its surface imitates chitin, with
+a fine grainy texture and faint grooves. Clearly insect features: mandibles,
+faceted eyes, antennae. The head is compact, with bright yellow glowing eyes.
+The legs are thick, with pronounced joints; their ends are clawed feet. Small
+yellow glowing dots are scattered over the body like bioluminescent pores. The
+palette is muted earth tones: beige-sand on top, dark brown underneath, grey
+shadows in the segment joints.
+
+Weapons look biological. Outgrowths, tubes and chitin form gnarled growths
+fused to the hand; their edges are jagged, with no metal parts, and they carry
+the same yellow glowing dots as the body.
+
+Role description — shooter
+
+Shooter. Armed with a two-handed carbine. Medium-sized for the race. In every
+body frame the arms are posed as if holding the carbine strictly horizontally
+at chest height; the arms end at the wrists, with no hands drawn, and the
+carbine itself is a separate item asset with its hands.
+
+Required frames (canonical ids):
+- Body frames: run_1 (step 1), run_2 (step 2), idle (calm stance), attack
+  (aiming to fire: feet planted stably, arms steady in a horizontal aiming
+  position).
+- Corpse frame: dead (lying down, headless and weaponless).
+- Heads: head_1, head_2, head_3 — three visually distinct variants of the
+  hive's own bare head.
+- Items: carbine_1, carbine_2, carbine_3 — three two-handed carbine variants,
+  each drawn together with ONLY its gripping hands — the rear hand closed on
+  the handle and the forward hand closed under the forend, cut cleanly at the
+  wrist, with NO forearms.
+No crouch frame. Draw exactly these 11 frames, no more and no fewer.
+
+Artistic part
+
+The sheet contains exactly 11 figures arranged in three rows: the top row holds
+the four body frames run_1, run_2, idle and attack; the middle row holds dead
+plus head_1, head_2 and head_3; the bottom row holds exactly three carbines —
+carbine_1, carbine_2 and carbine_3 — and NO fourth carbine. Nothing else is
+drawn on the sheet.
+
+A medium-sized hive beetle soldier standing on two thick jointed chitin legs
+with clawed feet, in a low, hunched insect stance: a broad carapace hunched
+over the torso, short neck and no human-like shoulders. Overlapping beige-sand
+carapace plates with visible grooves, a dark-brown underside, grey shadow in
+the segment joints, a hard near-black 1px contour, dense pixel hatching
+rendered with a medium pixel grain (2-3 px clusters), and small yellow
+bioluminescent pores scattered across the plates. The legs are chunky and
+segmented with pronounced knee joints. Every body frame has the same broad,
+stable build and proportions, with the arms bent forward at chest height in a
+two-handed horizontal carbine carry; the arms end cleanly at the wrists — no
+hands, fingers, claws or paws — and no head in any body frame.
+
+Step frames: in run_1 one leg is stretched forward in a contact pose while the
+other leg is back and bent; in run_2 the legs swap — the opposite leg is
+forward and the first leg is back or passing under the body. The thigh and shin
+angles clearly mirror between the two frames; the facing direction and body
+height stay the same. Idle is a relaxed standing stance with the same wrist-end
+arms. Attack has the feet planted stably and the arms steady in a horizontal
+aiming position.
+
+The three carbines are gnarled biological growths — crooked chitin growths and
+tubes with jagged rims, no metal, and glowing yellow dots — each drawn with
+ONLY its two gripping hands, cut at the wrist: a rear hand closed firmly on the
+handle and a forward hand closed firmly under the forend in a shooting grip, no
+open or relaxed hands and no forearms. Each carbine is held strictly
+horizontally with its barrel pointing right, matching the body frames'
+two-handed carry. The variants are clearly different: carbine_1 has an
+elongated barrel and a bony ridge along the top; carbine_2 has a bulbous yellow
+glowing sac as a sight and a hooked stock; carbine_3 has an oversized glowing
+magazine sac and jagged bone prongs near the muzzle.
+
+The three heads are compact bare insect heads with faceted glowing yellow
+eyes, mandibles and antennae, and they are clearly different: head_1 carries a
+large curved horn protruding from the brow; head_2 has huge open mandibles with
+serrated inner edges; head_3 has a second pair of glowing eyes and long
+segmented antennae. The dead corpse is headless with an open neck socket, lies
+on its side, and carries no weapon.
