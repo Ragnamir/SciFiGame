@@ -1,0 +1,27 @@
+{
+  "race": "hive",
+  "role": "runner",
+  "model": "nano-banana-2.1",
+  "base_url": "https://plusvibeapi.ru",
+  "opts": {
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "job_id": "cmy41mnvb06iczy01gl3de7yb",
+  "quote": {
+    "ok": true,
+    "priceRub": 2.71,
+    "isEstimate": false,
+    "chargeBasis": "quote",
+    "quoteId": "mq_4c56586cc415943c156fe811",
+    "expiresAt": "2026-12-26T06:48:31.062Z",
+    "quoteTtlSeconds": 900
+  },
+  "cost_rub": "2.71",
+  "result_url": "https://plusvibeapi.ru/media/r/2026-12-26/cmy41mnvb06iczy01gl3de7yb_3ad46dbf410ba58e2f367bc1/0.png",
+  "refs": [],
+  "prompt_file": "prompt.txt",
+  "sheet_file": "sheet.png",
+  "elapsed_s": 50.8
+}
