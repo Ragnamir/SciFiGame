@@ -52,13 +52,13 @@
     },
     "enemies/rebels/shooter": {
       "path": {
-        "anchors": "assets/formal/enemies/rebels/shooter/anchors.json",
-        "palette": "assets/formal/enemies/rebels/shooter/palette.json",
-        "parts_dir": "assets/formal/enemies/rebels/shooter/parts",
-        "role_dir": "assets/formal/enemies/rebels/shooter"
+        "anchors": "assets/fallback/enemies/rebels/shooter/anchors.json",
+        "palette": "assets/fallback/enemies/rebels/shooter/palette.json",
+        "parts_dir": "assets/fallback/enemies/rebels/shooter/parts",
+        "role_dir": "assets/fallback/enemies/rebels/shooter"
       },
       "present": true,
-      "source": "formal"
+      "source": "fallback"
     },
     "fx/armor-hit": {
       "path": {

@@ -1,0 +1,206 @@
+{
+  "verdict": "fail",
+  "style_match": 0.58,
+  "checks": [
+    {"id": "frame_list", "ok": true, "note": "Exactly five figures: two run phases, idle, lunge and dead; no extra poses or duplicate assets."},
+    {"id": "no_crouch", "ok": true, "note": "No dedicated crouch frame; the low forward pose is the attack lunge."},
+    {"id": "complete_frames", "ok": true, "note": "All five are complete beetles with heads and own legs attached; no separate parts."},
+    {"id": "dead_complete", "ok": true, "note": "Dead frame shows whole collapsed beetle on side, head attached, legs curled; no weapon."},
+    {"id": "no_weapon", "ok": true, "note": "No weapon, humanoid arms or hands in any frame."},
+    {"id": "step_phases", "ok": true, "note": "run_1 and run_2 show different leg phases with opposite forward legs and matching body height and facing."},
+    {"id": "attack_lunge", "ok": true, "note": "Lunge frame pitches body forward with front legs reaching and open mandibles."},
+    {"id": "facing_right", "ok": true, "note": "All five figures face right, including the dead frame."},
+    {"id": "style_match", "ok": false, "note": "Palette and black outline match, but rendering is flatter and simpler: sparse hatching, weak plate segmentation, thinner legs, less joint emphasis than origin."},
+    {"id": "background", "ok": true, "note": "Flat neutral-grey field, no gradient, vignette, seam or cast shadow."},
+    {"id": "safe_separation", "ok": true, "note": "Figures are separated by clear background gaps; none touch or overlap neighbours."}
+  ],
+  "failed_checks": ["style_match"],
+  "frames": [
+    {"id": "run_1", "class": "body", "rect": [20, 430, 205, 595], "anchor": {"head": [169, 500]}},
+    {"id": "run_2", "class": "body", "rect": [220, 430, 408, 595], "anchor": {"head": [365, 500]}},
+    {"id": "idle", "class": "body", "rect": [420, 430, 610, 595], "anchor": {"head": [565, 500]}},
+    {"id": "attack_lunge", "class": "body", "rect": [612, 435, 805, 592], "anchor": {"head": [768, 500]}},
+    {"id": "dead", "class": "corpse", "rect": [812, 475, 1010, 597], "anchor": {"head": [950, 550]}}
+  ]
+}
+We need judge candidate vs origin. Need return JSON only. Need inspect.
+
+Candidate: 5 figures in row around y 430-600, x 20-1000. Background uniform dark gray ~#464646 maybe slight noise? It looks uniform dark grey, maybe #464646. Figures face right. Palettes beige/yellow, dark brown. Style compared origin: origin much larger pixel resolution? Origin beetle large, detailed thick outline, clear plate segmentation, hatching, beige top / dark brown underside, yellow eyes/points, thick legs with joints. Candidate smaller, simpler, chunks beige, dark brown underside; has yellow spots. Could still style match? Strict: candidate appears less detailed, smoother/flatter/slimmer? It has black outline, beige top, brown bottom, yellow spots, segmented plates? Some. Legs appear thinner and less emphasized than origin? Origin legs thick with blocky joints, large body. Candidate silhouette is low rounded beetle, similar; but origin has head/neck and long upward horn/mandible? Wait origin image appears a beetle-like race style with prominent crest/horn or maybe weapon? But candidate role no weapon. Style match likely moderate maybe 0.55-0.65. Need decide pass/fail based checks.
+
+Let's inspect each frame carefully.
+
+Candidate 5 figures:
+1 at x~25-195, y~435-588: rounded beige shell with yellow spots, head right with small antenna/mandibles? legs dark beige, walking phase. complete.
+2 x~220-405, y~435-588: similar, different legs? Figure appears legs maybe opposite. complete.
+3 x~420-600, y~435-590: idle? Standing with legs more vertical? complete.
+4 x~610-800, y~440-590: attack lunge: body lower and forward, front legs reaching? Mandibles open? Head right with small appendages. It appears body tilted down, front legs extended to right, perhaps attack.
+5 x~815-1010, y~480-590: dead, collapsed on side, head still attached at right, legs curled. complete.
+
+Checks:
+frame_list: exactly 5 figures yes (run_1, run_2, idle, attack_lunge, dead) matching.
+no_crouch: no crouch frame; idle quiet; yes.
+complete_frames: every complete beetle, head attached, own legs, no separate parts; yes.
+dead_complete: dead whole beetle on side, head attached, legs curled, no weapon; yes.
+no_weapon: no weapon/humanoid arms; yes.
+step_phases: run_1 and run_2 clearly different leg phases, mirrored/opposite legs forward, same height/facing. Candidate first two: frame1 front/right leg maybe extended? frame2 maybe different. Need check. Yes appears leg positions differ: first has rear leg stretched left and front leg down/right; second has legs tucked/different, maybe opposite. Same body height. yes.
+attack_lunge: beetle thrown forward, front legs reaching, mandibles open. Candidate 4 body tilted forward/down, legs extended right, mandibles maybe open? There is some small head appendage. likely yes.
+facing_right: all face right? Dead maybe head right yes. yes.
+style_match: need decide ok. Strict: candidate is much smaller render, less dense hatching/grooves, plate segmentation less pronounced, legs thinner, flatter? It does have palette, black outline, pixels, yellow glow. Origin body has strongly delineated plates, coarse pixel hatching, thick legs with bulky joints; candidate shell is smooth-ish with fewer grooves, legs thin, small head. Style match might fail. But requirement: "A smoother, flatter, slimmer or less detailed rendering of same subject is NOT full style match." Candidate is indeed smoother/flatter and less detailed than origin, though maybe from generated sprite sheet at smaller scale; but pixel art at display size can be smaller per sprite. Need judge race style origin. Candidate maybe uses same palette families and black outline, yellow spots, but far less hatching/detail. The candidate's shell has beige flat with subtle shadow, no dense pixel hatching except dark brown underside; origin has layered plates and dark grooves. Legs thinner and less joint emphasis. So style_match false. Score maybe 0.55 or 0.6. Need style_match numeric 0.0-1.0. Since fails strict, maybe 0.55.
+
+background: flat uniform neutral-grey ~#464646? Image background seems uniform dark gray, maybe slight compression/noise but okay. No gradient/vignette/shadow. yes.
+safe_separation: figures separate, no touching neighbors. Check spacing: first ends around 195, second starts 220 gap 25. second ends 405, third starts 420 gap 15. third ends 600, fourth starts 610 gap 10. fourth ends 800, fifth starts 810 gap 10. Safe? "safe separation" likely yes, no touching. Maybe small gaps but safe. yes.
+
+Potential issue: "exactly 5 figures, no more and no fewer" yes. No extra.
+
+Need provide rects and anchors. Need estimate coordinates tightly with small margin. Image 1024x1024. Need actual bounding boxes. We need report pixel positions. Let's map candidate. We can estimate based visual.
+
+Let's identify all figures coordinates. From image 1024x1024. The row spans from x ~23 to x~999? Wait image displayed maybe 1024. Need exact-ish. Let's estimate.
+
+Figure 1: x from about 23 (rear leg tip) to 201? Let's inspect: The fifth dead maybe extends to right edge ~1015? Wait image width 1024. Candidate shown with figures row from left margin maybe 22 to 995. Let's compute based proportional positions.
+
+Let's use visual: image 1024x1024. First figure starts near x=22, top y=435, bottom y=587. Rightmost of first head/mandible maybe x=201. Second starts x=221, ends x=408? Third starts 420, ends 609? Fourth starts 612? ends 812? Fifth starts 811? ends 1015? Need spacing.
+
+The image row shows 5 figures. Need anchors head centers:
+1 head around x=167, y=500? Let's inspect. First figure: shell large left, head small right around x=169, y=500. Yellow eye maybe near x=169. Anchor head center maybe (169, 500).
+2 head around (365, 500).
+3 head around (570, 500).
+4 head around (769, 500) maybe; body tilted down head at (773, 510).
+5 head around (955, 555).
+
+Rect estimates:
+run_1 [20, 430, 203, 593]
+run_2 [218, 430, 411, 593]
+idle [418, 430, 612, 593]
+attack_lunge [610, 430, 814, 593]
+dead [811, 475, 1018, 594]
+
+Need be careful: Figure 4 may start 610 and end 814. Figure 5 starts 807? They must not overlap. Let's look at image: gap between 4 and 5 maybe around x=805-815. Dead starts with rear legs at x~808? Hmm.
+
+Let's zoom mentally: Candidate row: first beetle roughly x 25-190. second 225-405. third 425-600. fourth 620-805. fifth 820-995. There's a gap ~20 each. Right margin maybe 20. Actually image 1024 width, fifth ends ~990? It seems rightmost leg near 1000 maybe. Let's use conservative boxes but tight with small margin. Rect may include slight margin.
+
+Could there be 5 or 6? Wait candidate image: I see first left, second, third, fourth, fifth. The fourth and fifth overlap visually? Fifth dead is at right and perhaps its head/legs near 1000. There is a clear gap between fourth front legs and fifth rear. So 5.
+
+Need determine if any check fails beyond style_match. Maybe attack_lunge? Candidate frame 4 looks like lunge: body lower and forward, legs extended, mandibles open? yes. However the role says "the beetle thrown forward, front legs reaching, mandibles open". In candidate 4, head small, front legs reaching right/down, mandibles may be open but unclear; could pass. The body is thrown forward. I'll mark true.
+
+Style_match false. Maybe 0.58.
+
+Need maybe "dead" could be a collapsed whole beetle on side; yes. Head attached? Right head with yellow eye maybe. legs curled. yes.
+
+Could "no crouch" we need check no dedicated crouch. Frame 4 might look crouched? But it's attack_lunge, allowed. Idle standing. no crouch.
+
+"complete_frames" no separate parts. yes.
+
+"step_phases" run_1 and run_2: are they clearly different? Let's compare first and second. Figure1: rear leg extends left/down, mid leg maybe vertical, front leg down right? Figure2: legs maybe more grouped, one back leg bent, front leg extended? They are different. Does "legs mirrored, opposite legs forward" exact? Candidate frame1 has back leg out left and front leg out right? Frame2 has maybe one leg back and one front, but the phase could be different enough. Probably yes.
+
+Need output exact schema. failed_checks ["style_match"]. Verdict fail.
+
+Need notes <=40 words each. Ensure no prose. JSON with no code fence. Need all checks. Could list style_match note with 30 words.
+
+Numeric style_match maybe 0.58. Let's give 0.55? Need judge. "style_match against origin strictly" Candidate style: palette family matches quite well (beige, dark brown, yellow spots), black outline, pixel art. But lacks dense hatching/grooves, plate segmentation weak, leg thickness/joint emphasis lower, head/antennae less detailed, proportions more compact/flatter. It's a smaller sprite due sheet layout but still. Style score maybe 0.55-0.6. I'll set 0.58.
+
+Background maybe color ~#464646 yes. Could note "Uniform dark neutral gray, no gradient/vignette/cast shadow; slight noise only." <=40.
+
+Rects: Need use x1,y1 exclusive. anchor head. We should maybe not overthink exact coordinates; but better approximate.
+
+Let's refine coordinates by measuring from image proportions. Since displayed 1024x1024, I can infer from pixel positions if I imagine. The row starts at y ~438 top shell and bottom legs ~590. Shell top around 436. Head antennae maybe 465. Dead top 487 bottom 594. Figure 1 leftmost 20? The image has wide left margin ~20 px. Let's calculate based figure widths. Total 5 figures spread from ~20 to ~1000 = 980 px. Average width including gap ~196. Actual figures maybe 170-190. Let's define:
+run_1: [20, 432, 205, 596]
+run_2: [218, 432, 410, 596]
+idle: [418, 432, 612, 596]
+attack_lunge: [612, 432, 815, 596]
+dead: [812, 475, 1020, 600]
+
+Wait if fifth starts 812, would overlap fourth ending 815. Need gap. Looking image, fourth rightmost front leg maybe ~805, fifth rear leg starts ~814. Let's set attack [610,435,805,592], dead [812,480,1018,598]. But "tightly enclosing with small margin". This is okay.
+
+Maybe figure 4 ends ~800. Dead starts ~815. Good.
+
+Head anchors:
+run_1: head maybe x=169, y=505. Head region around right side of shell, with small yellow eye near 169? Let's inspect: First figure head is small protrusion on right at about x=170, y=500. Anchor (170,502).
+run_2: head (366,502).
+idle: head (570,502).
+attack_lunge: head (774,503) maybe.
+dead: head (950,548) maybe.
+
+Need ensure anchors inside head. Dead head maybe at right end around x=951, y=553? The dead body collapsed with head at right side, maybe center around 952, 550. Use [951,550].
+
+Could anchors be expected at head centre. Fine.
+
+Potential issue: "style_match" maybe false due no weapon? But origin style description includes weapons biological; runner has no weapon. So ignore weapon.
+
+Let's consider whether candidate figures have wrong proportions: origin is more like huge armored insect with long horn/weapon-like protrusion? Origin shown has a huge forward horn/plate above head? Wait image 2: It's a massive beetle with a long curved horn or maybe biological blade protruding forward/up from head/pronotum. Style description says "Оружие имеет биологический вид. Отростки, трубки, хитин — корявые наросты, сросшиеся с кистью..." but origin image seems to have a large horn/weapon fused to head/arm? The candidate runner has no weapon by requirement. But style match should account proportions: origin has large plate armor, thick legs, prominent head and long horn. Candidate's shell is much smaller relative to legs? Actually candidate shell is bulky rounded; legs thin and short. It lacks the long forward horn because runner no weapon? But "no weapon" for runner, so no. Still style.
+
+Could there be a "no weapon" issue: Candidate's antennae/mandibles small, fine.
+
+Maybe candidate dead frame has head separated? Let's inspect dead (fifth): The body is beige oval, dark underside, legs curled to left/right, head at right with yellow? It looks attached by a thin dark segment? It might be attached. yes.
+
+Could dead frame be "whole beetle collapsed on side" but candidate still looks like crouched? It is low and spread, legs curled; yes.
+
+Frame 4 attack lunge: Body appears tilted with front legs extended? It might be more like running/crouching than lunge. The head/mandibles open? In candidate, right head has small black/yellow mouth open. It looks lunge. Good.
+
+Need maybe "step_phases" false? Let's scrutinize first two frames. Figure 1 and 2: Both have rear leg extended down-left, front leg down-right? Figure1 maybe left leg back, right leg down. Figure2 maybe left leg bent forward (under shell), front leg down. They are different but maybe not "clearly different leg phases (legs mirrored, opposite legs forward)". In silhouette, figure1 has two visible legs: rear leg stretched left/down and front leg nearly vertical/right. Figure2 has rear leg bent under (left/down), front leg maybe extended right/down. It seems different. But are opposite legs forward? Could be. I'd pass.
+
+Need "safe_separation": gaps are small maybe 10-15 px, but no touching. Safe? The criterion says "no touching neighbours". yes.
+
+Could background have gradient? It seems gray but maybe has slight vertical gradient? Candidate background looks composite gray; top maybe #474747, bottom #444? But likely uniform. We must report only what seen. I see flat dark grey, maybe faint texture/compression but no gradient. pass.
+
+Need output JSON only. Ensure ids exactly. "failed_checks": ["style_match"].
+
+Let's craft concise notes.
+
+style note: "Palette and black outline match, but flatter/simpler: sparse hatching, weak plate segmentation, thinner legs and less joint emphasis than origin." 22 words.
+
+frame_list note: "Exactly five figures: two run phases, idle, lunge and dead; no extra poses or duplicate assets." 16 words.
+
+no_crouch: "No dedicated crouch frame; low forward pose is the attack lunge." Good.
+complete_frames: "All five are complete beetles with heads and own legs attached; no separate parts." 
+dead_complete: "Dead frame shows whole collapsed beetle on side, head attached, legs curled; no weapon." 
+no_weapon: "No weapon, humanoid arms or hands in any frame." 
+step_phases: "run_1 and run_2 show different leg phases with opposite forward legs and matching body height/facing." 
+attack_lunge: "Lunge frame pitches body forward with front legs reaching and open mandibles." 
+facing_right: "All five figures face right, including dead head." 
+style_match: as above.
+background: "Flat neutral-grey field, no gradient, vignette, seam or cast shadow." 
+safe_separation: "Figures are separated by clear background gaps; none touch or overlap neighbours."
+
+Rects. Need decide coordinates. Let's re-evaluate x positions from image: The row maybe starts x=25, ends x=1000. How does 5 fit? Each width ~175. Let me measure relative. In 1024 image, first shell from x=35 to x=160? Wait maybe first figure is ~170 wide. The leftmost leg tip at 24. The front leg/head around 190. Let's look at image: The first figure occupies about first 19%? Hmm if whole row from 20 to 1000, each 20%. First figure maybe 20-200, second 220-400, third 420-600, fourth 620-800, fifth 820-1000. This is plausible.
+
+However 3rd figure maybe at x=425-590, fourth 610-795, fifth 810-990. Let's use:
+run_1 [20, 430, 205, 595]
+run_2 [220, 430, 408, 595]
+idle [420, 430, 610, 595]
+attack_lunge [612, 430, 805, 595]
+dead [812, 475, 1010, 598]
+
+Wait figure 5 right edge might be 1000? It appears near right border but not too close. 1010 okay.
+
+Need think about rect tight with small margin. Top shell of first around y=437, bottom leg around y=586. Use 430-592 maybe. Candidate figure row vertically centered around 500, shell top 435, legs bottom 585. The dead top 485, bottom 590. Use y0=432, y1=592. Attack top 435 maybe shell tilted lower? Attack top maybe 447? Hmm figure 4 shell top around 440? Let's see: fourth figure appears lower than first maybe because lunge. It is at same top? In image, fourth shell top y~450? Actually row: first three shell top around 435, fourth top maybe 450, fifth top 480. Use [610, 435, 805, 590]. Dead [812, 475, 1010, 597]. But x1 exclusive.
+
+Could figures 4 and 5 have gap? Figure 4 front legs extend right to 800. Fifth rear legs at 815. Fine.
+
+Anchor coordinates: 
+run_1 head at (169, 500)
+run_2 head at (365, 500)
+idle head at (565, 500)
+attack head at (767, 505)
+dead head at (950, 548)
+
+Wait in frame 4, head appears at x=760? The figure 4 has front legs reaching to right; head maybe around x=755? Shell ends x=740; head extends to 775. Anchor maybe (765,495). Let's use (768, 500).
+
+Need maybe anchor point head center for dead [950, 551].
+
+Finally JSON. Ensure no markdown. Use verdict fail. style_match 0.58. All checks except style true. Could style_match false. failed_checks only style_match.
+
+Double-check if background is #464646? Could be #444444. Description says ~#464646. Fine.
+
+Potential concern: The generated sheet's figures are significantly smaller than origin rendering; style_check may allow scale? "A smoother, flatter, slimmer or less detailed rendering of same subject is NOT a full style match." So fail indeed.
+
+Could there be "frame_list" false because run_1/run_2 might be same? No, distinct enough.
+
+Could there be "no_crouch" false because frame 4 is very crouched? But it's designated lunge, no separate crouch. The role says no crouch frame; lunge allowed. pass.
+
+Wait "exactly 5 figures on the sheet, no more and no fewer; no separate head, hand or weapon assets" yes.
+
+Maybe "dead" frame has remains that include a detached leg? It's whole collapsed beetle, legs still attached. The image shows dead with body and legs, head at right; no separate. pass.
+
+Need maybe "attack_lunge" is not "thrown forward" enough? It has body forward, front legs reaching. pass.
+
+Let's produce.

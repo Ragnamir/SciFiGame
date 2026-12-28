@@ -1,2 +1,0 @@
-scale/body parts: no body frames bound to the sheet; the output is not a grid the pipeline can consume
-scene too light — darken the ground/figure band
