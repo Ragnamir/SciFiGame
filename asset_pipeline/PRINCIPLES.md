@@ -54,7 +54,11 @@ Additional drawing rules that the prompt carries and review enforces:
   and no weapon**; head and weapon are assembled from their separate assets;
 - no two-handed melee weapons for enemies. Carbines are the only two-handed
   item: one item asset per carbine, grip on the handle + forend;
-- a weapon is never pasted on top of a body.
+- a weapon is never pasted on top of a body;
+- every living body frame shows exactly the arm and leg counts in
+  `limb_counts.toml`; `dead`, separate head/item assets, item-gripping hands
+  and non-arm/non-leg appendages are not counted; any mismatch is a FAIL for
+  every race.
 
 Roles that carry items:
 
@@ -92,8 +96,15 @@ The generation prompt is layered, in this order:
    the concrete look of the figure, its proportions, stance details, how the
    race's materials translate into this role's silhouette. Free-form, one short
    paragraph, but it **must not** contradict the race/role descriptions, the
-   frame list, or any invariant rule above. It is the only layer the text LLM
-   writes.
+   frame list, the Anatomy lock, or any invariant rule above. It is the only
+   layer the text LLM writes.
+
+The **Anatomy lock** is a deterministic block generated from
+`refs/style origins/limb_counts.toml` (arms and legs configured separately,
+merged `default -> race -> role`). It is appended between the role description
+and the artistic part, states the exact arm and leg count for every living body
+frame, and wins over any other prompt text. The text LLM receives the same
+counts as a hard constraint in its input.
 
 The invariant block is not rewritten by the text LLM per run.
 

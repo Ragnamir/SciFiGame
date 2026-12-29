@@ -24,7 +24,13 @@ luminance, saturation) but not a written style description. The old
 `refs/style origins/shared_prompt.md` is the shared invariant block, the first
 layer of every generation prompt. It lives with the style inputs so a style
 change is one file edit, and it is copied verbatim into each run's saved
-`prompt.txt`.
+`prompt.txt`. The shared block is conditional on the Anatomy lock for limbs
+(hands/arms drawn only when `arms > 0`; the lock wins over conflicting text).
+
+`refs/style origins/limb_counts.toml` holds the editable arm/leg counts
+(`[default]`, `[hive]`, `[hive.runner]`, `[rebels.runner]`, `[mech.runner]`).
+It is loaded by `asset_pipeline/limbs.py`; races/roles without an entry fall
+back to `[default]` (2 arms, 2 legs).
 
 ## 3. Role examples
 

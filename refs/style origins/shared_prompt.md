@@ -21,15 +21,20 @@ Art style
 
 Assembly rules (the game composites the parts later)
 - Frames classed as body show the figure WITHOUT head and WITHOUT hands, except
-  the runner role, whose frames are complete (head, hands and all).
-- Body-frame arms end at the wrist joint: the arm stops in a clean wrist end.
-  Never draw a hand, fingers, a mitten, a claw or a paw at the end of a body
-  arm.
+  the runner role, whose frames are complete (head, hands and all). A complete
+  frame shows the head and every limb required by the Anatomy lock; hands are
+  drawn only when the Anatomy lock gives arms > 0.
+- When the Anatomy lock gives arms > 0, body-frame arms end at the wrist joint:
+  the arm stops in a clean wrist end. Never draw a hand, fingers, a mitten, a
+  claw or a paw at the end of a body arm. If the Anatomy lock gives arms = 0,
+  no arms and no hands are drawn in any body frame.
 - The corpse frame (dead) has NO head and NO weapon, except the runner role,
-  where the corpse is complete.
+  where the corpse is complete. Limitations of the Anatomy lock apply to living
+  body frames only; the dead corpse is excluded from the limb-count check.
 - A weapon, shield or carbine is drawn together with ONLY the hands that grip
   it, as one separate item. Cut at the wrist: draw the hand and the wrist, NEVER
-  the forearm or any part of the arm above the wrist.
+  the forearm or any part of the arm above the wrist. Hands on an item exist
+  only when the Anatomy lock gives arms > 0.
 - Hands on an item are always closed in a firm grip on the item: for a carbine
   the rear hand is closed around the handle and the forward hand is closed
   under the forend; the two hands are held on the weapon in a shooting grip,
@@ -50,7 +55,11 @@ Assembly rules (the game composites the parts later)
   weapon onto a body.
 
 Frame rules
-- Same figure, same proportions, same limb count in every body frame.
+- Same figure, same proportions, same limb count in every living body frame.
+- The exact number of arms and legs is defined by the Anatomy lock appended to
+  this prompt. If any sentence in this shared block, the race description, the
+  role description or the artistic part disagrees with those numbers, the
+  Anatomy lock wins.
 - Step frames: run_1 and run_2 form a true walk cycle. In run_1 one leg is
   stretched forward in a contact pose while the other is back and bent; in
   run_2 the legs swap — the opposite leg is forward and the first leg is back

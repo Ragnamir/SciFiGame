@@ -1,0 +1,20 @@
+[default]
+arms = 2
+legs = 2
+
+[hive]
+arms = 2
+legs = 4
+
+# Переопределение для конкретной роли
+[hive.runner]
+arms = 0
+legs = 6
+
+[rebels.runner]
+arms = 0
+legs = 4
+
+[mech.runner]
+arms = 0
+legs = 4

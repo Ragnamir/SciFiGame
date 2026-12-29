@@ -92,14 +92,16 @@ wings beat, the jetpack plume vents. Its only body frames are `fly_1`, `fly_2`,
 
 1. **Vision probe** — hard stop if the model cannot see.
 2. **Load the two descriptions.** Missing either is a stop.
-3. **Text LLM composes the prompt** from the four layers (§2a).
+3. **Text LLM composes the prompt** from the four layers (§2a); the
+   deterministic Anatomy lock (§2a1) is appended from `limb_counts.toml`.
 4. **Image model renders one sheet** for the (race, role).
 5. **No ASCII substitution.** The review model receives the real raster.
 
 ### 2a. Prompt layers
 
 The prompt is layered, in this order. Layer 1 is a file on disk and is never
-rewritten per run; the text LLM fills layers 2–4:
+rewritten per run; the text LLM fills layers 2–4; the Anatomy lock is generated
+deterministically between the role description and the artistic part:
 
 1. **Shared invariant block** — `refs/style origins/shared_prompt.md`, the same
    for every (race, role): side view, every figure faces right, pixel art, one
@@ -116,22 +118,69 @@ rewritten per run; the text LLM fills layers 2–4:
    concrete look of the figure, its silhouette, stance details, how the race's
    materials read in this role (hive shield = chitin plates over grown body,
    mech flyer = jetpack). Free-form, one short paragraph, but it **must not**
-   contradict the race/role descriptions, the frame list, or any invariant
-   rule; it is the only layer the text LLM writes.
+   contradict the race/role descriptions, the frame list, the limb counts, or
+   any invariant rule; it is the only layer the text LLM writes.
+
+The **Anatomy lock** block (§2a1) is generated in code from
+`refs/style origins/limb_counts.toml` and sits between the role description
+and the artistic part. The text LLM also receives the same arm/leg counts as
+an authoritative constraint in its input, so the artistic part cannot invent a
+different number of limbs.
 
 The layer-4 text is part of the prompt that goes to the image model, so it is
 reviewed with the rest. The **prompt that was actually sent to the image model
 is saved verbatim** for every run, together with the sheet and the verdict.
 
+### 2a1. Limb counts
+
+`refs/style origins/limb_counts.toml` is the user-editable source of truth for
+desired limb counts. Arms and legs are configured **separately** and merged
+field by field in this order:
+
+    [default] -> [<race>] -> [<race>.<role>]
+
+The file must keep `[default]` with both `arms` and `legs`; an explicit `0` is
+a real count, not "unset". Unknown races, roles, keys or negative/non-integer
+values are a hard error. The resolved counts feed two places:
+
+1. the deterministic **Anatomy lock** block in the image prompt
+   (`anatomy_block` in `asset_pipeline/limbs.py`, composed by
+   `asset_pipeline/prompt.py`), which states the exact arm and leg count for
+   every living body frame and wins over any other prompt text;
+2. the vision-review **limb-count instruction** (`review_block`) and the
+   deterministic `verdict.json` audit (`audit_verdict` / `apply_limb_audit`).
+
+The check covers **living body frames only**: frames whose class is `body` and
+whose id is not `dead`. The dead corpse frame is excluded. Separate head and
+item assets, hands gripping an item, and appendages (wings, tails, tentacles,
+jetpacks) are not arms or legs. Any mismatch, missing count or invalid count is
+a **FAIL for every race**, and puts `limb_count` in `failed_checks`.
+
+`verdict.json` gains:
+
+```json
+"limb_counts": {
+  "expected": {"arms": 0, "legs": 6},
+  "frames": {"run_1": {"arms": 0, "legs": 6}},
+  "ok": true,
+  "mismatches": []
+}
+```
+
+and each counted frame carries `"limbs": {"arms": <n>, "legs": <n>}`. The
+report/console output prints the expected counts, every frame's counts and the
+`limb_count` PASS/FAIL line.
+
 ### 2c. Saved run outputs
 
 For every (race, role) run the pipeline saves under the run's output directory:
 
-- `prompt.txt` — the exact prompt sent to the image model (all four layers;
-  the shared block is copied in, not referenced, so the file is self-contained);
+- `prompt.txt` — the exact prompt sent to the image model (all layers plus the
+  Anatomy lock; the shared block is copied in, not referenced, so the file is
+  self-contained);
 - `sheet.png` — the generated sheet;
 - `verdict.json` — the vision verdict (pass/fail, failed checks, cut
-  rectangles, anchors);
+  rectangles, anchors, per-frame `limbs` and the `limb_counts` block);
 - on pass, the cut assets (parts, palette, anchors, manifest) and the test
   assembly/preview.
 
@@ -160,6 +209,10 @@ directory. The saved prompt is enough to reproduce the run by hand.
    horn, oversized mandibles, extra eyes, a longer barrel, a sight, an oversized
    magazine, a glowing growth, a bony ridge); no two variants share the detail.
    Near-identical variants = fail.
+7. **Limb count.** Every living body frame must show exactly the arm and leg
+   counts in `limb_counts.toml` (Anatomy lock). `dead`, separate head/item
+   assets, item-gripping hands and non-arm/non-leg appendages are excluded.
+   Mismatch, missing or invalid count = **fail for every race**.
 
 ## 3. Vision review — deterministic, coordinate-bearing answer
 
@@ -197,7 +250,11 @@ those pairs.
 
 ## Scope note
 
-These are docs-only decisions for now. `refs/*/run.yaml` still contain
+The limb-count contract is implemented in `asset_pipeline/limbs.py` and
+`asset_pipeline/prompt.py` (loader, Anatomy lock, text-LLM constraint, reviewer
+block and verdict audit); the CLI is `python3 asset_pipeline/limbs.py ...` and
+`python3 asset_pipeline/prompt.py ...`. The rest of the flow is still a spec.
+`refs/*/run.yaml` still contain
 `absent_by_design`, `crouch` rows, and band grids; `game/content` still lists
 `crouch`, `attack_overhead`/`attack_thrust` for melee and `helmet:` as the
 combos key. No asset generator, run config or game content is changed by this
@@ -220,3 +277,7 @@ document. Content updates implied by the new flow: `head:` instead of
 3. **Shared block is copied into `prompt.txt`.** The saved prompt thus
    duplicates `shared_prompt.md` content. Fine, or should `prompt.txt` store
    a hash of the shared block instead?
+4. **Limb counts for the vision reviewer.** `review_block` asks the vision LLM
+   to report per-frame `limbs`; `apply_limb_audit` enforces it deterministically
+   even if the model omits the field. Confirm whether the reviewer prompt
+   itself should carry `review_block` verbatim or only the schema fields.
