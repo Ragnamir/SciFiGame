@@ -9,3 +9,22 @@
 5. Мёртв.
 6-8. Три варианта головы.
 9-11. Три варианта оружия ближнего боя.
+
+English description.
+
+A massive melee variant of this race, visually larger than the standard
+soldier. It fights with massive, heavy melee weapons. Body frames are drawn
+without a head and without hands; the corpse is drawn without a head and
+without a weapon. Three separate head variants and three separate heavy melee
+weapon variants are drawn on the same sheet.
+
+Canonical frame ids (English; the prompt, the verdict and the output assets all
+use these ids).
+
+Required frames (canonical ids):
+run_1, run_2, idle, attack_slam, dead, head_1, head_2, head_3.
+Items: hammer_1, hammer_2, hammer_3.
+
+Id mapping: run_1 = Шаг 1; run_2 = Шаг 2; idle = Спокойная стойка;
+attack_slam = Удар вперёд; dead = Мёртв; head_1..head_3 = три варианта головы;
+hammer_1..hammer_3 = три варианта массивного оружия ближнего боя.

@@ -153,6 +153,14 @@ def compose_llm_prompt(race: str, role: str, *, root: Path | str = ROOT,
     ]) + "\n"
 
 
+def _write_out(path: str, text: str) -> None:
+    """Write ``text`` to ``path``, creating its parent directory."""
+    out = Path(path)
+    if out.parent and not out.parent.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -164,12 +172,17 @@ def main(argv: list[str] | None = None) -> int:
                       help="file with the artistic part, or '-' for stdin")
     show.add_argument("--config", default=None)
     show.add_argument("--shared-prompt", default=None)
+    show.add_argument("--out", default=None,
+                      help="also write the composed prompt to this file "
+                           "(prompt.txt)")
 
     llm = sub.add_parser("llm", help="print the text-LLM input with limb counts")
     llm.add_argument("race")
     llm.add_argument("role")
     llm.add_argument("--config", default=None)
     llm.add_argument("--shared-prompt", default=None)
+    llm.add_argument("--out", default=None,
+                     help="also write the composed LLM input to this file")
 
     args = parser.parse_args(argv)
     try:
@@ -178,13 +191,19 @@ def main(argv: list[str] | None = None) -> int:
                 artistic = sys.stdin.read()
             else:
                 artistic = Path(args.artistic_part).read_text(encoding="utf-8")
-            print(compose_image_prompt(
+            text = compose_image_prompt(
                 args.race, args.role, artistic, config_path=args.config,
-                shared_prompt_path=args.shared_prompt), end="")
+                shared_prompt_path=args.shared_prompt)
+            if args.out:
+                _write_out(args.out, text)
+            print(text, end="")
         elif args.command == "llm":
-            print(compose_llm_prompt(
+            text = compose_llm_prompt(
                 args.race, args.role, config_path=args.config,
-                shared_prompt_path=args.shared_prompt), end="")
+                shared_prompt_path=args.shared_prompt)
+            if args.out:
+                _write_out(args.out, text)
+            print(text, end="")
     except (LimbConfigError, PromptCompositionError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

@@ -9,3 +9,23 @@
 5. Мёртв.
 6-8. 3 варианта головы.
 9-11. 3 варианта щита. 
+
+English description.
+
+The shield variant: more heavily armoured than the race's standard soldier. It
+carries a massive shield instead of a weapon. Body frames are drawn without a
+head and without hands; the corpse is drawn without a head and without a
+shield. Three separate head variants and three separate shield variants are
+drawn on the same sheet; each shield is drawn together with the closed hand that
+grips it.
+
+Canonical frame ids (English; the prompt, the verdict and the output assets all
+use these ids).
+
+Required frames (canonical ids):
+run_1, run_2, idle, attack_lunge, dead, head_1, head_2, head_3.
+Items: shield_1, shield_2, shield_3.
+
+Id mapping: run_1 = Шаг 1; run_2 = Шаг 2; idle = Спокойная стойка;
+attack_lunge = Удар щитом вперёд; dead = Мёртв; head_1..head_3 = три варианта
+головы; shield_1..shield_3 = три варианта щита.

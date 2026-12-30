@@ -9,3 +9,25 @@
 5. Мёртв.
 6-8. 3 варианта головы.
 9-11. 3 варианта карабина. 
+
+English description.
+
+The shooter variant, medium-sized for this race. It carries a two-handed
+carbine and holds it strictly horizontal in every frame. Body frames are drawn
+without a head and without hands; the corpse is drawn without a head and
+without a carbine. Three separate head variants and three separate carbine
+variants are drawn on the same sheet; each carbine is drawn together with both
+closed hands, the rear hand on the handle and the forward hand under the
+forend.
+
+Canonical frame ids (English; the prompt, the verdict and the output assets all
+use these ids).
+
+Required frames (canonical ids):
+run_1, run_2, idle, attack, dead, head_1, head_2, head_3.
+Items: carbine_1, carbine_2, carbine_3.
+
+Id mapping: run_1 = Шаг 1; run_2 = Шаг 2; idle = Спокойная стойка;
+attack = Изготовка к стрельбе (the shooting frame); dead = Мёртв;
+head_1..head_3 = три варианта головы; carbine_1..carbine_3 = три варианта
+карабина.

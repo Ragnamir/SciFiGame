@@ -8,3 +8,23 @@
 4. Мёртв.
 5-7. Три варианта головы.
 8-10. Три варианта оружия ближнего боя.
+
+English description.
+
+A flying variant of this race, lighter than the standard soldier: biological
+races get wings, humans and robots get a jetpack. It fights with melee weapons
+and is always in flight, so it has no idle frame. Body frames are drawn without
+a head and without hands; the corpse is drawn without a head and without a
+weapon. Three separate head variants and three separate melee weapon variants
+are drawn on the same sheet.
+
+Canonical frame ids (English; the prompt, the verdict and the output assets all
+use these ids).
+
+Required frames (canonical ids):
+fly_1, fly_2, attack_dive, dead, head_1, head_2, head_3.
+Items: cleaver, mace, pipe.
+
+Id mapping: fly_1 = Полёт 1; fly_2 = Полёт 2; attack_dive = Атака вниз;
+dead = Мёртв; head_1..head_3 = три варианта головы; cleaver, mace, pipe = три
+варианта оружия ближнего боя.

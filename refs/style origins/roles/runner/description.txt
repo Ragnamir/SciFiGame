@@ -7,3 +7,19 @@
 3. Спокойная стойка.
 4. Удар вперёд.
 5. Мёртв.
+
+English description.
+
+The smallest and lightest variant of this race. It is built without separate
+parts: every frame is a complete figure with its head and legs attached, and no
+item is ever drawn. Frames: two run phases, a quiet stance, a forward lunge and
+a dead corpse. The corpse stays complete as well (head attached, no weapon).
+
+Canonical frame ids (English; the prompt, the verdict and the output assets all
+use these ids).
+
+Required frames (canonical ids):
+run_1, run_2, idle, attack_lunge, dead.
+
+Id mapping: run_1 = Шаг 1; run_2 = Шаг 2; idle = Спокойная стойка;
+attack_lunge = Удар вперёд; dead = Мёртв. This role has no head or item assets.

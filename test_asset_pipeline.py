@@ -19,7 +19,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from asset_pipeline import limbs, prompt
+import numpy as np
+from PIL import Image
+
+from asset_pipeline import cut, limbs, prompt, review
 
 ROOT = Path(__file__).resolve().parent
 
@@ -407,6 +410,198 @@ class CliSmokeCase(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             self.assertEqual(prompt.main(["llm", "hive", "shooter"]), 0)
         self.assertIn("exactly 2 arms and exactly 4 legs", buf.getvalue())
+
+
+class RequiredFramesCase(unittest.TestCase):
+    """Blocker 1: every role description carries an English id block."""
+
+    def test_every_role_has_english_marker_and_ids(self) -> None:
+        roles = sorted(p.name for p in (ROOT / review.ROLES_RELATIVE).iterdir()
+                       if (p / "description.txt").is_file())
+        self.assertTrue(roles, "no role descriptions found")
+        for role in roles:
+            with self.subTest(role=role):
+                text = (ROOT / review.ROLES_RELATIVE / role / "description.txt"
+                        ).read_text(encoding="utf-8")
+                self.assertIn(review._FRAME_MARKER, text)
+                frames = review.required_frames(role, root=ROOT)
+                self.assertIn("dead", frames)
+                # every id the parser returns is a real canonical id
+                for fid in frames:
+                    self.assertIn(fid, review.CANONICAL_FRAME_IDS + (
+                        "cleaver", "mace", "pipe", "hammer_1", "hammer_2",
+                        "hammer_3", "shield_1", "shield_2", "shield_3",
+                        "carbine_1", "carbine_2", "carbine_3"))
+
+    def test_description_without_marker_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            role_dir = Path(td) / review.ROLES_RELATIVE / "ghost"
+            role_dir.mkdir(parents=True)
+            (role_dir / "description.txt").write_text(
+                "Необходимые кадры.\n\n1. Шаг 1.\n", encoding="utf-8")
+            with self.assertRaises(review.ReviewError):
+                review.required_frames("ghost", root=td)
+
+
+class PromptOutCase(unittest.TestCase):
+    """Blocker 4: prompt.py CLI --out writes prompt.txt."""
+
+    def test_show_out_matches_stdout(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            art = Path(td) / "art.txt"
+            art.write_text("pixel knight", encoding="utf-8")
+            out = Path(td) / "nested" / "prompt.txt"
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = prompt.main(["show", "hive", "runner",
+                                    "--artistic-part", str(art),
+                                    "--out", str(out)])
+            self.assertEqual(code, 0)
+            self.assertTrue(out.is_file())
+            self.assertEqual(out.read_text(encoding="utf-8"), buf.getvalue())
+
+    def test_llm_out_matches_stdout(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "llm.txt"
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(
+                    prompt.main(["llm", "hive", "shooter", "--out", str(out)]),
+                    0)
+            self.assertEqual(out.read_text(encoding="utf-8"), buf.getvalue())
+
+
+class ReportDeterminismCase(unittest.TestCase):
+    """Blockers 2 & 3: tie-break resolves to fail; report derives from it."""
+
+    @staticmethod
+    def _verdict(state: str, style: float, failed: list[str],
+                 check_note: str) -> dict:
+        return {
+            "verdict": state,
+            "style_match": style,
+            "failed_checks": failed,
+            "checks": [{"id": "style_match", "ok": state == "pass",
+                        "note": check_note}],
+            "frames": [{"id": "run_1", "class": "body",
+                        "rect": [0, 0, 10, 10], "anchor": {"head": [5, 5]}}],
+        }
+
+    def _write_run(self, td: str) -> Path:
+        run = Path(td) / "runs" / "hive" / "runner" / "20261226-093315"
+        run.mkdir(parents=True)
+        (run / "verdict.json").write_text(json.dumps(self._verdict(
+            "pass", 0.78, [], "primary note")), encoding="utf-8")
+        (run / review.TIEBREAK_NAME).write_text(json.dumps(self._verdict(
+            "fail", 0.58, ["style_match"], "tiebreak note")), encoding="utf-8")
+        return run
+
+    def test_tiebreak_wins_and_report_matches_resolved(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            run = self._write_run(td)
+            summary = review.finalize_run(run, "hive", "runner")
+            self.assertEqual(summary["verdict"], "fail")
+            self.assertTrue(summary["tie_break"])
+            self.assertEqual(summary["source"], review.TIEBREAK_NAME)
+
+            resolved = json.loads((run / review.RESOLVED_NAME).read_text())
+            self.assertEqual(resolved["verdict"], "fail")
+            self.assertEqual(resolved["style_match"], 0.58)
+
+            report = (run / review.REPORT_NAME).read_text()
+            self.assertIn(review.GENERATED_MARKER, report)
+            self.assertIn("`fail`", report)
+            self.assertIn("style_match **0.58**", report)
+            self.assertIn("tiebreak note", report)      # tie-break checks used
+            self.assertNotIn("primary note", report)     # primary discarded
+            self.assertIn("| verdict.json (primary) | `pass` | 0.78 |",
+                          report)
+
+    def test_finalize_is_idempotent(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            run = self._write_run(td)
+            review.finalize_run(run, "hive", "runner")
+            first = (run / review.REPORT_NAME).read_text()
+            review.finalize_run(run, "hive", "runner")
+            second = (run / review.REPORT_NAME).read_text()
+            self.assertEqual(first, second)
+
+    def test_handwritten_report_is_preserved_once(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            run = self._write_run(td)
+            (run / review.REPORT_NAME).write_text("hand written report\n",
+                                                 encoding="utf-8")
+            summary = review.finalize_run(run, "hive", "runner")
+            self.assertEqual(summary["preserved"],
+                             str(run / "report.original.md"))
+            self.assertEqual((run / "report.original.md").read_text(),
+                             "hand written report\n")
+            # second finalize must not overwrite the preserved original
+            (run / "report.original.md").write_text("edited backup\n")
+            review.finalize_run(run, "hive", "runner")
+            self.assertEqual((run / "report.original.md").read_text(),
+                             "edited backup\n")
+
+    def test_no_tiebreak_reports_primary(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            run = Path(td) / "runs" / "hive" / "runner" / "1"
+            run.mkdir(parents=True)
+            (run / "verdict.json").write_text(json.dumps(self._verdict(
+                "pass", 0.9, [], "only note")), encoding="utf-8")
+            summary = review.finalize_run(run, "hive", "runner")
+            self.assertEqual(summary["verdict"], "pass")
+            self.assertFalse(summary["tie_break"])
+            report = (run / review.REPORT_NAME).read_text()
+            self.assertIn("`pass`", report)
+            self.assertNotIn("## Tie-break", report)
+
+
+class AnchorCutSizeCase(unittest.TestCase):
+    """Blocker 5: the anchor check uses the trimmed cut size, not the rect."""
+
+    def _cut(self, td: str, frame_rect: list[int],
+             anchor: dict) -> Path:
+        run = Path(td) / "runs" / "hive" / "runner" / "20990101-000000"
+        run.mkdir(parents=True)
+        arr = np.full((100, 200, 4), 255, np.uint8)
+        arr[30:70, 80:120] = [0, 0, 0, 255]   # 40x40 ink block
+        Image.fromarray(arr, "RGBA").save(run / "sheet.png")
+        verdict = {"verdict": "pass", "style_match": 0.9, "frames": [
+            {"id": "body", "class": "body", "rect": frame_rect,
+             "anchor": anchor}]}
+        (run / "verdict.json").write_text(json.dumps(verdict),
+                                         encoding="utf-8")
+        out = Path(td) / "cut"
+        cut.cut_run(run, out, race="hive", role="runner")
+        return out
+
+    def _rows(self, out: Path) -> list[list[str]]:
+        import csv
+        with (out / "report.csv").open(encoding="utf-8") as fh:
+            rows = list(csv.reader(fh))
+        header, body = rows[0], rows[1:]
+        # columns: stage, object, check, value, verdict, note
+        return [row for row in body if "anchor" in row[header.index("check")]]
+
+    def test_anchor_in_trimmed_border_fails_against_cut_size(self) -> None:
+        # rect is 80x80 (sheet [60,10,140,90]) but the ink trims to a 40x40
+        # part, so trim offset is (20,20) and the cut part covers part-local
+        # [0..40).  Anchor sheet [130,80] is inside the rect and maps to
+        # part-local (50,50): it would PASS an 80x80 rect check but lies
+        # outside the real 40x40 cut part, so the check must FAIL.
+        with tempfile.TemporaryDirectory() as td:
+            out = self._cut(td, [60, 10, 140, 90], {"head": [130, 80]})
+            rows = self._rows(out)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0][4].strip(), "FAIL")
+            self.assertIn("part=40x40", rows[0][3])
+
+    def test_anchor_inside_cut_part_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out = self._cut(td, [60, 10, 140, 90], {"head": [100, 50]})
+            rows = self._rows(out)
+            self.assertEqual(rows[0][4].strip(), "PASS")
+            self.assertIn("part=40x40", rows[0][3])
 
 
 if __name__ == "__main__":
